@@ -1,0 +1,52 @@
+// global 17  [0004..00F6), 43 instructions
+// started by: global 44, global 45, global 46, global 54, global 65, global 87, global 91, global 93, global 97, global 107, global 110, room 2 entry, room 3 entry, room 4 entry, room 5 entry, room 6 entry, room 7 entry, room 8 entry, room 9 entry, room 9 object 271 "distaff", room 10 entry, room 10 local 200, room 15 entry, room 15 local 200, room 16 entry, room 17 entry, room 17 local 200, room 18 entry, room 19 entry, room 20 entry, room 20 local 206, room 22 entry, room 22 local 200, room 22 local 204, room 22 local 205, room 23 entry, room 23 local 200, room 23 local 210, room 24 entry, room 24 local 200, room 25 entry, room 26 entry, room 28 entry, room 28 local 215, room 30 entry, room 31 entry, room 32 entry, room 33 entry, room 34 entry, room 35 entry, room 36 entry, room 36 local 200, room 37 entry, room 38 entry, room 38 object 612 "distaff", room 41 entry, room 43 entry, room 44 entry, room 45 entry, room 45 object 657 "distaff", room 46 entry, room 47 entry, room 49 entry, room 50 entry, room 51 entry, room 62 entry, room 63 entry, room 65 entry, room 66 entry
+// starts: global 18, global 19
+
+     148 0004  if (L0 == 0) {
+     102 000B      L2 = 4
+     102 0010      L3 = 2
+     102 0015      if (!L1) {
+      95 001A          L1 = Var[119]
+                   }
+      46 0022  } else if (L0 == 1) {
+      32 0029      L2 = 2
+      32 002E      L3 = 1
+      32 0033      if (!L1) {
+      28 0038          L1 = Var[120]
+                   }
+      14 0040  } else if (L0 == 2) {
+      14 0047      L2 = 2
+      14 004C      L3 = 1
+      14 0051      if (!L1) {
+      14 0056          L1 = Var[121]
+                   }
+               }
+     148 005E  Var[124] = L0
+     148 0063  Var[125] = L1
+     148 0068  Var[114] = 1
+     148 006D  Var[115] = 2
+     148 0072  Var[116] = 3
+     148 0077  Var[117] = 4
+     148 007C  Var[118] = 5
+     148 0081  if (!Bit[214.1]) {
+      33 0086      Var[114] = 8
+      33 008B      Var[115] = 9
+      33 0090      Var[116] = 10
+      33 0095      Var[117] = 14
+      33 009A      Var[118] = 15
+               }
+     148 009F  actorOps(1) SO_COSTUME(L1) SO_STEP_DIST(L2, L3) SO_ELEVATION(0) SO_INIT_ANIMATION(Var[114]) SO_WALK_ANIMATION(Var[115]) SO_STAND_ANIMATION(Var[116]) SO_TALK_ANIMATION(Var[117], Var[118]) SO_TALK_COLOR(143)
+     148 00BD  if (videomode == 4) {
+       - 00C4      actorOps(1) SO_PALETTE(8, 0) SO_PALETTE(7, 15)
+               }
+     148 00CD  if (!inCutscene) {
+      52 00D2      if (Bit[214.1]) {
+      47 00D7          if (Var[100] != 2) {
+       1 00DE              startScript(18, [2])
+                       }
+       5 00E7      } else if (Var[100] != 0) {
+       - 00EE          startScript(19, [])
+                   }
+               }
+     148 00F1  animateActor(1, Var[116])
+     148 00F5  stopObjectCode()

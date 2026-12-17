@@ -1,0 +1,16 @@
+// global 7  [0004..0057), 12 instructions
+// run object L0's verb L1 (if near enough)
+// started by: global 5, global 6, global 26
+// starts: global 8
+
+     282 0004  L2 = getDist(ego, L0)
+     282 000B  if (L2 < 2) {
+     270 0012      if (ifClassOfIs(L0, [129]) && L0 == selectedObj) {
+     201 0022          print(254) center at(272, 181) color(143) text("\xFF<6:16384>")
+                   }
+     270 0032      startObject(L0, L1, [])
+      12 003B  } else if (ifClassOfIs(L0, [129]) && L0 == iconObj) {
+       1 004B      selectedObj = 0
+       1 0050      chainScript(8, [0])   // 8: show object L0's icon (0: none)
+               }
+     276 0056  stopObjectCode()

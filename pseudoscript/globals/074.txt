@@ -1,0 +1,21 @@
+// global 74  [0004..009D), 17 instructions
+// started by: global 70
+// starts: global 18
+
+       1 0004  putActorInRoom(1, 28)
+       1 0007  putActor(1, 320, 123)
+       1 000D  animateActor(1, 251)
+       1 0010  loadRoom(28)
+       1 0012  setCameraAt(320)
+       1 0015  breakHere()
+       1 0016  print(2) center at(160, 152) text("Well, well. Silly me.")
+      29 0035  wait.forMessage()
+       1 0037  breakHere()
+       1 0038  print(2) center text("This is what I get for being in a hurry.")
+      45 0065  wait.forMessage()
+       1 0067  breakHere()
+       1 0068  startScript(18, [2])
+       1 006E  breakHere()
+       1 006F  print(2) center at(160, msgY) text("Thought you felt a little scrawny.")
+       1 009B  breakHere()
+       1 009C  stopObjectCode()

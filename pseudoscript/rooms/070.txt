@@ -1,0 +1,364 @@
+// room 70
+// 10 local scripts, 6 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 entry  [099B..09B2), 7 instructions
+       - 099B  if (soundcard == 4) {
+       - 09A2      resourceRoutines.loadSound(41)
+       - 09A5      resourceRoutines.loadSound(42)
+               } else {
+       - 09AB      resourceRoutines.loadSound(9)
+       - 09AE      resourceRoutines.loadSound(10)
+               }
+       - 09B1  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 exit  [0983..099B), 5 instructions
+// starts: global 37
+       - 0983  cutsceneexit_key = 27
+       - 0988  pause_key = 32
+       - 098D  print(255) center at(160, 168) text("")
+       - 0997  startScript[freezeRes](37, [])
+       - 099A  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 local 200  [09B2..0A36), 27 instructions
+// starts: global 40
+       - 09B2  if (L0 == 4) {
+       - 09B9      if (ifClassOfIs(900, [24])) {
+       - 09C2          if (L1 != 13 && L1 != 8 && (L1 < 32 || L1 > 122)) {
+       - 09E7              startScript[freezeRes](40, [10])   // 40: music L0 (unless off)
+       - 09ED              stopScript(0)
+                       }
+       - 09EF          Var[168] = L1
+       - 09F4          if (Var[168] != 13) {
+       - 09FB              cursorCommand.cursorOff()
+       - 09FD              if (!Bit[215.2]) {
+       - 0A02                  Bit[215.2] = 1
+       - 0A07                  startScript(202, [15])   // 202: this room's local script
+                           }
+                       } else {
+       - 0A10              cursorCommand.cursorOn()
+       - 0A12              Bit[215.2] = 0
+                       }
+                   }
+       - 0A1A  } else if (L0 == 2) {
+       - 0A21      L2 = findObject(virt_mouse_x, virt_mouse_y)
+       - 0A28      if (L2) {
+       - 0A2D          startObject(L2, 255, [])
+                   }
+               }
+       - 0A35  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 local 201  [0A36..0C29), 82 instructions
+// starts: global 40
+       - 0A36  if (Var[170]) {
+       - 0A3B      L1 = 19
+       - 0A40      L3 = L1
+       - 0A45      L3 += 187
+       - 0A4A      L2 = Var[170]
+       - 0A4F      L2--
+       - 0A52      L2 *= 10
+       - 0A57      L2 += 18
+       - 0A5C      L4 = L2
+       - 0A61      L4 += 7
+       - 0A66      Var[167] = Var[170]
+       - 0A6B      Var[167]--
+       - 0A6E      Var[167] += 9
+       - 0A73      if (videomode == 4) {
+       - 0A7A          drawBox(L1, L2, L3, L4, 3)
+       - 0A85          print(254) at(L1, L2) color(0) text("\xFF<7:167>")
+                   } else {
+       - 0A97          drawBox(L1, L2, L3, L4, 1)
+       - 0AA2          print(254) at(L1, L2) color(11) text("\xFF<7:167>")
+                   }
+               }
+       - 0AB1  Var[170] = L0
+       - 0AB6  L1 = 19
+       - 0ABB  L2 = Var[170]
+       - 0AC0  L2--
+       - 0AC3  L2 *= 10
+       - 0AC8  L2 += 18
+       - 0ACD  Var[167] = Var[170]
+       - 0AD2  Var[167]--
+       - 0AD5  Var[167] += 9
+       - 0ADA  startScript[freezeRes](40, [9])   // 40: music L0 (unless off)
+       - 0AE0  L5 = Var[167]
+       - 0AE5  L3 = L1
+       - 0AEA  L3 += 187
+       - 0AEF  L4 = L2
+       - 0AF4  L4 += 7
+       - 0AF9  L6 = -1
+               do {
+       - 0AFE      L6++
+       - 0B01      L7 = stringOps.getChar(L5, L6)
+       - 0B09      if (L7 == 64) {
+       - 0B10          L7 = 0
+                   }
+       - 0B15  } until (!L7)
+               loop {
+       - 0B1A      if (videomode == 4) {
+       - 0B21          drawBox(L1, L2, L3, L4, 15)
+       - 0B2C          print(254) at(L1, L2) color(0) text("\xFF<7:16389>")
+                   } else {
+       - 0B3E          drawBox(L1, L2, L3, L4, 9)
+       - 0B49          print(254) at(L1, L2) color(15) text("\xFF<7:16389>")
+                   }
+       - 0B58      print(254) color(10) text("\x18")
+       - 0B5F      Var[168] = 0
+       - 0B64      wait until (Var[168])   // one check a tick
+       - 0B6A      if (Var[168] == 8) {
+       - 0B71          Bit[215.3] = 1
+       - 0B76          L6--
+       - 0B79          if (L6 < 0) {
+       - 0B80              Bit[215.3] = 0
+       - 0B85              L6 = 0
+       - 0B8A              startScript[freezeRes](40, [10])   // 40: music L0 (unless off)
+                       }
+       - 0B90          stringOps.setChar(L5, L6, 0)
+       - 0B9A      } else if (Var[168] == 13) {
+       - 0BA1          if (videomode == 4) {
+       - 0BA8              drawBox(L1, L2, L3, L4, 15)
+       - 0BB3              print(254) at(L1, L2) color(0) text("\xFF<7:16389>")
+                       } else {
+       - 0BC5              drawBox(L1, L2, L3, L4, 9)
+       - 0BD0              print(254) at(L1, L2) color(15) text("\xFF<7:16389>")
+                       }
+       - 0BDF          startScript[freezeRes](40, [9])   // 40: music L0 (unless off)
+       - 0BE5          Bit[215.3] = 0
+       - 0BEA          stopScript(0)
+                   } else {
+       - 0BEF          Var[167] = getStringWidth(L5)
+       - 0BF4          if (Var[167] < 175 && L6 < 48) {
+       - 0C05              Bit[215.3] = 1
+       - 0C0A              stringOps.setChar(L5, L6, Var[168])
+       - 0C12              L6++
+       - 0C15              stringOps.setChar(L5, L6, 0)
+                       } else {
+       - 0C1F              startScript[freezeRes](40, [10])   // 40: music L0 (unless off)
+                       }
+                   }
+               }
+       - 0C28  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 local 202  [0C29..101A), 60 instructions
+       - 0C29  L2 = saveLoadGame(32)
+               loop {
+       - 0C2D      if (L0 == 255) {
+       - 0C34          print(255) center at(160, 168) text("")
+       - 0C41      } else if (L0 == 0) {
+       - 0C48          print(255) center at(160, 168) color(10) text("The game was saved.")
+       - 0C6A      } else if (L0 == 2) {
+       - 0C71          print(255) center at(160, 168) color(12) text("ERROR: The game was NOT saved.")
+       - 0C9E      } else if (L0 == 5) {
+       - 0CA5          print(255) center at(160, 168) color(12) text("ERROR: The game was NOT loaded.")
+       - 0CD3      } else if (L0 == 8) {
+       - 0CDA          print(255) center at(160, 168) color(9) text("There are no saved games on the disk.")
+       - 0D0E      } else if (L0 == 9) {
+       - 0D15          print(255) center at(160, 168) color(9) text("Select game to SAVE.")
+       - 0D38      } else if (L0 == 10) {
+       - 0D3F          print(255) center at(160, 168) color(9) text("Select game to LOAD.")
+       - 0D62      } else if (L0 == 11) {
+       - 0D69          print(255) center at(160, 168) color(12) text("Please enter a name for the saved game.")
+       - 0D9F      } else if (L0 == 12) {
+       - 0DA6          print(255) center at(160, 168) color(12) text("You selected an empty slot.\xFF<1>Please try again.")
+       - 0DE3      } else if (L0 == 13) {
+       - 0DEA          print(255) center at(160, 168) color(9) text("Select game to load, then select OK.")
+       - 0E1D      } else if (L0 == 14) {
+       - 0E24          print(255) center at(160, 168) color(9) text("Select save game slot, then type name.")
+       - 0E59      } else if (L0 == 15) {
+       - 0E60          print(255) center at(160, 168) color(9) text("Finish typing name, press ENTER,\xFF<1>then select OK.")
+       - 0EA0      } else if (L0 == 16) {
+       - 0EA7          print(255) center at(160, 168) color(14) text("Loading +\xFF<7:16385>/")
+       - 0EC4      } else if (L0 == 17) {
+       - 0ECB          print(255) center at(160, 168) color(14) text("Saving +\xFF<7:16385>/")
+       - 0EE7      } else if (L0 == 7) {
+       - 0EEE          print(255) center at(160, 168) color(12) text("That game is not on the disk.")
+                   }
+       - 0F1A      if (L0 == 4) {
+       - 0F21          if (L2) {
+       - 0F26              if (L2 <= 2) {
+       - 0F2D                  if (L2 == 1) {
+       - 0F34                      print(255) center at(160, 168) color(9) text("Insert save-load disk in Drive A.\xFF<1>Select SAVE or LOAD.")
+                               }
+       - 0F77                  if (L2 == 2) {
+       - 0F7E                      print(255) center at(160, 168) color(9) text("Insert save-load disk in Drive B.\xFF<1>Select SAVE or LOAD.")
+                               }
+                           } else {
+       - 0FC4                  print(255) center at(160, 168) color(9) text("Select SAVE or LOAD, or select PLAY\xFF<1>to resume playing.")
+                           }
+                       } else {
+       - 100A              print(255) center at(160, 168) text("")
+                       }
+                   }
+       - 1014      wait.forMessage()
+               }
+       - 1019  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 local 203  [101A..102F), 2 instructions
+       - 101A  saveLoadVars.load( open("savegame.___") strings(9, 20) close)
+       - 102E  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 local 204  [102F..1077), 12 instructions
+       - 102F  L0 = 9
+               do {
+       - 1034      Var[167] = L0
+       - 1039      Var[167] -= 9
+       - 103E      Var[167]++
+       - 1041      Var[167] += 192
+       - 1046      L1 = saveLoadGame(Var[167])
+       - 104B      if (L1 == 7) {
+       - 1052          stringOps.setChar(L0, 0, 0)
+                   }
+       - 1058      L0++
+       - 105B  } until (L0 > 20)
+       - 1062  saveLoadVars.save( open("savegame.___") strings(9, 20) close)
+       - 1076  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 local 205  [1077..10A0), 12 instructions
+// starts: global 40
+       - 1077  cursorCommand.cursorOff()
+       - 1079  cursorCommand.userputOff()
+       - 107B  setClass(900, [152])
+       - 1082  drawObject(L1, 255, 255)
+       - 1089  startScript[freezeRes](40, [9])   // 40: music L0 (unless off)
+       - 108F  breakHere()
+       - 1090  breakHere()
+       - 1091  breakHere()
+       - 1092  drawObject(L0, 255, 255)
+       - 1099  breakHere()
+       - 109A  Var[169] = L0
+       - 109F  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 local 206  [10A0..10F0), 12 instructions
+       - 10A0  setClass(900, [152])
+       - 10A7  setClass(912, [152])
+       - 10AE  setClass(911, [152])
+       - 10B5  setClass(901, [152])
+       - 10BC  if (ifClassOfIs(901, [4])) {
+       - 10C5      setClass(901, [24])
+               }
+       - 10CC  setClass(902, [24])
+       - 10D3  setClass(903, [24])
+       - 10DA  drawObject(901, 255, 255)
+       - 10E1  drawObject(902, 255, 255)
+       - 10E8  drawObject(903, 255, 255)
+       - 10EF  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 local 207  [10F0..1122), 8 instructions
+       - 10F0  setClass(903, [152])
+       - 10F7  setClass(901, [152])
+       - 10FE  setClass(902, [152])
+       - 1105  setClass(912, [24])
+       - 110C  setClass(911, [24])
+       - 1113  drawObject(904, 255, 255)
+       - 111A  drawObject(905, 255, 255)
+       - 1121  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 local 208  [1122..116F), 6 instructions
+       - 1122  L0 = 9
+               do {
+       - 1127      stringOps.load(L0, "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@")
+       - 115E      stringOps.setChar(L0, 0, 0)
+       - 1164      L0++
+       - 1167  } until (L0 > 20)
+       - 116E  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 local 209  [116F..11EA), 19 instructions
+       - 116F  L0 = 9
+               do {
+       - 1174      L1 = 19
+       - 1179      L3 = L1
+       - 117E      L3 += 187
+       - 1183      L2 = L0
+       - 1188      L2 -= 9
+       - 118D      L2 *= 10
+       - 1192      L2 += 18
+       - 1197      L4 = L2
+       - 119C      L4 += 7
+       - 11A1      if (videomode == 4) {
+       - 11A8          drawBox(L1, L2, L3, L4, 3)
+       - 11B3          print(254) at(L1, L2) color(0) text("\xFF<7:16384>")
+                   } else {
+       - 11C5          drawBox(L1, L2, L3, L4, 1)
+       - 11D0          print(254) at(L1, L2) color(11) text("\xFF<7:16384>")
+                   }
+       - 11DF      L0++
+       - 11E2  } until (L0 > 20)
+       - 11E9  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 object 900  [0016..0042), 9 instructions
+// at 16,16 size 192x120
+
+             on verb 255 default:
+       - 0016      if (!Bit[215.3]) {
+       - 001B          L0 = virt_mouse_y
+       - 0020          L0 -= 18
+       - 0025          L0 /= 10
+       - 002A          if (L0 >= 0 && L0 <= 11) {
+       - 0038              L0++
+       - 003B              startScript(201, [L0])   // 201: this room's local script
+                       }
+                   }
+       - 0041      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 object 901  [0016..002D), 6 instructions
+// at 240,40 size 48x24
+
+             on verb 255 default:
+       - 0016      startScript(205, [901, 906])   // 205: this room's local script
+                   do {
+       - 001F          breakHere()
+       - 0020          result = isScriptRunning(205)   // 205: this room's local script
+       - 0024      } until (!result)
+       - 0029      startScript(207, [])   // 207: this room's local script
+       - 002C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 object 902  [0016..002D), 6 instructions
+// at 240,64 size 48x24
+
+             on verb 255 default:
+       - 0016      startScript(205, [902, 907])   // 205: this room's local script
+                   do {
+       - 001F          breakHere()
+       - 0020          result = isScriptRunning(205)   // 205: this room's local script
+       - 0024      } until (!result)
+       - 0029      startScript(207, [])   // 207: this room's local script
+       - 002C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 object 903  [0016..0020), 2 instructions
+// at 240,88 size 48x24
+
+             on verb 255 default:
+       - 0016      startScript(205, [903, 908])   // 205: this room's local script
+       - 001F      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 object 911  [0016..0020), 2 instructions
+// at 240,80 size 48x32
+
+             on verb 255 default:
+       - 0016      startScript(205, [905, 910])   // 205: this room's local script
+       - 001F      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 70 object 912  [0016..0020), 2 instructions
+// at 240,40 size 48x40
+
+             on verb 255 default:
+       - 0016      startScript(205, [904, 909])   // 205: this room's local script
+       - 001F      stopObjectCode()
+

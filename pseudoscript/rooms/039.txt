@@ -1,0 +1,45 @@
+// room 39
+// 1 local scripts, 0 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 39 entry  [15D6..15DA), 2 instructions
+       1 15D6  startScript[freezeRes](200, [])   // 200: this room's local script
+       1 15D9  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 39 exit  [15D5..15D6), 1 instructions
+       1 15D5  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 39 local 200  [15DA..1655), 27 instructions
+       1 15DA  resourceRoutines.loadCostume(153)
+       1 15DD  setClass(10, [0, 150, 149])
+       1 15EA  setClass(11, [0, 150, 148])
+       1 15F7  actorOps(10) SO_COSTUME(153) SO_ELEVATION(0)
+       1 15FF  actorOps(11) SO_COSTUME(153) SO_ELEVATION(0)
+       1 1607  animateActor(10, 249)
+       1 160A  animateActor(11, 249)
+       1 160D  putActorInRoom(10, 39)
+       1 1610  putActor(10, 240, 124)
+       1 1616  putActorInRoom(11, 39)
+       1 1619  putActor(11, 240, 124)
+       1 161F  animateActor(10, 6)
+       1 1622  animateActor(11, 7)
+               loop {
+       9 1625      L0 = 1
+                   do {
+      54 162A          breakHere()
+      54 162B          L0++
+      54 162E      } until (L0 > 6)
+       9 1635      animateActor(10, 248)
+       9 1638      animateActor(11, 248)
+       9 163B      L0 = 1
+                   do {
+      49 1640          breakHere()
+      48 1641          L0++
+      48 1644      } until (L0 > 6)
+       8 164B      animateActor(10, 249)
+       8 164E      animateActor(11, 249)
+               }
+       - 1654  stopObjectCode()
+

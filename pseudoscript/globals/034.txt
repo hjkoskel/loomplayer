@@ -1,0 +1,10 @@
+// global 34  [0004..0027), 7 instructions
+// started by: global 48, global 49, global 91, room 1 local 211, room 6 local 200, room 8 local 217, room 9 local 223, room 9 local 224, room 9 object 270 "egg", room 10 local 212, room 13 local 202, room 22 local 214, room 23 local 210, room 23 local 232, room 28 local 200, room 28 local 201, room 28 local 209, room 28 local 210, room 34 local 201, room 34 local 202, room 34 local 209, room 46 local 202, room 46 local 203, room 62 local 205
+
+      18 0004  Bit[214.10] = 1
+      18 0009  L1 = L0
+      18 000E  L1 *= 2
+      18 0013  L2 = drafts[L1]
+      18 001A  L2 |= 16384
+      18 001F  drafts[L1] = L2
+      18 0026  stopObjectCode()

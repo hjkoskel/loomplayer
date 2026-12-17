@@ -1,0 +1,83 @@
+// room 5
+// 0 local scripts, 5 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 5 entry  [5A2A..5AAF), 26 instructions
+// starts: global 16, global 17
+       5 5A2A  if (videomode == 4) {
+       - 5A31      roomOps(5, 12) SO_ROOM_COLOR()
+       - 5A37      roomOps(0, 3) SO_ROOM_COLOR()
+       - 5A3D      roomOps(0, 15) SO_ROOM_COLOR()
+               }
+       5 5A43  startScript(16, [16])
+       5 5A49  startScript(17, [0])
+       5 5A4F  resourceRoutines.loadCostume(12)
+       5 5A52  L0 = 2
+               do {
+      15 5A57      setClass(L0, [0, 150, 148])
+      15 5A64      actorOps(L0) SO_COSTUME(12) SO_ELEVATION(0) SO_INIT_ANIMATION(1)
+      15 5A6F      animateActor(L0, 250)
+      15 5A73      L0++
+      15 5A76  } until (L0 > 4)
+       5 5A7D  putActorInRoom(2, 5)
+       5 5A80  putActor(2, 190, 113)
+       5 5A86  putActorInRoom(3, 5)
+       5 5A89  putActor(3, 441, 91)
+       5 5A8F  putActorInRoom(4, 5)
+       5 5A92  putActor(4, 533, 75)
+       5 5A98  animateActor(2, 6)
+       5 5A9B  animateActor(3, 7)
+       5 5A9E  animateActor(4, 8)
+       5 5AA1  roomOps(6, 13) SO_ROOM_COLOR()
+       5 5AA7  setCameraAt(400)
+       5 5AAA  lights(11, 0, 0)
+       5 5AAE  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 5 exit  [5A29..5A2A), 1 instructions
+       5 5A29  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 5 object 199  [0016..001F), 2 instructions
+// at 648,0 size 56x144
+
+             on verb 56 reached (after walking there):
+       1 0016      loadRoomWithEgo(204, 6, 170, 100)
+       - 001E      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 5 object 200  [0016..001F), 2 instructions
+// at 184,0 size 144x40
+
+             on verb 56 reached (after walking there):
+       2 0016      loadRoomWithEgo(161, 3, 220, 70)
+       - 001E      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 5 object 201  [0016..001F), 2 instructions
+// at 64,40 size 88x64
+
+             on verb 56 reached (after walking there):
+       1 0016      loadRoomWithEgo(251, 7, 47, 109)
+       - 001E      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 5 object 202  [0016..001F), 2 instructions
+// at 0,0 size 40x144
+
+             on verb 56 reached (after walking there):
+       - 0016      loadRoomWithEgo(285, 10, 296, 92)
+       - 001E      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 5 object 203  [0016..002F), 5 instructions
+// at 352,24 size 96x56
+
+             on verb 56 reached (after walking there):
+       1 0016      if (Bit[216.11]) {
+       - 001B          loadRoomWithEgo(808, 62, 92, 94)
+                   } else {
+       1 0026          loadRoomWithEgo(820, 63, 92, 94)
+                   }
+       - 002E      stopObjectCode()
+

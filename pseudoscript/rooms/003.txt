@@ -1,0 +1,150 @@
+// room 3: sky
+// 3 local scripts, 6 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 3 entry  [2E3E..2F50), 49 instructions
+// starts: global 16, global 17, global 39, global 42
+       7 2E3E  if (videomode == 4) {
+       - 2E45      roomOps(5, 12) SO_ROOM_COLOR()
+       - 2E4B      roomOps(0, 3) SO_ROOM_COLOR()
+               }
+       7 2E51  startScript(16, [16])
+       7 2E57  if (!inCutscene) {
+       5 2E5C      startScript(17, [2])
+               }
+       7 2E62  resourceRoutines.loadCostume(10)
+       7 2E65  setClass(3, [0, 150, 148])
+       7 2E72  actorOps(3) SO_COSTUME(10) SO_ELEVATION(0) SO_PALETTE(13, 1)
+       7 2E7D  animateActor(3, 250)
+       7 2E80  putActorInRoom(3, 3)
+       7 2E83  putActor(3, 208, 108)
+       7 2E89  animateActor(3, 6)
+       7 2E8C  resourceRoutines.loadCostume(9)
+       7 2E8F  L0 = 4
+               do {
+      28 2E94      setClass(L0, [0, 150, 148])
+      28 2EA1      actorOps(L0) SO_COSTUME(9) SO_ELEVATION(0)
+      28 2EAA      animateActor(L0, 250)
+      28 2EAE      L0++
+      28 2EB1  } until (L0 > 7)
+       7 2EB8  putActorInRoom(4, 3)
+       7 2EBB  putActor(4, 210, 114)
+       7 2EC1  putActorInRoom(5, 3)
+       7 2EC4  putActor(5, 270, 104)
+       7 2ECA  putActorInRoom(6, 3)
+       7 2ECD  putActor(6, 293, 101)
+       7 2ED3  putActorInRoom(7, 3)
+       7 2ED6  putActor(7, 316, 124)
+       7 2EDC  animateActor(4, 6)
+       7 2EDF  animateActor(5, 7)
+       7 2EE2  animateActor(6, 8)
+       7 2EE5  animateActor(7, 9)
+       7 2EE8  if (Bit[220.9]) {
+       1 2EED      resourceRoutines.loadCostume(22)
+       1 2EF0      setClass(8, [0, 150, 148])
+       1 2EFD      actorOps(8) SO_COSTUME(22) SO_ELEVATION(12) SO_STEP_DIST(1, 1) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       1 2F0E      animateActor(8, 248)
+       1 2F11      putActorInRoom(8, 3)
+       1 2F14      putActor(8, 83, 127)
+       1 2F1A      animateActor(8, 3)
+               }
+       7 2F1D  if (!inCutscene) {
+       5 2F22      Var[179] = setVarRange[5](122, 20, 56, 164, 89)
+       5 2F2B      Var[187] = setVarRange[5](9, 20, 17, 16, 12)
+       5 2F34      startScript[freezeRes](42, [5])
+       5 2F3A      if (!sfx && !Bit[220.0]) {
+       1 2F44          startScript[freezeRes](39, [25])
+       1 2F4A          Bit[220.0] = 1
+                   }
+               }
+       7 2F4F  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 3 exit  [2E3D..2E3E), 1 instructions
+       7 2E3D  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 3 local 200  [2F50..2F61), 5 instructions
+       7 2F50  wait until (!Bit[215.9])   // one check a tick
+       1 2F56  stopScript(42)
+       1 2F58  loadRoomWithEgo(167, 4, 580, 130)
+       - 2F60  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 3 local 201  [2F61..2F72), 5 instructions
+       7 2F61  wait until (!Bit[215.9])   // one check a tick
+       2 2F67  stopScript(42)
+       2 2F69  loadRoomWithEgo(200, 5, 300, 70)
+       - 2F71  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 3 local 202  [2F72..2F83), 5 instructions
+       2 2F72  wait until (!Bit[215.9])   // one check a tick
+       1 2F78  stopScript(42)
+       1 2F7A  loadRoomWithEgo(284, 10, 260, 78)
+       - 2F82  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 3 object 160  [0016..0024), 3 instructions
+// at 256,0 size 64x72
+
+             on verb 56 reached (after walking there):
+       1 0016      Var[124] = 2
+       1 001B      loadRoomWithEgo(153, 2, 568, 114)
+       - 0023      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 3 object 161  [0019..001D), 2 instructions
+// at 168,88 size 152x56
+
+             on verb 54 examine (double-click, or the icon), 56 reached (after walking there):
+       4 0019      startScript(201, [])   // 201: this room's local script
+       4 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 3 object 162  [0019..001D), 2 instructions
+// at 0,0 size 72x72
+
+             on verb 54 examine (double-click, or the icon), 56 reached (after walking there):
+       2 0019      startScript(200, [])   // 200: this room's local script
+       2 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 3 object 163  [0019..001D), 2 instructions
+// at 48,88 size 48x40
+
+             on verb 54 examine (double-click, or the icon), 56 reached (after walking there):
+       2 0019      startScript(202, [])   // 202: this room's local script
+       2 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 3 object 164  [0016..001A), 2 instructions
+// at 0,80 size 128x56
+
+             on verb 56 reached (after walking there):
+       - 0016      startScript(202, [])   // 202: this room's local script
+       - 0019      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 3 object 165 "sky"  [001F..0091), 15 instructions
+// at 80,8 size 96x16
+
+             on verb 57 icon (sets iconImage):
+      43 001F      iconImage = 166
+      43 0024      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       - 0025      print(1) center text("The view from the cliff is better.")
+       - 004C      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 004D      cutscene([])
+       - 004F      draftHandled = 1
+       - 0054      wait until (!notePlaying)   // one check a tick
+       - 005A      draftReady = 0
+       - 005F      wait until (!spinning)   // one check a tick
+       - 0065      print(1) center text("Think I'll have to get closer first.")
+       - 008E      breakHere()
+       - 008F      endCutscene()
+       - 0090      stopObjectCode()
+

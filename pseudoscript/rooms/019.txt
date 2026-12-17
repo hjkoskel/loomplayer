@@ -1,0 +1,105 @@
+// room 19
+// 2 local scripts, 0 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 19 entry  [5CA4..5CE9), 18 instructions
+// starts: global 16, global 17
+       5 5CA4  resourceRoutines.loadCostume(4)
+       5 5CA7  resourceRoutines.loadCostume(155)
+       5 5CAA  if (lastRoom == 18) {
+       3 5CB1      resourceRoutines.loadCostume(154)
+       3 5CB4      resourceRoutines.loadCostume(163)
+               } else {
+       2 5CBA      resourceRoutines.loadCostume(159)
+       2 5CBD      resourceRoutines.loadCostume(160)
+               }
+       5 5CC0  startScript(16, [16])
+       5 5CC6  startScript(17, [1])
+       5 5CCC  setState(379, 0)
+       5 5CD0  setState(380, 0)
+       5 5CD4  setState(381, 0)
+       5 5CD8  setState(382, 0)
+       5 5CDC  setState(383, 0)
+       5 5CE0  setState(384, 0)
+       5 5CE4  setState(385, 0)
+       5 5CE8  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 19 exit  [5CA3..5CA4), 1 instructions
+       5 5CA3  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 19 local 200  [5CE9..5D11), 12 instructions
+       5 5CE9  L0 = 1
+               do {
+      60 5CEE      breakHere()
+      60 5CEF      L0++
+      60 5CF2  } until (L0 > 12)
+       5 5CF9  animateActor(2, 14)
+       5 5CFC  L0 = 1
+               do {
+      30 5D01      breakHere()
+      30 5D02      L0++
+      30 5D05  } until (L0 > 6)
+       5 5D0C  putActorInRoom(2, 0)
+       5 5D0F  breakHere()
+       5 5D10  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 19 local 201  [5D11..5E15), 56 instructions
+// starts: global 23, global 28, global 30
+       2 5D11  drawObject(381, 255, 255)
+       2 5D18  drawObject(382, 255, 255)
+       2 5D1F  breakHere()
+               do {
+      36 5D20      breakHere()
+      36 5D21      result = isScriptRunning(200)   // 200: this room's local script
+      36 5D25  } until (!result)
+               do {
+      30 5D2A      breakHere()
+      30 5D2B      result = isScriptRunning(40)   // 40: music L0 (unless off)
+      30 5D2F  } until (!result)
+       2 5D34  drawObject(383, 255, 255)
+       2 5D3B  breakHere()
+       2 5D3C  drawObject(384, 255, 255)
+       2 5D43  breakHere()
+       2 5D44  drawObject(383, 255, 255)
+       2 5D4B  breakHere()
+       2 5D4C  drawObject(382, 255, 255)
+       2 5D53  breakHere()
+       2 5D54  startScript(28, [])   // 28: forget the notes spun
+       2 5D57  startScript(23, [15])   // 23: unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+       2 5D5D  actorOps(2) SO_COSTUME(155) SO_ELEVATION(0)
+       2 5D65  putActorInRoom(2, 19)
+       2 5D68  putActor(2, 160, 72)
+       2 5D6E  animateActor(2, 6)
+       2 5D71  L1 = draftNotes[0]
+       2 5D78  startScript(30, [L1])
+      20 5D7E  wait until (!notePlaying)   // one check a tick
+       2 5D84  actorOps(2) SO_PALETTE(15, 11) SO_PALETTE(11, 10) SO_PALETTE(3, 2) SO_PALETTE(9, 2)
+       2 5D93  animateActor(2, 6)
+       2 5D96  L1 = draftNotes[1]
+       2 5D9D  startScript(30, [L1])
+      20 5DA3  wait until (!notePlaying)   // one check a tick
+       2 5DA9  actorOps(2) SO_PALETTE(11, 9) SO_PALETTE(3, 1) SO_PALETTE(9, 1)
+       2 5DB5  animateActor(2, 6)
+       2 5DB8  L1 = draftNotes[2]
+       2 5DBF  startScript(30, [L1])
+      20 5DC5  wait until (!notePlaying)   // one check a tick
+       2 5DCB  actorOps(2) SO_PALETTE(15, 14) SO_PALETTE(11, 12) SO_PALETTE(3, 4) SO_PALETTE(9, 4)
+       2 5DDA  animateActor(2, 6)
+       2 5DDD  L1 = draftNotes[3]
+       2 5DE4  startScript(30, [L1])
+      20 5DEA  wait until (!notePlaying)   // one check a tick
+       2 5DF0  putActorInRoom(2, 0)
+       2 5DF3  breakHere()
+       2 5DF4  drawObject(383, 255, 255)
+       2 5DFB  breakHere()
+       2 5DFC  drawObject(384, 255, 255)
+       2 5E03  breakHere()
+       2 5E04  drawObject(383, 255, 255)
+       2 5E0B  breakHere()
+       2 5E0C  drawObject(382, 255, 255)
+       2 5E13  breakHere()
+       2 5E14  stopObjectCode()
+

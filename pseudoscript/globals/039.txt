@@ -1,0 +1,28 @@
+// global 39  [0004..0056), 20 instructions
+// started by: global 44, global 46, global 51, global 52, global 70, global 90, global 101, global 104, global 106, room 2 entry, room 3 entry, room 9 local 223, room 9 local 224, room 16 entry, room 24 entry, room 30 entry, room 36 entry
+
+      16 0004  if (music) {
+       1 0009      stopSound(music)
+       1 000C      music = 0
+               }
+      16 0011  if (sfx) {
+       - 0016      stopSound(sfx)
+       - 0019      sfx = 0
+               }
+      16 001E  if (soundMode == 0) {
+      16 0025      breakHere()
+      16 0026      if (soundcard == 4) {
+       - 002D          L0 += 32
+                   }
+      16 0032      music = L0
+      16 0037      sfx = L0
+      16 003C      startSound(L0)
+      16 003F      breakHere()
+                   do {
+   13285 0040          breakHere()
+   13283 0041          result = isSoundRunning(L0)
+   13283 0046      } until (!result)
+      14 004B      music = 0
+      14 0050      sfx = 0
+               }
+      14 0055  stopObjectCode()

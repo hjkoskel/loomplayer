@@ -1,0 +1,178 @@
+// global 49  [0004..02D8), 163 instructions
+// started by: room 2 object 156 "sky"
+// starts: global 23, global 29, global 34, global 40, global 45, global 50
+
+       1 0004  draftHandled = 1
+       1 0009  if (Bit[218.4]) {
+       - 000E      print(1) center text("Once was plenty for me.")
+       - 002A      breakHere()
+       - 002B      stopScript(0)
+               }
+       1 002D  cutscene([1])
+       1 0032  breakHere()
+       1 0033  Bit[218.4] = 1
+       1 0038  setClass(154, [152])   // 154 "leaf"
+       1 003F  stopScript(45)
+       1 0041  wait until (!notePlaying)   // one check a tick
+       1 0047  draftReady = 0
+       3 004C  wait until (!spinning)   // one check a tick
+      11 0052  wait until (!Bit[215.9])   // one check a tick
+       1 0058  stopScript(42)
+       1 005A  resourceRoutines.clearHeap()
+       1 005C  beginOverride()
+       - 005E  goto L_0232
+       1 0061  resourceRoutines.loadCostume(150)
+       1 0064  resourceRoutines.loadCostume(4)
+       1 0067  resourceRoutines.loadCostume(5)
+       1 006A  resourceRoutines.loadScript(40)
+       1 006D  resourceRoutines.loadRoom(11)
+       1 0070  resourceRoutines.loadCostume(22)
+       1 0073  resourceRoutines.loadScript(50)
+       1 0076  resourceRoutines.loadRoom(3)
+       1 0079  resourceRoutines.loadCostume(10)
+       1 007C  resourceRoutines.loadCostume(9)
+       1 007F  resourceRoutines.loadCostume(82)
+       1 0082  resourceRoutines.loadRoom(10)
+       1 0085  resourceRoutines.loadCostume(19)
+       1 0088  setClass(2, [0, 150, 149])
+       1 0095  actorOps(2) SO_COSTUME(4) SO_ELEVATION(0)
+       1 009D  animateActor(2, 250)
+       1 00A0  putActorInRoom(2, 2)
+       1 00A3  putActor(2, 687, 37)
+       1 00A9  startScript[freezeRes](40, [19])   // 40: music L0 (unless off)
+       1 00AF  animateActor(2, 6)
+       1 00B2  L0 = 1
+               do {
+       6 00B7      breakHere()
+       6 00B8      L0++
+       6 00BB  } until (L0 > 6)
+       1 00C2  animateActor(2, 7)
+       1 00C5  L0 = 1
+               do {
+       6 00CA      breakHere()
+       6 00CB      L0++
+       6 00CE  } until (L0 > 6)
+       1 00D5  roomOps(0, 0) SO_ROOM_SHAKE_ON()
+       1 00DB  animateActor(2, 8)
+       1 00DE  L0 = 1
+               do {
+       6 00E3      breakHere()
+       6 00E4      L0++
+       6 00E7  } until (L0 > 6)
+       1 00EE  actorOps(2) SO_COSTUME(150)
+       1 00F3  animateActor(2, 6)
+       1 00F6  L0 = 1
+               do {
+      16 00FB      breakHere()
+      16 00FC      L0++
+      16 00FF  } until (L0 > 16)
+       1 0106  roomOps(0, 0) SO_ROOM_SHAKE_OFF()
+       1 010C  oldRoomEffect.3(128)
+       1 0110  loadRoom(11)
+       1 0112  setCameraAt(288)
+       1 0115  setClass(3, [0, 150, 148])
+       1 0122  actorOps(3) SO_COSTUME(22) SO_ELEVATION(0) SO_STEP_DIST(1, 1) SO_INIT_ANIMATION(3) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       1 0133  animateActor(3, 250)
+       1 0136  putActorInRoom(3, 11)
+       1 0139  putActor(3, 412, 117)
+       1 013F  animateActor(3, 3)
+       1 0142  putActorInRoom(2, 11)
+       1 0145  putActor(2, 364, 8)
+       1 014B  animateActor(2, 7)
+       1 014E  L0 = 1
+               do {
+       9 0153      breakHere()
+       9 0154      L0++
+       9 0157  } until (L0 > 9)
+       1 015E  animateActor(3, 8)
+       1 0161  breakHere()
+       1 0162  breakHere()
+       1 0163  drawObject(311, 255, 255)
+       1 016A  animateActor(3, 6)
+       1 016D  L0 = 1
+               do {
+      26 0172      breakHere()
+      26 0173      L0++
+      26 0176  } until (L0 > 26)
+       1 017D  putActorInRoom(2, 0)
+       1 0180  animateActor(3, 7)
+       1 0183  L0 = 1
+               do {
+      22 0188      breakHere()
+      22 0189      L0++
+      22 018C  } until (L0 > 22)
+       1 0193  walkActorTo(3, 350, 117)
+      64 0199  wait.forActor(3)
+       1 019C  startScript(50, [])
+               do {
+     191 019F      breakHere()
+     191 01A0      result = isScriptRunning(50)
+     191 01A4  } until (!result)
+       1 01A9  Var[124] = 0
+       1 01AE  loadRoom(2)
+       1 01B0  setCameraAt(800)
+       1 01B3  setClass(1, [0, 150, 149, 146])
+       1 01C3  animateActor(1, 250)
+       1 01C6  putActorInRoom(1, 2)
+       1 01C9  putActor(1, 817, 100)
+       1 01CF  delay(60)
+       1 01D3  walkActorTo(1, 817, 83)
+      11 01D9  wait.forActor(1)
+       1 01DC  delay(60)
+       1 01E0  print(1) center at(160, 152) text("Is it over now?")
+      24 01F9  wait.forMessage()
+       1 01FB  delay(60)
+       1 01FF  walkActorTo(1, 817, 52)
+      18 0205  wait.forActor(1)
+       1 0208  setClass(1, [0, 150, 148])
+       1 0215  putActor(1, 817, 52)
+       1 021B  walkActorTo(1, 817, 60)
+       6 0221  wait.forActor(1)
+       1 0224  setClass(1, [0])
+       1 022B  putActor(1, 817, 60)
+       1 0231  breakHere()
+               L_0232:
+       1 0232  oldRoomEffect.3(-32512)
+       1 0236  if (override) {
+       - 023B      roomOps(0, 0) SO_ROOM_SHAKE_OFF()
+       - 0241      stopScript(50)
+       - 0243      animateActor(1, 255)
+       - 0246      animateActor(3, 255)
+       - 0249      animateActor(2, 255)
+       - 024C      putActorInRoom(3, 0)
+       - 024F      putActorInRoom(2, 0)
+       - 0252      Bit[220.9] = 1
+       - 0257      if (room != 2) {
+       - 025E          Var[124] = 0
+       - 0263          loadRoom(2)
+       - 0265          setCameraAt(752)
+                   } else {
+       - 026B          setState(155, 1)
+                   }
+       - 026F      setClass(1, [0])
+       - 0276      animateActor(1, 250)
+       - 0279      putActorInRoom(1, 2)
+       - 027C      putActor(1, 817, 60)
+       - 0282      animateActor(5, 255)
+       - 0285      putActorInRoom(5, 0)
+       - 0288      stopSound(music)
+       - 028B      music = 0
+               }
+       1 0290  breakHere()
+       1 0291  resourceRoutines.clearHeap()
+       1 0293  print(1) center at(160, msgY) text("")
+       1 029D  breakHere()
+       1 029E  endCutscene()
+       1 029F  startScript(23, [0])   // 23: unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+       1 02A5  if (!Bit[214.10]) {
+       1 02AA      startScript(34, [0])
+       1 02B0      startScript(23, [2])   // 23: unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+       1 02B6      if (Bit[214.10]) {
+       1 02BB          startScript(23, [1])   // 23: unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+       1 02C1          if (Bit[214.10] && !Bit[214.14]) {
+       1 02CB              startScript(29, [4, 12])
+                       }
+                   }
+               }
+       1 02D4  chainScript(45, [])
+       - 02D7  stopObjectCode()

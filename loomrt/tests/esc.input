@@ -1,0 +1,6 @@
+# Esc in the intro (no cutscene: ignored), PRACTICE, Esc skips the room-53 cutscene, '.' talk stop
+100 160 95 K27
+150 160 95 L
+700 160 95 K27
+1000 160 95 K27
+1300 160 95 K46

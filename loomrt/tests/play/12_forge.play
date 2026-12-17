@@ -1,0 +1,70 @@
+# The Forge: the sleeping boy (Reflection), the cell, the sword
+obj 543             # across the bridge
+wait 100
+idle 100
+dobj 562            # the boy asleep on the plateau
+idle 60
+obj 562
+idle
+draft sleep reverse # wake him: Rusty Nailbender of the Blacksmiths, who falls asleep again
+wait 300
+idle 100
+dobj 562
+idle 60
+obj 562
+idle
+draft reflection    # Bobbin takes on Rusty's looks
+wait 300
+idle 100
+checkpoint rusty
+exit 312 - 35       # east: the gate of the Forge
+wait 100
+idle 100
+obj 597             # in through the gate
+wait 100
+idle 100
+exit 312 - 37       # on into the smithy
+wait 100
+idle 100
+click 200 110       # Mr. Stoke takes the distaff ("one crooked stick") and locks Bobbin up (room 38)
+wait 300
+idle 100
+checkpoint cell
+dobj 611            # the straw (Bobbin's reflection wears off)
+idle 60
+wait 600            # Stoke burns the cell door's woodpile; Hetchel slides the distaff under the door
+idle 100
+dobj 612            # take the distaff
+idle 60
+obj 618             # the cell door
+idle
+draft opening
+wait 200
+idle 100
+checkpoint escaped
+obj 624             # out of the cell
+wait 100
+idle 60
+obj 604             # down to the hall of swords (room 41)
+wait 100
+idle 100
+dobj 633            # listen: the Bishop, the Foreman and the bladeshaper
+wait 150
+click 161 47        # back beside the sword (only listening starts the conversation)
+bit 214.15=0 10     # the bladeshaper stops hammering to talk: quiet enough to spin
+obj 634             # the sword
+draft twisting      # "The edge has been mischievously twisted!"; Bobbin is caught
+wait 400
+idle 100
+checkpoint cage
+dobj 644            # the cage
+idle 30
+obj 644
+draft opening       # out of the cage; Mandible takes the distaff and the Opening draft
+wait 300
+idle 100
+checkpoint mandible
+dobj 651            # the orb: Cob bargains, lifts Bobbin's hood and dies
+wait 300
+idle 100
+checkpoint cob

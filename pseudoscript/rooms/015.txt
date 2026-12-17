@@ -1,0 +1,147 @@
+// room 15
+// 3 local scripts, 2 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 15 entry  [4586..45F8), 22 instructions
+// starts: global 16, global 17
+       3 4586  if (videomode == 4) {
+       - 458D      roomOps(15, 14) SO_ROOM_COLOR()
+       - 4593      roomOps(0, 10) SO_ROOM_COLOR()
+               }
+       3 4599  startScript(16, [16])
+       3 459F  startScript(17, [Var[124]])
+       3 45A5  drawObject(340, 255, 255)
+       3 45AC  if (lastRoom == 70) {
+       - 45B3      if (Var[171] > 3) {
+       - 45BA          startScript(202, [])   // 202: this room's local script
+       - 45BD          drawObject(343, 255, 255)
+                   } else {
+       - 45C7          drawObject(341, 255, 255)
+                   }
+       3 45D1  } else if (lastRoom == 16) {
+       1 45D8      startScript(202, [])   // 202: this room's local script
+       1 45DB      drawObject(343, 255, 255)
+               } else {
+       2 45E5      drawObject(341, 255, 255)
+               }
+       3 45EC  if (!inCutscene) {
+       2 45F1      startScript(200, [])   // 200: this room's local script
+               }
+       3 45F4  startScript[freezeRes](201, [])   // 201: this room's local script
+       3 45F7  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 15 exit  [4585..4586), 1 instructions
+       3 4585  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 15 local 200  [45F8..46C4), 46 instructions
+// starts: global 17, global 33
+       3 45F8  breakHere()
+       3 45F9  L0 = getActorWalkBox(1)
+               loop {
+     497 45FD      breakHere()
+     494 45FE      L1 = getActorWalkBox(1)
+     494 4602      if (L1 == L0) continue
+      13 4609      L0 = L1
+      13 460E      if (L0 == 3) {
+       1 4615          cutscene([0])
+       1 461A          animateActor(1, 255)
+       1 461D          drawObject(343, 255, 255)
+       1 4624          setClass(1, [0, 146])
+       1 462E          walkActorTo(1, 180, 132)
+      22 4634          wait.forActor(1)
+       1 4637          startScript(17, [2])
+       1 463D          startScript(202, [])   // 202: this room's local script
+       1 4640          setClass(1, [0])
+       1 4647          delay(60)
+       1 464B          putActor(1, 188, 102)
+       1 4651          walkActorTo(1, 224, 92)
+      20 4657          wait.forActor(1)
+       1 465A          endCutscene()
+      12 465E      } else if (L0 == 5) {
+       1 4665          cutscene([0])
+       1 466A          animateActor(1, 255)
+       1 466D          setClass(1, [0, 146])
+       1 4677          putActor(1, 180, 132)
+       1 467D          delay(60)
+       1 4681          startScript(17, [0])
+       1 4687          startScript(33, [1])
+       1 468D          walkActorTo(1, 180, 91)
+      23 4693          wait.forActor(1)
+       1 4696          setClass(1, [0])
+       1 469D          drawObject(341, 255, 255)
+       1 46A4          breakHere()
+       1 46A5          walkActorTo(1, 180, 95)
+       4 46AB          wait.forActor(1)
+       1 46AE          setBoxFlags(3, 128)
+       1 46B1          breakHere()
+       1 46B2          putActor(1, 180, 95)
+       1 46B8          breakHere()
+       1 46B9          setBoxFlags(3, 0)
+       1 46BC          endCutscene()
+                   }
+               }
+       - 46C3  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 15 local 201  [46C4..4743), 24 instructions
+       3 46C4  setClass(2, [0, 148, 150])
+       3 46D1  actorOps(2) SO_COSTUME(63) SO_ELEVATION(0)
+       3 46D9  L5 = setVarRange[5](341, 365, 322, 287, 315)
+       3 46E7  L10 = setVarRange[5](58, 83, 69, 80, 86)
+       3 46F0  L0 = 5
+               loop {
+      59 46F5      L1 = getRandomNr(4)
+      59 46F9      if (L0 == L1) continue
+      41 4700      L0 = L1
+      41 4705      L2 = Local[5 + L0]
+      41 470C      L3 = Local[10 + L0]
+      41 4713      animateActor(2, 250)
+      41 4716      putActorInRoom(2, 15)
+      41 4719      putActor(2, L2, L3)
+      41 471F      animateActor(2, 6)
+      41 4722      L4 = 1
+                   do {
+     283 4727          breakHere()
+     282 4728          L4++
+     282 472B      } until (L4 > 7)
+      40 4732      putActorInRoom(2, 0)
+      40 4735      L2 = getRandomNr(120)
+      40 4739      L2++
+      40 473C      delayVariable(L2)
+               }
+       - 4742  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 15 local 202  [4743..4750), 2 instructions
+       2 4743  actorOps(1) SO_PALETTE(7, 8) SO_PALETTE(3, 0) SO_PALETTE(8, 0)
+       2 474F  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 15 object 338  [0016..0045), 10 instructions
+// at 0,0 size 128x80
+
+             on verb 56 reached (after walking there):
+       2 0016      cutscene([])
+       2 0018      drawObject(342, 255, 255)
+       2 001F      setClass(1, [146])
+       2 0026      walkActorTo(1, 62, 124)
+      48 002C      wait.forActor(1)
+       2 002F      setClass(1, [0])
+       2 0036      endCutscene()
+       2 0037      Var[124] = 0
+       2 003C      loadRoomWithEgo(418, 23, 396, 134)
+       - 0044      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 15 object 339  [0016..002A), 4 instructions
+// at 296,0 size 128x104
+
+             on verb 56 reached (after walking there):
+       1 0016      L0 = getActorWalkBox(1)
+       1 001A      if (L0 == 9) {
+       1 0021          loadRoomWithEgo(344, 16, 580, 117)
+                   }
+       - 0029      stopObjectCode()
+

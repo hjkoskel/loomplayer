@@ -1,0 +1,30 @@
+// room 67
+// 1 local scripts, 0 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 67 entry  [10DA..10E7), 3 instructions
+       1 10DA  Var[174] = 200
+       1 10DF  drawObject(868, 255, 255)
+       1 10E6  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 67 exit  [10D9..10DA), 1 instructions
+       1 10D9  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 67 local 200  [10E7..1122), 14 instructions
+       - 10E7  drawObject(868, 255, 255)
+       - 10EE  delay(60)
+       - 10F2  drawObject(867, 255, 255)
+       - 10F9  breakHere()
+       - 10FA  drawObject(868, 255, 255)
+       - 1101  breakHere()
+       - 1102  drawObject(869, 255, 255)
+       - 1109  breakHere()
+       - 110A  drawObject(870, 255, 255)
+       - 1111  breakHere()
+       - 1112  drawObject(869, 255, 255)
+       - 1119  breakHere()
+       - 111A  drawObject(868, 255, 255)
+       - 1121  stopObjectCode()
+

@@ -1,0 +1,27 @@
+// room 64
+// 0 local scripts, 1 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 64 entry  [2479..2497), 7 instructions
+       1 2479  if (videomode != 4) {
+       1 2480      roomOps(1, 5) SO_ROOM_COLOR()
+               }
+       1 2486  if (Bit[218.4]) {
+       - 248B      setState(827, 1)
+               } else {
+       1 2492      setState(827, 0)
+               }
+       1 2496  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 64 exit  [2478..2479), 1 instructions
+       1 2478  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 64 object 826  [0019..0022), 2 instructions
+// at 0,0 size 320x144
+
+             on verb 54 examine (double-click, or the icon), 56 reached (after walking there):
+       1 0019      loadRoomWithEgo(168, 4, -1, -1)
+       - 0021      stopObjectCode()
+

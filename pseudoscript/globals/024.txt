@@ -1,0 +1,9 @@
+// global 24  [0004..0025), 7 instructions
+
+       - 0004  L1 = L0
+       - 0009  L1 *= 2
+       - 000E  L2 = drafts[L1]
+       - 0015  L3 = L2
+       - 001A  L3 &= 8192
+       - 001F  draftKnown = L3
+       - 0024  stopObjectCode()

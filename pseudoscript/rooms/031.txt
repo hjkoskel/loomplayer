@@ -1,0 +1,365 @@
+// room 31: pool, dry hole, sphere
+// 5 local scripts, 4 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 31 entry  [2A78..2AE0), 23 instructions
+// starts: global 16, global 17
+       4 2A78  Var[174] = 203
+       4 2A7D  startScript(16, [16])
+       4 2A83  startScript(17, [0])
+       4 2A89  resourceRoutines.loadCostume(4)
+       4 2A8C  resourceRoutines.loadCostume(99)
+       4 2A8F  resourceRoutines.loadCostume(151)
+       4 2A92  resourceRoutines.loadCostume(101)
+       4 2A95  if (Bit[219.1]) {
+       3 2A9A      startScript(201, [])   // 201: this room's local script
+               } else {
+       1 2AA0      startScript(202, [])   // 202: this room's local script
+               }
+       4 2AA3  resourceRoutines.loadCostume(98)
+       4 2AA6  setClass(2, [0, 150, 148])
+       4 2AB3  actorOps(2) SO_COSTUME(98) SO_ELEVATION(0) SO_PALETTE(5, 1)
+       4 2ABE  animateActor(2, 250)
+       4 2AC1  putActorInRoom(2, 31)
+       4 2AC4  putActor(2, 404, 22)
+       4 2ACA  animateActor(2, 6)
+       4 2ACD  if (ifClassOfIs(508, [131])) {
+       3 2AD6      setBoxFlags(0, 128)
+               } else {
+       1 2ADC      setBoxFlags(0, 0)
+               }
+       4 2ADF  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 31 exit  [2A77..2A78), 1 instructions
+       4 2A77  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 31 local 200  [2AE0..2C3D), 102 instructions
+// starts: global 23, global 25, global 28, global 30
+       1 2AE0  cutscene([])
+       1 2AE2  setClass(7, [0, 150, 149])
+       1 2AEF  actorOps(7) SO_COSTUME(101) SO_ELEVATION(0)
+       1 2AF7  animateActor(7, 250)
+       1 2AFA  L2 = 3
+               do {
+       4 2AFF      setClass(L2, [0, 150, 148])
+       4 2B0C      actorOps(L2) SO_COSTUME(99) SO_ELEVATION(0)
+       4 2B15      animateActor(L2, 250)
+       4 2B19      L2++
+       4 2B1C  } until (L2 > 6)
+       1 2B23  startScript(28, [])   // 28: forget the notes spun
+       1 2B26  startScript(23, [10])   // 23: unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+       1 2B2C  beginOverride()
+       - 2B2E  goto L_2C1B
+       1 2B31  putActorInRoom(4, 31)
+       1 2B34  putActor(4, 140, 132)
+       1 2B3A  animateActor(4, 7)
+       1 2B3D  breakHere()
+       1 2B3E  breakHere()
+       1 2B3F  breakHere()
+       1 2B40  breakHere()
+       1 2B41  breakHere()
+       1 2B42  putActorInRoom(5, 31)
+       1 2B45  putActor(5, 97, 107)
+       1 2B4B  animateActor(5, 8)
+       1 2B4E  breakHere()
+       1 2B4F  breakHere()
+       1 2B50  L1 = draftNotes[0]
+       1 2B57  startScript(30, [L1])
+       1 2B5D  putActorInRoom(7, 31)
+       1 2B60  putActor(7, 124, 119)
+       1 2B66  animateActor(7, 6)
+       1 2B69  breakHere()
+       1 2B6A  breakHere()
+       1 2B6B  breakHere()
+       1 2B6C  animateActor(7, 7)
+       1 2B6F  breakHere()
+       1 2B70  breakHere()
+       1 2B71  breakHere()
+       1 2B72  breakHere()
+       1 2B73  putActorInRoom(4, 0)
+       1 2B76  breakHere()
+       1 2B77  breakHere()
+       1 2B78  breakHere()
+       1 2B79  breakHere()
+       1 2B7A  putActorInRoom(3, 31)
+       1 2B7D  putActor(3, 160, 107)
+       1 2B83  animateActor(3, 6)
+       1 2B86  L1 = draftNotes[1]
+       1 2B8D  startScript(30, [L1])
+       1 2B93  breakHere()
+       1 2B94  breakHere()
+       1 2B95  breakHere()
+       1 2B96  breakHere()
+       1 2B97  breakHere()
+       1 2B98  putActorInRoom(6, 31)
+       1 2B9B  putActor(6, 56, 122)
+       1 2BA1  animateActor(6, 9)
+       1 2BA4  breakHere()
+       1 2BA5  breakHere()
+       1 2BA6  putActorInRoom(5, 0)
+       1 2BA9  breakHere()
+       1 2BAA  breakHere()
+       1 2BAB  breakHere()
+       1 2BAC  breakHere()
+       1 2BAD  L1 = draftNotes[2]
+       1 2BB4  startScript(30, [L1])
+       1 2BBA  L0 = 1
+               do {
+       7 2BBF      breakHere()
+       7 2BC0      L0++
+       7 2BC3  } until (L0 > 7)
+       1 2BCA  putActorInRoom(3, 0)
+       1 2BCD  breakHere()
+       1 2BCE  breakHere()
+       1 2BCF  breakHere()
+       1 2BD0  breakHere()
+       1 2BD1  L1 = draftNotes[3]
+       1 2BD8  startScript(30, [L1])
+       1 2BDE  L0 = 1
+               do {
+       7 2BE3      breakHere()
+       7 2BE4      L0++
+       7 2BE7  } until (L0 > 7)
+       1 2BEE  putActorInRoom(6, 0)
+       1 2BF1  breakHere()
+       1 2BF2  print(1) center text("Is that MY reflection? Ugh.")
+      34 2C12  wait.forMessage()
+       1 2C14  breakHere()
+       1 2C15  animateActor(7, 8)
+       1 2C18  breakHere()
+       1 2C19  breakHere()
+       1 2C1A  breakHere()
+               L_2C1B:
+       1 2C1B  putActorInRoom(7, 0)
+       1 2C1E  if (override) {
+       - 2C23      wait until (!notePlaying)   // one check a tick
+       - 2C29      putActorInRoom(3, 0)
+       - 2C2C      putActorInRoom(4, 0)
+       - 2C2F      putActorInRoom(5, 0)
+       - 2C32      putActorInRoom(6, 0)
+               }
+       1 2C35  startScript(25, [10])
+       1 2C3B  endCutscene()
+       1 2C3C  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 31 local 201  [2C3D..2C77), 10 instructions
+       4 2C3D  Bit[219.1] = 1
+       4 2C42  setClass(523, [152])   // 523 "pool"
+       4 2C49  setClass(524, [24])   // 524 "dry hole"
+       4 2C50  setClass(525, [24])   // 525 "sphere"
+       4 2C57  drawObject(530, 255, 255)
+       4 2C5E  drawObject(531, 255, 255)
+       4 2C65  drawObject(532, 255, 255)
+       4 2C6C  drawObject(533, 255, 255)
+       4 2C73  setBoxFlags(7, 0)
+       4 2C76  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 31 local 202  [2C77..2CB1), 10 instructions
+       2 2C77  Bit[219.1] = 0
+       2 2C7C  setClass(523, [24])   // 523 "pool"
+       2 2C83  setClass(524, [152])   // 524 "dry hole"
+       2 2C8A  setClass(525, [152])   // 525 "sphere"
+       2 2C91  drawObject(526, 255, 255)
+       2 2C98  drawObject(527, 255, 255)
+       2 2C9F  drawObject(528, 255, 255)
+       2 2CA6  drawObject(529, 255, 255)
+       2 2CAD  setBoxFlags(7, 128)
+       2 2CB0  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 31 local 203  [2CB1..2DC6), 64 instructions
+// starts: global 8, global 40
+       2 2CB1  cutscene([0])
+       2 2CB6  draftHandled = 1
+       2 2CBB  wait until (!notePlaying)   // one check a tick
+       2 2CC1  draftReady = 0
+      10 2CC6  wait until (!spinning)   // one check a tick
+       2 2CCC  selectedObj = 0
+       2 2CD1  startScript(8, [0])   // 8: show object L0's icon (0: none)
+       2 2CD7  breakHere()
+       2 2CD8  if (Bit[219.1]) {
+       1 2CDD      walkActorToObject(1, 523)   // 523 "pool"
+      21 2CE1      wait.forActor(1)
+               }
+       2 2CE4  setClass(3, [0, 150, 148])
+       2 2CF1  actorOps(3) SO_COSTUME(4) SO_ELEVATION(0)
+       2 2CF9  animateActor(3, 250)
+       2 2CFC  setClass(4, [0, 150, 148])
+       2 2D09  actorOps(4) SO_COSTUME(151) SO_ELEVATION(0)
+       2 2D11  animateActor(4, 250)
+       2 2D14  setClass(5, [0, 150, 148])
+       2 2D21  actorOps(5) SO_COSTUME(151) SO_ELEVATION(0)
+       2 2D29  animateActor(5, 250)
+       2 2D2C  putActorInRoom(3, 31)
+       2 2D2F  putActor(3, 106, 125)
+       2 2D35  startScript[freezeRes](40, [23])   // 40: music L0 (unless off)
+       2 2D3B  animateActor(3, 6)
+       2 2D3E  L0 = 1
+               do {
+      12 2D43      breakHere()
+      12 2D44      L0++
+      12 2D47  } until (L0 > 6)
+       2 2D4E  animateActor(3, 7)
+       2 2D51  L0 = 1
+               do {
+      12 2D56      breakHere()
+      12 2D57      L0++
+      12 2D5A  } until (L0 > 6)
+       2 2D61  putActorInRoom(4, 31)
+       2 2D64  putActor(4, 77, 115)
+       2 2D6A  putActorInRoom(5, 31)
+       2 2D6D  putActor(5, 144, 115)
+       2 2D73  animateActor(4, 6)
+       2 2D76  animateActor(5, 7)
+       2 2D79  L0 = 1
+               do {
+      18 2D7E      breakHere()
+      18 2D7F      L0++
+      18 2D82  } until (L0 > 9)
+       2 2D89  if (Bit[219.1]) {
+       1 2D8E      startScript(202, [])   // 202: this room's local script
+               } else {
+       1 2D94      startScript(201, [])   // 201: this room's local script
+               }
+       2 2D97  L0 = 1
+               do {
+      18 2D9C      breakHere()
+      18 2D9D      L0++
+      18 2DA0  } until (L0 > 9)
+       2 2DA7  putActorInRoom(4, 0)
+       2 2DAA  putActorInRoom(5, 0)
+       2 2DAD  animateActor(3, 8)
+       2 2DB0  L0 = 1
+               do {
+      12 2DB5      breakHere()
+      12 2DB6      L0++
+      12 2DB9  } until (L0 > 6)
+       2 2DC0  putActorInRoom(3, 0)
+       2 2DC3  breakHere()
+       2 2DC4  endCutscene()
+       2 2DC5  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 31 local 204  [2DC6..2E56), 34 instructions
+// starts: global 40
+       - 2DC6  cutscene([0])
+       - 2DCB  draftHandled = 1
+       - 2DD0  wait until (!notePlaying)   // one check a tick
+       - 2DD6  draftReady = 0
+       - 2DDB  wait until (!spinning)   // one check a tick
+       - 2DE1  setClass(8, [0, 150, 149])
+       - 2DEE  actorOps(8) SO_COSTUME(4) SO_ELEVATION(100) SO_PALETTE(11, 14) SO_PALETTE(3, 12) SO_PALETTE(9, 4)
+       - 2DFF  animateActor(8, 250)
+       - 2E02  putActorInRoom(8, 31)
+       - 2E05  putActor(8, 66, 233)
+       - 2E0B  startScript[freezeRes](40, [13])   // 40: music L0 (unless off)
+       - 2E11  animateActor(8, 6)
+       - 2E14  L0 = 1
+               do {
+       - 2E19      breakHere()
+       - 2E1A      L0++
+       - 2E1D  } until (L0 > 6)
+       - 2E24  animateActor(8, 7)
+       - 2E27  L0 = 1
+               do {
+       - 2E2C      breakHere()
+       - 2E2D      L0++
+       - 2E30  } until (L0 > 12)
+       - 2E37  animateActor(8, 8)
+       - 2E3A  L0 = 1
+               do {
+       - 2E3F      breakHere()
+       - 2E40      L0++
+       - 2E43  } until (L0 > 6)
+       - 2E4A  putActorInRoom(8, 0)
+       - 2E4D  breakHere()
+       - 2E4E  wait until (!music)   // one check a tick
+       - 2E54  endCutscene()
+       - 2E55  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 31 object 521  [0016..001A), 2 instructions
+// at 248,0 size 72x120
+// starts: global 83
+
+             on verb 56 reached (after walking there):
+       1 0016      startScript(83, [])
+       - 0019      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 31 object 523 "pool"  [002C..00A6), 13 instructions
+// at 24,112 size 120x32
+// starts: global 41
+
+             on verb 57 icon (sets iconImage):
+       1 002C      iconImage = 534
+       1 0031      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       1 0032      draftHandled = 1
+       1 0037      startScript(200, [])   // 200: this room's local script
+       1 003A      stopObjectCode()
+
+             on verb 58 draft opening, 69 draft emptying:
+       1 003B      startScript(203, [])   // 203: this room's local script
+       1 003E      stopObjectCode()
+
+             on verb 59 draft opening reversed (closing), 70 draft emptying reversed (filling):
+       - 003F      startScript(41, [8, 106, 125, 0])   // 41: a draft that does nothing here: the puff over the object
+       - 004E      print(1) center text("Plenty full enough already.")
+       - 006E      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 006F      startScript(41, [8, 106, 125, 0])   // 41: a draft that does nothing here: the puff over the object
+       - 007E      print(1) center text("That draft won't work on the pool.")
+       - 00A5      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 31 object 524 "dry hole"  [0030..00B0), 12 instructions
+// at 0,112 size 64x32
+// starts: global 41
+
+             on verb 57 icon (sets iconImage):
+       1 0030      iconImage = 535
+       1 0035      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       - 0036      print(1) center text("Dry as a bone.")
+       - 0049      stopObjectCode()
+
+             on verb 59 draft opening reversed (closing), 70 draft emptying reversed (filling):
+       1 004A      startScript(203, [])   // 203: this room's local script
+       1 004D      stopObjectCode()
+
+             on verb 58 draft opening, 69 draft emptying:
+       - 004E      startScript(41, [8, 32, 116, 0])   // 41: a draft that does nothing here: the puff over the object
+       - 005D      print(1) center text("Already dry as a bone.")
+       - 0078      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 0079      startScript(41, [8, 32, 116, 0])   // 41: a draft that does nothing here: the puff over the object
+       - 0088      print(1) center text("That draft won't work on the pool.")
+       - 00AF      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 31 object 525 "sphere"  [0022..0059), 7 instructions
+// at 48,120 size 32x24
+// starts: global 111
+
+             on verb 57 icon (sets iconImage):
+     204 0022      iconImage = 536
+     204 0027      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       3 0028      startScript(111, [])
+       - 002B      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 002C      startScript(204, [])   // 204: this room's local script
+       - 002F      print(1) center text("That draft won't work on the sphere.")
+       - 0058      stopObjectCode()
+

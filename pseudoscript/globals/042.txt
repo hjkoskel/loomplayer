@@ -1,0 +1,42 @@
+// global 42  [0004..00A8), 36 instructions
+// started by: global 44, room 2 entry, room 3 entry, room 4 entry, room 10 entry, room 34 entry, room 34 local 214, room 49 entry, room 51 entry, room 66 entry
+
+      17 0004  setClass(2, [0, 148, 150])
+      17 0011  actorOps(2) SO_COSTUME(5) SO_ELEVATION(0)
+      17 0019  animateActor(2, 250)
+      17 001C  L2 = L0
+      17 0021  L0--
+               loop {
+    2187 0024      breakHere()
+    2186 0025      if (have_msg) continue
+                   do {
+     542 002A          L1 = getRandomNr(L0)
+     542 002F      } until (L1 != L2)
+     446 0036      L2 = L1
+     446 003B      L3 = Var[179 + L2]
+     446 0042      L4 = Var[187 + L2]
+     446 0049      putActorInRoom(2, room)
+     446 004D      putActor(2, L3, L4)
+     446 0053      L6 = getRandomNr(2)
+     446 0057      L6 += 6
+     446 005C      Bit[215.9] = 1
+     446 0061      animateActor(2, L6)
+     446 0065      if (L6 == 6) {
+     148 006C          L5 = 11
+     298 0074      } else if (L6 == 7) {
+     148 007B          L5 = 7
+                   } else {
+     150 0083          L5 = 5
+                   }
+                   do {
+    3396 0088          breakHere()
+    3393 0089          L5--
+    3393 008C      } until (!L5)
+     443 0091      putActorInRoom(2, 0)
+     443 0094      breakHere()
+     443 0095      Bit[215.9] = 0
+     443 009A      L3 = getRandomNr(60)
+     443 009E      L3++
+     443 00A1      delayVariable(L3)
+               }
+       - 00A7  stopObjectCode()

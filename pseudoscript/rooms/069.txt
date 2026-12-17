@@ -1,0 +1,473 @@
+// room 69
+// 6 local scripts, 15 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 entry  [1180..11D4), 22 instructions
+       1 1180  if (soundcard == 4) {
+       - 1187      resourceRoutines.loadSound(41)
+       - 118A      resourceRoutines.loadSound(42)
+       - 118D      resourceRoutines.loadSound(48)
+               } else {
+       1 1193      if (soundcard == 3) {
+       - 119A          resourceRoutines.loadSound(22)
+                   } else {
+       1 11A0          resourceRoutines.loadSound(16)
+                   }
+       1 11A3      resourceRoutines.loadSound(9)
+       1 11A6      resourceRoutines.loadSound(10)
+               }
+       1 11A9  Bit[214.10] = 0
+       1 11AE  verb_script = 200
+       1 11B3  resourceRoutines.loadScript(40)
+       1 11B6  notesSpun = 1
+       1 11BB  Var[82] = setVarRange[4](0, 0, 0, 0)
+       1 11C3  Bit[214.14] = 0
+       1 11C8  setState(899, 0)
+       1 11CC  startScript(202, [])   // 202: this room's local script
+       1 11CF  cursorCommand.cursorOn()
+       1 11D1  cursorCommand.userputOn()
+       1 11D3  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 exit  [116B..1180), 5 instructions
+       1 116B  stopScript(202)   // 202: this room's local script
+       1 116D  notesSpun = 0
+       1 1172  Var[99] = 0
+       1 1177  Var[82] = setVarRange[4](0, 0, 0, 0)
+       1 117F  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 local 200  [11D4..11F6), 6 instructions
+       1 11D4  if (L0 == 2) {
+       1 11DB      me = findObject(virt_mouse_x, virt_mouse_y)
+       1 11E2      if (me && ifClassOfIs(me, [24])) {
+       1 11F0          startObject(me, 255, [])
+                   }
+               }
+       1 11F5  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 local 201  [11F6..150F), 127 instructions
+       - 11F6  setClass(877, [152])
+       - 11FD  setClass(878, [152])
+       - 1204  setClass(879, [152])
+       - 120B  drawBox(120, 64, 200, 128, 0)
+       - 1216  stopScript(202)   // 202: this room's local script
+       - 1218  L1 = expr(tmr_1 virt_mouse_x + virt_mouse_y + )
+       - 1227  L1 &= 255
+       - 122C  L3 = 0
+               do {
+       - 1231      L2 = getRandomNr(255)
+       - 1235      L3++
+       - 1238  } until (L3 > L1)
+       - 123F  L7 = expr({result = getRandomNr(5)} 1 + )
+       - 124C  L8 = expr({result = getRandomNr(3)} 1 + )
+       - 1259  L9 = 1
+       - 125E  L4 = L8
+       - 1263  L5 = L9
+               do {
+       - 1268      L4 += 17
+       - 126D      L5--
+       - 1270  } until (!L5)
+       - 1275  L4 += L7
+       - 127A  L4 += L7
+       - 127F  if (L8 >= 3) {
+       - 1286      L4 -= 2
+               }
+       - 128B  L4 += L7
+       - 1290  if (L7 < 5) {
+       - 1297      L4 += 3
+               }
+       - 129C  L4 += 12
+               do {
+       - 12A1      L4 -= 9
+       - 12A6  } until (L4 < 12)
+       - 12AD  draftNotes[2] = L4
+       - 12B4  L4 += L8
+       - 12B9  L4 += L7
+       - 12BE  L4 += 19
+       - 12C3  if (L7 > 7) {
+       - 12CA      L4 -= 5
+               }
+       - 12CF  L4 += 7
+               do {
+       - 12D4      L4 -= 7
+       - 12D9  } until (L4 < 8)
+       - 12E0  L4 += 19
+       - 12E5  L6 = draftNotes[2]
+       - 12EC  if (L4 <= L6) {
+       - 12F3      L4 += L6
+               }
+               do {
+       - 12F8      L4 -= 12
+       - 12FD  } until (L4 <= 11)
+       - 1304  draftNotes[3] = L4
+       - 130B  L4 += L8
+       - 1310  L4 += L8
+       - 1315  L4 += L8
+       - 131A  L4 += L7
+       - 131F  L4 += 14
+       - 1324  if (L7 < 10) {
+       - 132B      L4 += L7
+               }
+               do {
+       - 1330      L4 -= 5
+       - 1335  } until (L4 < 10)
+       - 133C  L6 = draftNotes[3]
+       - 1343  if (L4 != L6) {
+       - 134A      L6 = draftNotes[2]
+       - 1351      L4 += L6
+               }
+       - 1356  L4 += 23
+               do {
+       - 135B      L4 -= 12
+       - 1360  } until (L4 < 12)
+       - 1367  draftNotes[1] = L4
+       - 136E  L4 += L8
+       - 1373  L4 += L8
+       - 1378  L4 += L8
+       - 137D  L4 += L7
+       - 1382  L4 += 13
+       - 1387  if (L8 > 7) {
+       - 138E      L4 += 6
+               }
+               do {
+       - 1393      L4 -= 8
+       - 1398  } until (L4 < 17)
+       - 139F  L6 = draftNotes[1]
+       - 13A6  if (L4 > L6) {
+       - 13AD      L6 = draftNotes[3]
+       - 13B4      L4 += L6
+               }
+       - 13B9  L4 += 14
+               do {
+       - 13BE      L4 -= 12
+       - 13C3  } until (L4 <= 11)
+       - 13CA  draftNotes[0] = L4
+       - 13D1  drawBox(0, 8, 319, 24, 0)
+       - 13DC  drawObject(886, 255, 255)
+       - 13E3  setClass(887, [24])
+       - 13EA  setClass(888, [24])
+       - 13F1  setClass(889, [24])
+       - 13F8  setClass(890, [24])
+       - 13FF  setClass(891, [24])
+       - 1406  setClass(892, [24])
+       - 140D  setClass(893, [24])
+       - 1414  setClass(894, [24])
+       - 141B  setClass(895, [24])
+       - 1422  setClass(896, [24])
+       - 1429  setClass(897, [24])
+       - 1430  setClass(898, [24])
+       - 1437  breakHere()
+       - 1438  if (L7 == 1) {
+       - 143F      drawObject(880, 255, 255)
+       - 1449  } else if (L7 == 2) {
+       - 1450      drawObject(882, 255, 255)
+       - 145A  } else if (L7 == 3) {
+       - 1461      drawObject(884, 255, 255)
+       - 146B  } else if (L7 == 4) {
+       - 1472      drawObject(883, 255, 255)
+       - 147C  } else if (L7 == 5) {
+       - 1483      drawObject(881, 255, 255)
+       - 148D  } else if (L7 == 6) {
+       - 1494      drawObject(885, 255, 255)
+               }
+       - 149E  if (L8 == 1) {
+       - 14A5      print(254) center at(160, 76) color(15) text("Throw")
+       - 14B9  } else if (L8 == 2) {
+       - 14C0      print(254) center at(160, 76) color(15) text("Beat")
+       - 14D3  } else if (L8 == 3) {
+       - 14DA      print(254) center at(160, 76) color(15) text("Treadle")
+       - 14F0  } else if (L8 == 4) {
+       - 14F7      print(254) center at(160, 76) color(15) text("Rest")
+               }
+       - 150A  breakHere()
+       - 150B  chainScript(204, [])   // 204: this room's local script
+       - 150E  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 local 202  [150F..15C0), 15 instructions
+       1 150F  breakHere()
+       1 1510  drawObject(877, 255, 255)
+       1 1517  drawObject(878, 255, 255)
+       1 151E  drawObject(879, 255, 255)
+       1 1525  breakHere()
+       1 1526  print(254) center at(160, 68) color(9) text("STANDARD")
+       1 153A  print(254) center at(160, 92) color(9) text("PRACTICE")
+       1 154E  print(254) center at(160, 116) color(9) text("EXPERT")
+       1 1560  breakHere()
+               loop {
+       3 1561      print(255) height(10) center at(160, 152) color(15) text("Select a Proficiency Level.\xFF<1>Refer to your Loom]^ manual for help.")
+                   do {
+     153 15B2          breakHere()
+     152 15B3          L0 = getRandomNr(255)
+     152 15B7      } until (!have_msg)
+               }
+       - 15BF  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 local 203  [15C0..17FB), 76 instructions
+// starts: global 40
+       - 15C0  startScript[freezeRes](40, [9])   // 40: music L0 (unless off)
+       - 15C6  breakHere()
+       - 15C7  breakHere()
+       - 15C8  L1 = 0
+               do {
+       - 15CD      L3 = draftNotes[L1]
+       - 15D4      L2 += L3
+       - 15D9      L1++
+       - 15DC  } until (L1 > 3)
+       - 15E3  if (!L2) {
+       - 15E8      Bit[214.14] = 1
+               }
+       - 15ED  if (notesSpun == 1) {
+       - 15F4      L3 = draftNotes[0]
+       - 15FB      if (L3 != L0) {
+       - 1602          Bit[214.14] = 1
+                   }
+       - 160A  } else if (notesSpun == 2) {
+       - 1611      L3 = draftNotes[1]
+       - 1618      if (L3 != L0) {
+       - 161F          Bit[214.14] = 1
+                   }
+       - 1627  } else if (notesSpun == 3) {
+       - 162E      L3 = draftNotes[2]
+       - 1635      if (L3 != L0) {
+       - 163C          Bit[214.14] = 1
+                   }
+       - 1644  } else if (notesSpun == 4) {
+       - 164B      L3 = draftNotes[3]
+       - 1652      if (L3 != L0) {
+       - 1659          Bit[214.14] = 1
+                   }
+               }
+       - 1661  notesSpun++
+       - 1664  if (notesSpun == 5) {
+       - 166B      stopScript(204)   // 204: this room's local script
+       - 166D      cursorCommand.cursorOff()
+       - 166F      cursorCommand.userputOff()
+       - 1671      Bit[214.14] = 0
+       - 1676      goto L_17AA
+       - 1679      if (Var[99] == 1) {
+       - 1680          startScript[freezeRes](40, [10])   // 40: music L0 (unless off)
+       - 1686          print(255) center at(160, 152) color(15) text("That's not right. Try again.")
+       - 16AE          wait.forMessage()
+       - 16B0          breakHere()
+       - 16B1          startScript(204, [])   // 204: this room's local script
+       - 16B7      } else if (Var[99] == 2) {
+       - 16BE          startScript[freezeRes](40, [10])   // 40: music L0 (unless off)
+       - 16C4          print(255) center at(160, 152) color(15) text("That's not right, either. Again?")
+       - 16F0          wait.forMessage()
+       - 16F2          breakHere()
+       - 16F3          startScript(204, [])   // 204: this room's local script
+                   } else {
+       - 16F9          startScript[freezeRes](40, [10])   // 40: music L0 (unless off)
+       - 16FF          print(255) center height(10) at(160, 152) color(15) text("The Secret Weave you entered is incorrect.\xFF<1>Refer to your Loom]^ manual for assistance.")
+       - 1765          wait.forMessage()
+       - 1767          breakHere()
+       - 1768          print(255) center text("Entering demonstration mode.")
+       - 1789          wait.forMessage()
+       - 178B          breakHere()
+                   }
+       - 178C      if (Var[99] == 3) {
+       - 1793          startScript(205, [])   // 205: this room's local script
+                   } else {
+       - 1799          notesSpun = 1
+       - 179E          Bit[214.14] = 0
+       - 17A3          cursorCommand.cursorOn()
+       - 17A5          cursorCommand.userputOn()
+                   }
+       - 17A7      goto L_17F9
+               L_17AA:
+       - 17AA      if (soundcard == 3) {
+       - 17B1          startScript[freezeRes](40, [22])   // 40: music L0 (unless off)
+                   } else {
+       - 17BA          startScript[freezeRes](40, [16])   // 40: music L0 (unless off)
+                   }
+       - 17C0      print(255) center at(160, 152) color(15) text("Welcome to the Age of the Great Guilds.")
+       - 17F3      wait.forMessage()
+       - 17F5      breakHere()
+       - 17F6      startScript(205, [])   // 205: this room's local script
+               }
+               L_17F9:
+       - 17F9  breakHere()
+       - 17FA  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 local 204  [17FB..187A), 4 instructions
+               loop {
+       - 17FB      print(255) height(10) center at(160, 152) color(15) text("What is the secret weave associated\xFF<1>with this Guild and Thread?\xFF<1>Refer to your Book of Patterns for help.")
+       - 1874      wait.forMessage()
+               }
+       - 1879  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 local 205  [187A..18C8), 20 instructions
+       1 187A  cursorCommand.cursorOff()
+       1 187C  cursorCommand.userputOff()
+       1 187E  setState(877, 0)
+       1 1882  setState(878, 0)
+       1 1886  setState(879, 0)
+       1 188A  setState(886, 0)
+       1 188E  setState(884, 0)
+       1 1892  setState(882, 0)
+       1 1896  setState(881, 0)
+       1 189A  setState(880, 0)
+       1 189E  setState(883, 0)
+       1 18A2  setState(885, 0)
+       1 18A6  stopScript(202)   // 202: this room's local script
+       1 18A8  stopScript(204)   // 204: this room's local script
+       1 18AA  breakHere()
+       1 18AB  drawBox(0, 0, 319, 143, 0)
+       1 18B6  drawBox(0, 144, 319, 199, 0)
+       1 18C1  breakHere()
+       1 18C2  Bit[214.10] = 1
+       1 18C7  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 object 877  [0016..0051), 10 instructions
+// at 120,88 size 80x16
+// starts: global 40
+
+             on verb 255 default:
+       1 0016      difficulty = 0
+       1 001B      startScript[freezeRes](40, [9])   // 40: music L0 (unless off)
+       1 0021      print(254) center at(160, 92) color(15) text("PRACTICE")
+       1 0035      breakHere()
+       1 0036      breakHere()
+       1 0037      breakHere()
+       1 0038      print(254) center at(160, 92) color(9) text("PRACTICE")
+       1 004C      breakHere()
+       1 004D      startScript(201, [])   // 201: this room's local script
+       1 0050      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 object 878  [0016..0051), 10 instructions
+// at 120,64 size 80x16
+// starts: global 40
+
+             on verb 255 default:
+       - 0016      difficulty = 1
+       - 001B      startScript[freezeRes](40, [9])   // 40: music L0 (unless off)
+       - 0021      print(254) center at(160, 68) color(15) text("STANDARD")
+       - 0035      breakHere()
+       - 0036      breakHere()
+       - 0037      breakHere()
+       - 0038      print(254) center at(160, 68) color(9) text("STANDARD")
+       - 004C      breakHere()
+       - 004D      startScript(201, [])   // 201: this room's local script
+       - 0050      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 object 879  [0016..004D), 10 instructions
+// at 120,112 size 80x16
+// starts: global 40
+
+             on verb 255 default:
+       - 0016      difficulty = 2
+       - 001B      startScript[freezeRes](40, [9])   // 40: music L0 (unless off)
+       - 0021      print(254) center at(160, 116) color(15) text("EXPERT")
+       - 0033      breakHere()
+       - 0034      breakHere()
+       - 0035      breakHere()
+       - 0036      print(254) center at(160, 116) color(9) text("EXPERT")
+       - 0048      breakHere()
+       - 0049      startScript(201, [])   // 201: this room's local script
+       - 004C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 object 887  [0016..001D), 2 instructions
+// at 64,88 size 32x24
+
+             on verb 255 default:
+       - 0016      startScript(203, [0])   // 203: this room's local script
+       - 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 object 888  [0016..001D), 2 instructions
+// at 96,88 size 32x24
+
+             on verb 255 default:
+       - 0016      startScript(203, [1])   // 203: this room's local script
+       - 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 object 889  [0016..001D), 2 instructions
+// at 128,88 size 32x24
+
+             on verb 255 default:
+       - 0016      startScript(203, [2])   // 203: this room's local script
+       - 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 object 890  [0016..001D), 2 instructions
+// at 160,88 size 32x24
+
+             on verb 255 default:
+       - 0016      startScript(203, [3])   // 203: this room's local script
+       - 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 object 891  [0016..001D), 2 instructions
+// at 192,88 size 32x24
+
+             on verb 255 default:
+       - 0016      startScript(203, [4])   // 203: this room's local script
+       - 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 object 892  [0016..001D), 2 instructions
+// at 224,88 size 32x24
+
+             on verb 255 default:
+       - 0016      startScript(203, [5])   // 203: this room's local script
+       - 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 object 893  [0016..001D), 2 instructions
+// at 64,112 size 32x24
+
+             on verb 255 default:
+       - 0016      startScript(203, [6])   // 203: this room's local script
+       - 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 object 894  [0016..001D), 2 instructions
+// at 96,112 size 32x24
+
+             on verb 255 default:
+       - 0016      startScript(203, [7])   // 203: this room's local script
+       - 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 object 895  [0016..001D), 2 instructions
+// at 128,112 size 32x24
+
+             on verb 255 default:
+       - 0016      startScript(203, [8])   // 203: this room's local script
+       - 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 object 896  [0016..001D), 2 instructions
+// at 160,112 size 32x24
+
+             on verb 255 default:
+       - 0016      startScript(203, [9])   // 203: this room's local script
+       - 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 object 897  [0016..001D), 2 instructions
+// at 192,112 size 32x24
+
+             on verb 255 default:
+       - 0016      startScript(203, [10])   // 203: this room's local script
+       - 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 69 object 898  [0016..001D), 2 instructions
+// at 224,112 size 32x24
+
+             on verb 255 default:
+       - 0016      startScript(203, [11])   // 203: this room's local script
+       - 001C      stopObjectCode()
+

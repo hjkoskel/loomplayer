@@ -1,0 +1,208 @@
+// global 85  [0004..05AE), 191 instructions
+// started by: room 34 local 201, room 34 object 562 "boy@@"
+// starts: global 210, global 211, global 216, global 217
+
+       1 0004  cutscene([1])
+       1 0009  Var[209] = 1
+       1 000E  stopScript(200)   // 200: this room's local script
+       1 0010  Bit[220.15] = 1
+       1 0015  breakHere()
+       1 0016  if (L0) {
+       - 001B      draftHandled = 1
+       - 0020      wait until (!notePlaying)   // one check a tick
+       - 0026      draftReady = 0
+       - 002B      wait until (!spinning)   // one check a tick
+       - 0031      startScript(217, [])   // 217: this room's local script
+                   do {
+       - 0034          breakHere()
+       - 0035          result = isScriptRunning(217)   // 217: this room's local script
+       - 0039      } until (!result)
+       - 003E      print(3) center at(160, 152) text("Who's playing music? You woke me up!")
+               } else {
+       1 006F      print(3) center at(160, 152) text("Yawn! Caught me napping.")
+               }
+       1 0091  beginOverride()
+       - 0093  goto L_053B
+      31 0096  wait.forMessage()
+       1 0098  breakHere()
+       1 0099  print(3) center text("Never saw anyone dressed like you before.")
+      46 00C7  wait.forMessage()
+       1 00C9  breakHere()
+       1 00CA  print(3) center text("What's your name?")
+      26 00E0  wait.forMessage()
+       1 00E2  breakHere()
+       1 00E3  print(1) center text("Bobbin Threadbare, of the Weavers.")
+      40 010A  wait.forMessage()
+       1 010C  breakHere()
+       1 010D  loadRoom(52)
+       1 010F  setCameraAt(160)
+       1 0112  L1 = 10
+               do {
+       2 0117      setClass(L1, [0, 150, 148])
+       2 0124      actorOps(L1) SO_COSTUME(147) SO_ELEVATION(0) SO_INIT_ANIMATION(1) SO_PALETTE(5, 1)
+       2 0132      if (videomode == 4) {
+       - 0139          actorOps(10) SO_PALETTE(14, 1)
+                   }
+       2 013F      animateActor(L1, 248)
+       2 0143      L1++
+       2 0146  } until (L1 > 11)
+       1 014D  putActorInRoom(10, 52)
+       1 0150  putActor(10, 90, 143)
+       1 0156  animateActor(10, 3)
+       1 0159  putActorInRoom(11, 52)
+       1 015C  putActor(11, 61, 143)
+       1 0162  animateActor(11, 6)
+       1 0165  breakHere()
+       1 0166  print(255) at(160, 40) color(142) text("Weavers, huh?\xFF<1>\xFF<1>No wonder your\xFF<1>cloak is so nice.")
+      48 01A3  wait.forMessage()
+       1 01A5  breakHere()
+       1 01A6  animateActor(10, 4)
+       1 01A9  breakHere()
+       1 01AA  breakHere()
+       1 01AB  print(255) at(160, 40) text("My real name is\xFF<1>Wellwrought, but\xFF<1>everyone calls me\xFF<1>Rusty.\xFF<1>\xFF<1>Rusty Nailbender.")
+      71 0205  wait.forMessage()
+       1 0207  breakHere()
+       1 0208  animateActor(10, 5)
+       1 020B  breakHere()
+       1 020C  breakHere()
+       1 020D  print(255) at(160, 48) text("I'm supposed to be\xFF<1>gathering firewood.\xFF<1>\xFF<1>But this plateau's\xFF<1>been picked clean.")
+      72 0267  wait.forMessage()
+       1 0269  breakHere()
+       1 026A  loadRoom(34)
+       1 026C  setCameraAt(160)
+       1 026F  actorOps(3) SO_COSTUME(103) SO_STEP_DIST(4, 2) SO_ELEVATION(0) SO_INIT_ANIMATION(8) SO_WALK_ANIMATION(9) SO_STAND_ANIMATION(10) SO_TALK_ANIMATION(4, 5) SO_TALK_COLOR(142)
+       1 0285  animateActor(3, 249)
+       1 0288  putActorInRoom(3, 34)
+       1 028B  putActor(3, 72, 106)
+       1 0291  animateActor(3, 10)
+       1 0294  breakHere()
+       1 0295  print(1) center at(160, 152) text("What's your Guild, Rusty?")
+      32 02B8  wait.forMessage()
+       1 02BA  breakHere()
+       1 02BB  print(3) center text("Follow me. I'll show you.")
+      32 02D9  wait.forMessage()
+       1 02DB  breakHere()
+       1 02DC  startScript(210, [])   // 210: this room's local script
+       1 02DF  breakHere()
+       1 02E0  breakHere()
+       1 02E1  breakHere()
+       1 02E2  breakHere()
+       1 02E3  animateActor(1, 247)
+       1 02E6  breakHere()
+       1 02E7  breakHere()
+       1 02E8  breakHere()
+       1 02E9  breakHere()
+       1 02EA  breakHere()
+       1 02EB  breakHere()
+       1 02EC  breakHere()
+       1 02ED  breakHere()
+       1 02EE  animateActor(1, 245)
+       1 02F1  breakHere()
+       1 02F2  breakHere()
+       1 02F3  breakHere()
+       1 02F4  breakHere()
+       1 02F5  walkActorTo(1, 332, 79)
+               do {
+      39 02FB      breakHere()
+      39 02FC      L3 = getActorX(3)
+      39 0301  } until (L3 > 280)
+       1 0308  panCameraTo(464)
+      39 030B  wait.forCamera()
+       1 030D  wait.forActor(1)
+               do {
+       1 0310      breakHere()
+       1 0311      result = isScriptRunning(210)   // 210: this room's local script
+       1 0315  } until (!result)
+       1 031A  print(3) center text("That's us. The Guild of Blacksmiths.")
+      41 0343  wait.forMessage()
+       1 0345  breakHere()
+       1 0346  print(1) center text("Never would have guessed.")
+      32 0364  wait.forMessage()
+       1 0366  breakHere()
+       1 0367  print(3) center text("Our city's been here since before\xFF<1>the Shadows.")
+      49 039B  wait.forMessage()
+       1 039D  breakHere()
+       1 039E  walkActorTo(3, 242, 88)
+       1 03A4  breakHere()
+       1 03A5  breakHere()
+       1 03A6  print(3) center text("We call it the Forge.")
+       1 03C0  L2 = 1
+               do {
+      10 03C5      breakHere()
+      10 03C6      L2++
+      10 03C9  } until (L2 > 10)
+       1 03D0  actorFollowCamera(3)
+       1 03D2  animateActor(1, 246)
+       1 03D5  breakHere()
+       1 03D6  breakHere()
+       1 03D7  animateActor(1, 244)
+       1 03DA  L2 = 1
+               do {
+       6 03DF      breakHere()
+       6 03E0      L2++
+       6 03E3  } until (L2 > 6)
+       1 03EA  walkActorTo(1, 292, 80)
+      17 03F0  wait.forActor(3)
+       1 03F3  animateActor(3, 245)
+       1 03F6  breakHere()
+       1 03F7  breakHere()
+       1 03F8  if (have_msg) {
+       - 03FD      animateActor(3, 4)
+               }
+       1 0400  wait.forMessage()
+       1 0402  breakHere()
+       1 0403  print(3) center text("So. What brings a Weaver to these parts?")
+      45 0430  wait.forMessage()
+       1 0432  breakHere()
+       1 0433  startScript(211, [])   // 211: this room's local script
+       1 0436  walkActorToObject(1, 562)   // 562 "boy@@"
+       1 043A  breakHere()
+       1 043B  print(1) center text("I'm looking for a flock of swans.\xFF<1>Did you see any pass this way?")
+      52 0481  wait.forActor(1)
+       1 0484  print(3) center text("Sorry. No swans around here.\xFF<1>Plenty of vultures, though.")
+      57 04C2  wait.forMessage()
+       1 04C4  breakHere()
+       1 04C5  print(3) center text("Yawn! All this talk makes me sleepy.")
+      41 04EE  wait.forMessage()
+       1 04F0  breakHere()
+       1 04F1  print(3) center text("Wake me if you find your swans.\xFF<1>Never seen one before.")
+       1 052D  breakHere()
+       1 052E  startScript(216, [])   // 216: this room's local script
+               do {
+      75 0531      breakHere()
+      75 0532      result = isScriptRunning(216)   // 216: this room's local script
+      75 0536  } until (!result)
+               L_053B:
+       1 053B  if (override) {
+       - 0540      animateActor(1, 255)
+       - 0543      animateActor(3, 255)
+       - 0546      if (room != 34) {
+       - 054D          loadRoom(34)
+       - 054F          setCameraAt(160)
+                   } else {
+       - 0555          stopScript(216)   // 216: this room's local script
+       - 0557          stopScript(211)   // 211: this room's local script
+       - 0559          stopScript(210)   // 210: this room's local script
+                   }
+       - 055B      setClass(3, [0])
+       - 0562      actorOps(3) SO_COSTUME(112)
+       - 0567      animateActor(3, 250)
+       - 056A      putActorInRoom(3, 34)
+       - 056D      putActor(3, 72, 106)
+       - 0573      if (Bit[217.7]) {
+       - 0578          if (videomode == 4) {
+       - 057F              actorOps(3) SO_PALETTE(8, 0) SO_PALETTE(7, 15)
+                       }
+       - 0588          animateActor(3, 2)
+                   } else {
+       - 058E          animateActor(3, 3)
+                   }
+       - 0591      putActorAtObject(1, 562)   // 562 "boy@@"
+       - 0595      breakHere()
+               }
+       1 0596  actorFollowCamera(1)
+       1 0598  setObjectName(562, "Rusty")   // 562 "boy@@"
+       1 05A1  print(1) center at(160, msgY) text("")
+       1 05AB  breakHere()
+       1 05AC  endCutscene()
+       1 05AD  stopObjectCode()

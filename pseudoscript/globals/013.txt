@@ -1,0 +1,19 @@
+// global 13  [0004..005B), 12 instructions
+// "I suppose I ought to point at something first."
+// started by: global 9, global 10
+// starts: global 21, global 28
+
+       - 0004  cutscene([0])
+       - 0009  startScript(28, [])   // 28: forget the notes spun
+       - 000C  startScript(21, [])   // 21: spinning ends
+               do {
+       - 000F      breakHere()
+       - 0010      result = isScriptRunning(21)   // 21: spinning ends
+       - 0014  } until (!result)
+       - 0019  breakHere()
+       - 001A  if (!Bit[214.12]) {
+       - 001F      print(1) center at(160, msgY) text("I suppose I ought to point\xFF<1>at something first.")
+               }
+       - 0058  breakHere()
+       - 0059  endCutscene()
+       - 005A  stopObjectCode()

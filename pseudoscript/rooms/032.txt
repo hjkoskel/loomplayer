@@ -1,0 +1,59 @@
+// room 32
+// 0 local scripts, 2 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 32 entry  [1C4C..1CA1), 17 instructions
+// starts: global 16, global 17
+       1 1C4C  startScript(16, [16])
+       1 1C52  startScript(17, [0])
+       1 1C58  setBoxFlags(0, 128)
+       1 1C5B  setBoxFlags(1, 128)
+       1 1C5E  setBoxFlags(2, 128)
+       1 1C61  if (lastRoom == 30) {
+       1 1C68      drawObject(540, 255, 255)
+               } else {
+       - 1C72      drawObject(541, 255, 255)
+               }
+       1 1C79  resourceRoutines.loadCostume(98)
+       1 1C7C  setClass(2, [0, 150, 148])
+       1 1C89  actorOps(2) SO_COSTUME(98) SO_ELEVATION(0)
+       1 1C91  animateActor(2, 250)
+       1 1C94  putActorInRoom(2, 32)
+       1 1C97  putActor(2, 53, 30)
+       1 1C9D  animateActor(2, 7)
+       1 1CA0  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 32 exit  [1C4B..1C4C), 1 instructions
+       1 1C4B  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 32 object 537  [0016..005B), 15 instructions
+// at 408,0 size 56x88
+
+             on verb 56 reached (after walking there):
+       - 0016      cutscene([0])
+       - 001B      animateActor(1, 255)
+       - 001E      setBoxFlags(0, 0)
+       - 0021      setBoxFlags(1, 0)
+       - 0024      setBoxFlags(2, 0)
+       - 0027      drawObject(540, 255, 255)
+       - 002E      setClass(1, [0, 146])
+       - 0038      walkActorTo(1, 430, 80)
+       - 003E      wait.forActor(1)
+       - 0041      setClass(1, [0])
+       - 0048      walkActorTo(1, 480, 80)
+       - 004E      wait.forActor(1)
+       - 0051      endCutscene()
+       - 0052      loadRoomWithEgo(509, 30, 954, 68)
+       - 005A      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 32 object 538  [0016..001A), 2 instructions
+// at 296,104 size 72x24
+// starts: global 81
+
+             on verb 56 reached (after walking there):
+       1 0016      startScript(81, [])
+       - 0019      stopObjectCode()
+

@@ -1,0 +1,15 @@
+// global 73  [0004..0049), 12 instructions
+// started by: global 69
+
+       1 0004  setClass(8, [0, 150, 148])
+       1 0011  actorOps(8) SO_COSTUME(67) SO_ELEVATION(0) SO_STEP_DIST(8, 2) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       1 0022  putActorInRoom(8, 24)
+       1 0025  putActor(8, 173, 59)
+       1 002B  walkActorTo(8, 352, 103)
+      25 0031  wait.forActor(8)
+       1 0034  actorOps(8) SO_WALK_ANIMATION(7) SO_STAND_ANIMATION(7)
+       1 003B  walkActorTo(8, 531, 59)
+      25 0041  wait.forActor(8)
+       1 0044  putActorInRoom(8, 0)
+       1 0047  breakHere()
+       1 0048  stopObjectCode()

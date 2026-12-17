@@ -1,0 +1,23 @@
+# Loom island, part 6: the dock and away
+click 62 131        # down the cliff path, as at the start
+idle
+click 20 140
+idle
+click 60 126
+idle
+click 20 60
+room 3
+idle
+dobj 163            # the dock
+room 10
+idle
+dobj 296            # the clam
+idle
+draft opening       # a gull gets its breakfast
+idle 60
+click 244 108       # into the water beside the fallen tree
+idle 30
+click 228 120       # onto the log: it carries Bobbin out to sea
+room 13
+idle 100
+checkpoint waterspout

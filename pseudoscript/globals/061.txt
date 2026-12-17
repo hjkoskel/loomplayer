@@ -1,0 +1,18 @@
+// global 61  [0004..0032), 13 instructions
+// started by: global 60
+// starts: global 203
+
+       1 0004  Var[124] = 0
+       1 0009  Var[113] = 369
+       1 000E  loadRoom(18)
+       1 0010  setCameraAt(160)
+       1 0013  breakHere()
+       1 0014  cutscene([])
+       1 0016  delay(60)
+       1 001A  startScript(203, [1, 40, 134])   // 203: this room's local script
+               do {
+      37 0026      breakHere()
+      37 0027      result = isScriptRunning(203)   // 203: this room's local script
+      37 002B  } until (!result)
+       1 0030  endCutscene()
+       1 0031  stopObjectCode()

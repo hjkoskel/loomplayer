@@ -1,0 +1,104 @@
+// global 6  [0004..01C8), 87 instructions
+// clicks in the room: runs for ever, one pass a tick; select, walk to, double-click
+// started by: global 1, global 4, global 5
+// starts: global 7, global 8
+
+     281 0004  L1 = 0
+     281 0009  if (clickCount && tmr_2 < 40) {
+      65 0015      if (virt_mouse_x >= lastClickX) {
+      65 001C          L3 = virt_mouse_x
+      65 0021          L3 -= lastClickX
+                   } else {
+       - 0029          L3 = lastClickX
+       - 002E          L3 -= virt_mouse_x
+                   }
+      65 0033      if (L3 < 6) {
+      65 003A          if (virt_mouse_y >= lastClickY) {
+      65 0041              L3 = virt_mouse_y
+      65 0046              L3 -= lastClickY
+                       } else {
+       - 004E              L3 = lastClickY
+       - 0053              L3 -= virt_mouse_y
+                       }
+      65 0058          if (L3 < 3) {
+      65 005F              L1++
+      65 0062              clickCount = 0
+                       }
+                   }
+               }
+     281 0067  if (!L1) {
+     216 006C      tmr_2 = 0
+     216 0071      lastClickX = virt_mouse_x
+     216 0076      lastClickY = virt_mouse_y
+     216 007B      clickCount++
+               }
+               loop {
+   28352 007E      if (!spinning) {
+   26523 0086          clickY = virt_mouse_y
+   26523 008B          if (clickY >= 0) {
+   19300 0095              clickX = virt_mouse_x
+   19300 009A              L2 = findObject(clickX, clickY)
+   19300 00A1              if (ifClassOfIs(L2, [129])) {
+    5215 00AA                  if (L0) {
+     136 00AF                      selectedObj = L2
+     136 00B4                      if (L2 != iconObj) {
+       7 00BB                          startScript(8, [L2])   // 8: show object L0's icon (0: none)
+                                   }
+     136 00C1                      walkX = getActorX(L2)
+     136 00C6                      walkY = getActorY(L2)
+     136 00CB                      if (ifClassOfIs(L2, [130])) {
+      12 00D4                          Var[113] = L2
+                                   }
+     136 00D9                      walkingToObj = 1
+     136 00DE                      clickHandled = 0
+     136 00E3                      startObject(L2, 55, [])
+     136 00E8                      if (!clickHandled) {
+     136 00ED                          walkActorToObject(ego, L2)
+    1952 00F2                          wait.forActor(ego)
+      93 00F6                          startScript(7, [L2, 56])   // 7: run object L0's verb L1 (if near enough)
+                                   }
+      93 00FF                      walkingToObj = 0
+      93 0104                      if (L1) {
+      53 0109                          L1 = 0
+      53 010E                          startScript(7, [L2, 54])   // 7: run object L0's verb L1 (if near enough)
+                                   }
+    5079 011A                  } else if (!selectedObj) {
+    3480 011F                      startScript(8, [L2])   // 8: show object L0's icon (0: none)
+                               }
+   14085 0128              } else if (L0) {
+     144 012D                  selectedObj = 0
+     144 0132                  startScript(8, [0])   // 8: show object L0's icon (0: none)
+     144 0138                  if (L2) {
+      77 013D                      walkX = getActorX(L2)
+      77 0142                      walkY = getActorY(L2)
+      77 0147                      if (ifClassOfIs(L2, [130])) {
+      65 0150                          Var[113] = L2
+                                   }
+      77 0155                      walkingToObj = 1
+      77 015A                      clickHandled = 0
+      77 015F                      startObject(L2, 55, [])
+      77 0164                      if (!clickHandled) {
+      74 0169                          walkActorToObject(ego, L2)
+    2726 016E                          wait.forActor(ego)
+      62 0172                          startScript(7, [L2, 56])   // 7: run object L0's verb L1 (if near enough)
+                                   }
+      65 017B                      walkingToObj = 0
+      65 0180                      if (L1) {
+      12 0185                          L1 = 0
+      12 018A                          startScript(7, [L2, 54])   // 7: run object L0's verb L1 (if near enough)
+                                   }
+                               } else {
+      67 0196                      walkX = clickX
+      67 019B                      walkY = clickY
+      67 01A0                      walkActorTo(ego, walkX, walkY)
+    3447 01A7                      wait.forActor(ego)
+                               }
+   13941 01AE              } else if (!selectedObj && iconObj) {
+       6 01B8                  startScript(8, [0])   // 8: show object L0's icon (0: none)
+                           }
+                       }
+                   }
+   28297 01BE      breakHere()
+   28071 01BF      L0 = 0
+               }
+       - 01C7  stopObjectCode()

@@ -1,0 +1,18 @@
+# Loom island, part 2: Hetchel's tent (Dyeing, Emptying)
+exit 10 - 8         # west out of the Loom room
+exit 10 - 7
+exit 10 - 5         # back to the tents
+idle
+dobj 199            # Hetchel's tent
+room 6
+idle
+checkpoint tent
+dobj 205            # the dye pot: learn Dyeing
+idle 30
+dobj 214            # knock over the flask: learn Emptying
+idle 30
+obj 207             # the undyed wool
+idle
+draft dyeing        # "I changed the color!" (a draft must be used before Bobbin gets new notes)
+idle 60
+checkpoint tent-done

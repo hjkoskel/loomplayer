@@ -1,0 +1,279 @@
+// room 17: grave, grave
+// 7 local scripts, 5 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 17 entry  [508A..5111), 30 instructions
+// starts: global 16, global 17
+       - 508A  if (videomode == 4) {
+       - 5091      roomOps(1, 2) SO_ROOM_COLOR()
+       - 5097      roomOps(15, 14) SO_ROOM_COLOR()
+       - 509D      roomOps(0, 7) SO_ROOM_COLOR()
+       - 50A3      roomOps(14, 10) SO_ROOM_COLOR()
+       - 50A9      roomOps(15, 11) SO_ROOM_COLOR()
+               }
+       - 50AF  startScript(16, [16])
+       - 50B5  startScript(17, [Var[124]])
+       - 50BB  actorOps(1) SO_TALK_COLOR(207)
+       - 50C0  if (lastRoom == 70) {
+       - 50C7      if (Var[171] < 5) {
+       - 50CE          startScript(203, [])   // 203: this room's local script
+       - 50D4      } else if (Var[171] < 8) {
+       - 50DB          startScript(204, [])   // 204: this room's local script
+                   } else {
+       - 50E1          startScript(202, [])   // 202: this room's local script
+                   }
+       - 50E7  } else if (Var[113] == 345) {
+       - 50EE      startScript(203, [])   // 203: this room's local script
+               } else {
+       - 50F4      startScript(202, [])   // 202: this room's local script
+               }
+       - 50F7  if (!Bit[219.8]) {
+       - 50FC      resourceRoutines.loadCostume(73)
+       - 50FF      resourceRoutines.loadScript(68)
+       - 5102      resourceRoutines.loadRoom(56)
+               }
+       - 5105  if (!inCutscene) {
+       - 510A      startScript(200, [])   // 200: this room's local script
+               }
+       - 510D  startScript[freezeRes](201, [])   // 201: this room's local script
+       - 5110  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 17 exit  [5084..508A), 2 instructions
+       - 5084  actorOps(1) SO_TALK_COLOR(143)
+       - 5089  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 17 local 200  [5111..51B8), 40 instructions
+// starts: global 17, global 66
+       - 5111  breakHere()
+       - 5112  L0 = getActorWalkBox(1)
+               loop {
+       - 5116      breakHere()
+       - 5117      L1 = getActorWalkBox(1)
+       - 511B      if (L1 == L0) continue
+       - 5122      L2 = L0
+       - 5127      L0 = L1
+       - 512C      if (L0 == 4) {
+       - 5133          cutscene([0])
+       - 5138          animateActor(1, 255)
+       - 513B          startScript(204, [])   // 204: this room's local script
+       - 513E          startScript(17, [0])
+       - 5144          putActor(1, 334, 111)
+       - 514A          walkActorTo(1, 269, 111)
+       - 5150          wait.forActor(1)
+       - 5153          endCutscene()
+       - 5157      } else if (L0 == 5) {
+       - 515E          cutscene([0])
+       - 5163          animateActor(1, 255)
+       - 5166          startScript(203, [])   // 203: this room's local script
+       - 5169          startScript(17, [1])
+       - 516F          putActor(1, 328, 99)
+       - 5175          walkActorTo(1, 310, 99)
+       - 517B          wait.forActor(1)
+       - 517E          endCutscene()
+       - 5182      } else if (L0 == 6) {
+       - 5189          startScript(204, [])   // 204: this room's local script
+       - 518F      } else if (L0 == 7) {
+       - 5196          startScript(204, [])   // 204: this room's local script
+       - 519C      } else if (L0 == 8) {
+       - 51A3          startScript(202, [])   // 202: this room's local script
+       - 51A6          if (!Bit[219.8]) {
+       - 51AB              chainScript(66, [L2])
+                       }
+                   }
+               }
+       - 51B7  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 17 local 201  [51B8..523A), 25 instructions
+       - 51B8  resourceRoutines.loadCostume(63)
+       - 51BB  setClass(2, [0, 148, 150])
+       - 51C8  actorOps(2) SO_COSTUME(63) SO_ELEVATION(0)
+       - 51D0  L5 = setVarRange[5](37, 115, 264, 179, 109)
+       - 51DE  L10 = setVarRange[5](75, 51, 66, 80, 83)
+       - 51E7  L0 = 5
+               loop {
+       - 51EC      L1 = getRandomNr(4)
+       - 51F0      if (L0 == L1) continue
+       - 51F7      L0 = L1
+       - 51FC      L2 = Local[5 + L0]
+       - 5203      L3 = Local[10 + L0]
+       - 520A      putActorInRoom(2, 17)
+       - 520D      putActor(2, L2, L3)
+       - 5213      animateActor(2, 250)
+       - 5216      animateActor(2, 6)
+       - 5219      L4 = 1
+                   do {
+       - 521E          breakHere()
+       - 521F          L4++
+       - 5222      } until (L4 > 7)
+       - 5229      putActorInRoom(2, 0)
+       - 522C      L2 = getRandomNr(120)
+       - 5230      L2++
+       - 5233      delayVariable(L2)
+               }
+       - 5239  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 17 local 202  [523A..5265), 7 instructions
+       - 523A  drawObject(364, 255, 255)
+       - 5241  drawObject(363, 255, 255)
+       - 5248  drawObject(365, 255, 255)
+       - 524F  drawObject(366, 255, 255)
+       - 5256  setClass(353, [24])
+       - 525D  setClass(352, [24])
+       - 5264  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 17 local 203  [5265..5290), 7 instructions
+       - 5265  drawObject(359, 255, 255)
+       - 526C  drawObject(360, 255, 255)
+       - 5273  drawObject(354, 255, 255)
+       - 527A  drawObject(355, 255, 255)
+       - 5281  setClass(353, [152])
+       - 5288  setClass(352, [152])
+       - 528F  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 17 local 204  [5290..52BB), 7 instructions
+       - 5290  drawObject(364, 255, 255)
+       - 5297  drawObject(363, 255, 255)
+       - 529E  drawObject(359, 255, 255)
+       - 52A5  drawObject(360, 255, 255)
+       - 52AC  setClass(353, [24])
+       - 52B3  setClass(352, [24])
+       - 52BA  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 17 local 205  [52BB..52E4), 2 instructions
+       - 52BB  print(1) center text("That draft won't work on the grave.")
+       - 52E3  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 17 local 206  [52E4..53B1), 45 instructions
+// starts: global 40
+       - 52E4  cutscene([0])
+       - 52E9  draftHandled = 1
+       - 52EE  wait until (!notePlaying)   // one check a tick
+       - 52F4  draftReady = 0
+       - 52F9  wait until (!spinning)   // one check a tick
+       - 52FF  setClass(4, [0, 150, 148])
+       - 530C  actorOps(4) SO_COSTUME(4) SO_ELEVATION(0)
+       - 5314  animateActor(4, 250)
+       - 5317  putActorInRoom(4, 17)
+       - 531A  putActor(4, L0, L1)
+       - 5320  startScript[freezeRes](40, [23])   // 40: music L0 (unless off)
+       - 5326  animateActor(4, 6)
+       - 5329  L2 = 1
+               do {
+       - 532E      breakHere()
+       - 532F      L2++
+       - 5332  } until (L2 > 6)
+       - 5339  animateActor(4, 7)
+       - 533C  L2 = 1
+               do {
+       - 5341      breakHere()
+       - 5342      L2++
+       - 5345  } until (L2 > 24)
+       - 534C  animateActor(4, 8)
+       - 534F  L2 = 1
+               do {
+       - 5354      breakHere()
+       - 5355      L2++
+       - 5358  } until (L2 > 6)
+       - 535F  putActorInRoom(4, 0)
+       - 5362  breakHere()
+       - 5363  wait until (!music)   // one check a tick
+       - 5369  startScript[freezeRes](40, [11])   // 40: music L0 (unless off)
+       - 536F  roomOps(0, 0) SO_ROOM_SHAKE_ON()
+       - 5375  delay(120)
+       - 5379  roomOps(0, 0) SO_ROOM_SHAKE_OFF()
+       - 537F  stopScript(40)   // 40: music L0 (unless off)
+       - 5381  stopSound(music)
+       - 5384  music = 0
+       - 5389  breakHere()
+       - 538A  breakHere()
+       - 538B  print(1) center text("Maybe I ought not to try that.")
+       - 53AE  breakHere()
+       - 53AF  endCutscene()
+       - 53B0  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 17 object 352  [0016..001F), 2 instructions
+// at 0,0 size 24x144
+
+             on verb 56 reached (after walking there):
+       - 0016      loadRoomWithEgo(349, 16, 417, 110)
+       - 001E      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 17 object 353  [0016..001F), 2 instructions
+// at 304,0 size 16x144
+
+             on verb 56 reached (after walking there):
+       - 0016      loadRoomWithEgo(400, 22, 300, 128)
+       - 001E      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 17 object 356  [0016..001F), 2 instructions
+// at 144,40 size 32x40
+
+             on verb 56 reached (after walking there):
+       - 0016      loadRoomWithEgo(345, 16, 494, 126)
+       - 001E      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 17 object 357 "grave"  [002D..00E8), 12 instructions
+// at 32,104 size 24x16
+// starts: global 41
+
+             on verb 57 icon (sets iconImage):
+       - 002D      iconImage = 361
+       - 0032      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       - 0033      print(1) center text("+Near this spot, Luscent Bottleblower,\xFF<1>Founder of the Noble Guild of Glassmakers,\xFF<1>attained his Final Clarity./")
+       - 00A8      stopObjectCode()
+
+             on verb 58 draft opening, 69 draft emptying:
+       - 00A9      startScript(206, [46, 66])   // 206: this room's local script
+       - 00B2      stopObjectCode()
+
+             on verb 59 draft opening reversed (closing), 70 draft emptying reversed (filling):
+       - 00B3      startScript(41, [4, 46, 66, 0])   // 41: a draft that does nothing here: the puff over the object
+       - 00C2      print(1) center text("Already done.")
+       - 00D4      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 00D5      startScript(41, [4, 46, 66, 0])   // 41: a draft that does nothing here: the puff over the object
+       - 00E4      startScript(205, [])   // 205: this room's local script
+       - 00E7      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 17 object 358 "grave"  [002D..00C0), 12 instructions
+// at 216,104 size 24x16
+// starts: global 41
+
+             on verb 57 icon (sets iconImage):
+       - 002D      iconImage = 362
+       - 0032      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       - 0033      print(1) center text("+Softshard, Wife of Luscent Bottleblower,\xFF<1>here attained Final Clarity./")
+       - 0080      stopObjectCode()
+
+             on verb 58 draft opening, 69 draft emptying:
+       - 0081      startScript(206, [237, 120])   // 206: this room's local script
+       - 008A      stopObjectCode()
+
+             on verb 59 draft opening reversed (closing), 70 draft emptying reversed (filling):
+       - 008B      startScript(41, [4, 237, 120, 0])   // 41: a draft that does nothing here: the puff over the object
+       - 009A      print(1) center text("Already done.")
+       - 00AC      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 00AD      startScript(41, [4, 237, 120, 0])   // 41: a draft that does nothing here: the puff over the object
+       - 00BC      startScript(205, [])   // 205: this room's local script
+       - 00BF      stopObjectCode()
+

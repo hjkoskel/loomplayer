@@ -1,0 +1,819 @@
+// room 20: scythe, scythe, bell, bell, workers, workers
+// 17 local scripts, 6 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 entry  [2F0C..3078), 55 instructions
+// starts: global 16, global 17
+       3 2F0C  if (videomode == 4) {
+       - 2F13      roomOps(15, 14) SO_ROOM_COLOR()
+       - 2F19      roomOps(1, 2) SO_ROOM_COLOR()
+       - 2F1F      roomOps(0, 7) SO_ROOM_COLOR()
+       - 2F25      roomOps(10, 3) SO_ROOM_COLOR()
+       - 2F2B      roomOps(0, 1) SO_ROOM_COLOR()
+               }
+       3 2F31  startScript(16, [16])
+       3 2F37  if (!Bit[215.10]) {
+       2 2F3C      if (!Bit[216.14]) {
+       - 2F41          startScript(17, [0, 0])
+                   } else {
+       2 2F4D          resourceRoutines.loadCostume(88)
+       2 2F50          startScript(17, [0, 88])
+       2 2F59          actorOps(1) SO_PALETTE(15, 2)
+                   }
+       2 2F5F      resourceRoutines.loadCostume(4)
+       2 2F62      resourceRoutines.loadCostume(72)
+       2 2F65      resourceRoutines.loadCostume(63)
+       2 2F68      resourceRoutines.loadCostume(73)
+       2 2F6B      setClass(2, [0, 150, 149])
+       2 2F78      actorOps(2) SO_COSTUME(73) SO_ELEVATION(46) SO_INIT_ANIMATION(6) SO_WALK_ANIMATION(7) SO_STAND_ANIMATION(6) SO_STEP_DIST(4, 2) SO_TALK_ANIMATION(15, 16) SO_PALETTE(5, 1) SO_TALK_COLOR(139)
+       2 2F91      if (videomode == 4) {
+       - 2F98          actorOps(2) SO_PALETTE(1, 0) SO_PALETTE(9, 0) SO_PALETTE(12, 5)
+                   }
+       2 2FA4      animateActor(2, 250)
+       2 2FA7      putActorInRoom(2, 20)
+       2 2FAA      putActor(2, 82, 144)
+       2 2FB0      animateActor(2, 14)
+       2 2FB3      setClass(3, [0, 150, 149])
+       2 2FC0      actorOps(3) SO_COSTUME(73) SO_ELEVATION(46) SO_INIT_ANIMATION(10) SO_WALK_ANIMATION(11) SO_STAND_ANIMATION(10) SO_STEP_DIST(4, 2) SO_TALK_ANIMATION(19, 20) SO_PALETTE(5, 1) SO_TALK_COLOR(142)
+       2 2FD9      if (videomode == 4) {
+       - 2FE0          actorOps(3) SO_PALETTE(1, 0) SO_PALETTE(9, 0) SO_PALETTE(12, 5)
+                   }
+       2 2FEC      animateActor(3, 250)
+       2 2FEF      putActorInRoom(3, 20)
+       2 2FF2      putActor(3, 116, 144)
+       2 2FF8      animateActor(3, 18)
+       2 2FFB      if (Bit[216.15]) {
+       - 3000          startScript(210, [])   // 210: this room's local script
+                   }
+               } else {
+       1 3006      resourceRoutines.loadCostume(129)
+       1 3009      setClass(2, [0, 150, 148])
+       1 3016      actorOps(2) SO_COSTUME(129) SO_ELEVATION(0)
+       1 301E      if (videomode == 4) {
+       - 3025          actorOps(2) SO_PALETTE(1, 0) SO_PALETTE(9, 0) SO_PALETTE(12, 5)
+                   }
+       1 3031      animateActor(2, 250)
+       1 3034      putActorInRoom(2, 20)
+       1 3037      putActor(2, 80, 129)
+       1 303D      animateActor(2, 7)
+       1 3040      setClass(3, [0, 150, 148])
+       1 304D      actorOps(3) SO_COSTUME(129) SO_ELEVATION(0)
+       1 3055      if (videomode == 4) {
+       - 305C          actorOps(3) SO_PALETTE(1, 0) SO_PALETTE(9, 0) SO_PALETTE(12, 5)
+                   }
+       1 3068      animateActor(3, 250)
+       1 306B      putActorInRoom(3, 20)
+       1 306E      putActor(3, 212, 129)
+       1 3074      animateActor(3, 8)
+               }
+       3 3077  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 exit  [2F0B..2F0C), 1 instructions
+       3 2F0B  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 local 200  [3078..316A), 52 instructions
+// starts: global 40
+       2 3078  setClass(4, [0, 150, 149])
+       2 3085  actorOps(4) SO_COSTUME(72) SO_ELEVATION(0)
+       2 308D  if (videomode == 4) {
+       - 3094      actorOps(4) SO_PALETTE(14, 15)
+               }
+       2 309A  animateActor(4, 249)
+       2 309D  putActorInRoom(4, 20)
+       2 30A0  putActor(4, 262, 118)
+       2 30A6  animateActor(4, 6)
+       2 30A9  startScript[freezeRes](40, [17])   // 40: music L0 (unless off)
+       2 30AF  L3 = 1
+               do {
+      10 30B4      breakHere()
+      10 30B5      L3++
+      10 30B8  } until (L3 > 5)
+       2 30BF  setClass(5, [0, 150, 149])
+       2 30CC  actorOps(5) SO_COSTUME(4) SO_ELEVATION(24) SO_PALETTE(11, 14) SO_PALETTE(3, 12) SO_PALETTE(9, 4)
+       2 30DD  if (videomode == 4) {
+       - 30E4      actorOps(5) SO_PALETTE(14, 15)
+               }
+       2 30EA  animateActor(5, 250)
+       2 30ED  putActorInRoom(5, 20)
+       2 30F0  putActor(5, 292, 129)
+       2 30F6  animateActor(5, 9)
+       2 30F9  L3 = 1
+               do {
+      12 30FE      breakHere()
+      12 30FF      L3++
+      12 3102  } until (L3 > 6)
+       2 3109  animateActor(5, 10)
+       2 310C  L3 = 1
+               do {
+      12 3111      breakHere()
+      12 3112      L3++
+      12 3115  } until (L3 > 6)
+       2 311C  animateActor(L0, 250)
+       2 3120  putActorInRoom(L0, 20)
+       2 3124  putActor(L0, L1, L2)
+       2 312B  L3 = 1
+               do {
+      12 3130      breakHere()
+      12 3131      L3++
+      12 3134  } until (L3 > 6)
+       2 313B  animateActor(5, 11)
+       2 313E  L3 = 1
+               do {
+      12 3143      breakHere()
+      12 3144      L3++
+      12 3147  } until (L3 > 6)
+       2 314E  putActorInRoom(5, 0)
+       2 3151  breakHere()
+       2 3152  animateActor(4, 7)
+       2 3155  L3 = 1
+               do {
+      10 315A      breakHere()
+      10 315B      L3++
+      10 315E  } until (L3 > 5)
+       2 3165  putActorInRoom(4, 0)
+       2 3168  breakHere()
+       2 3169  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 local 201  [316A..325C), 52 instructions
+// starts: global 40
+       2 316A  setClass(4, [0, 150, 149])
+       2 3177  actorOps(4) SO_COSTUME(72) SO_ELEVATION(0)
+       2 317F  if (videomode == 4) {
+       - 3186      actorOps(4) SO_PALETTE(14, 15)
+               }
+       2 318C  animateActor(4, 248)
+       2 318F  putActorInRoom(4, 20)
+       2 3192  putActor(4, 48, 118)
+       2 3198  animateActor(4, 6)
+       2 319B  startScript[freezeRes](40, [17])   // 40: music L0 (unless off)
+       2 31A1  L3 = 1
+               do {
+      10 31A6      breakHere()
+      10 31A7      L3++
+      10 31AA  } until (L3 > 5)
+       2 31B1  setClass(5, [0, 150, 149])
+       2 31BE  actorOps(5) SO_COSTUME(4) SO_ELEVATION(24) SO_PALETTE(11, 14) SO_PALETTE(3, 12) SO_PALETTE(9, 4)
+       2 31CF  if (videomode == 4) {
+       - 31D6      actorOps(5) SO_PALETTE(14, 15)
+               }
+       2 31DC  animateActor(5, 250)
+       2 31DF  putActorInRoom(5, 20)
+       2 31E2  putActor(5, 28, 129)
+       2 31E8  animateActor(5, 9)
+       2 31EB  L3 = 1
+               do {
+      12 31F0      breakHere()
+      12 31F1      L3++
+      12 31F4  } until (L3 > 6)
+       2 31FB  animateActor(5, 10)
+       2 31FE  L3 = 1
+               do {
+      12 3203      breakHere()
+      12 3204      L3++
+      12 3207  } until (L3 > 6)
+       2 320E  animateActor(L0, 250)
+       2 3212  putActorInRoom(L0, 20)
+       2 3216  putActor(L0, L1, L2)
+       2 321D  L3 = 1
+               do {
+      12 3222      breakHere()
+      12 3223      L3++
+      12 3226  } until (L3 > 6)
+       2 322D  animateActor(5, 11)
+       2 3230  L3 = 1
+               do {
+      12 3235      breakHere()
+      12 3236      L3++
+      12 3239  } until (L3 > 6)
+       2 3240  putActorInRoom(5, 0)
+       2 3243  breakHere()
+       2 3244  animateActor(4, 7)
+       2 3247  L3 = 1
+               do {
+      10 324C      breakHere()
+      10 324D      L3++
+      10 3250  } until (L3 > 5)
+       2 3257  putActorInRoom(4, 0)
+       2 325A  breakHere()
+       2 325B  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 local 202  [325C..330C), 32 instructions
+// starts: global 23, global 25, global 28, global 30
+       1 325C  cutscene([])
+       1 325E  setClass(6, [0, 150, 148])
+       1 326B  actorOps(6) SO_COSTUME(63) SO_ELEVATION(100) SO_PALETTE(2, 3) SO_PALETTE(10, 11)
+       1 3279  animateActor(6, 250)
+       1 327C  L4 = setVarRange[4](99, 95, 100, 110)
+       1 3284  L8 = setVarRange[4](54, 67, 82, 89)
+       1 328C  startScript(28, [])   // 28: forget the notes spun
+       1 328F  startScript(23, [9])   // 23: unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+       1 3295  L0 = 0
+               do {
+       4 329A      L1 = draftNotes[L0]
+       4 32A1      startScript(30, [L1])
+       4 32A7      breakHere()
+       4 32A8      L2 = Local[4 + L0]
+       4 32AF      L3 = Local[8 + L0]
+       4 32B6      L3 += 100
+       4 32BB      putActorInRoom(6, 20)
+       4 32BE      putActor(6, L2, L3)
+       4 32C4      animateActor(6, 6)
+       4 32C7      L2 = 1
+                   do {
+      28 32CC          breakHere()
+      28 32CD          L2++
+      28 32D0      } until (L2 > 7)
+       4 32D7      putActorInRoom(6, 0)
+      12 32DA      wait until (!notePlaying)   // one check a tick
+       4 32E0      L0++
+       4 32E3  } until (L0 > 3)
+       1 32EA  startScript(25, [9])
+       1 32F0  print(1) center text("That thing is SHARP.")
+       1 3309  breakHere()
+       1 330A  endCutscene()
+       1 330B  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 local 203  [330C..3337), 2 instructions
+       - 330C  print(1) center text("They're REALLY sharpening that thing.")
+       - 3336  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 local 204  [3337..343A), 56 instructions
+// starts: global 40
+       - 3337  draftHandled = 1
+       - 333C  wait until (!notePlaying)   // one check a tick
+       - 3342  draftReady = 0
+       - 3347  wait until (!spinning)   // one check a tick
+       - 334D  setClass(4, [0, 150, 148])
+       - 335A  actorOps(4) SO_COSTUME(4) SO_ELEVATION(71)
+       - 3362  if (L0) {
+       - 3367      actorOps(4) SO_PALETTE(11, 14) SO_PALETTE(3, 12) SO_PALETTE(9, 4)
+               }
+       - 3373  animateActor(4, 250)
+       - 3376  L4 = getActorX(2)
+       - 337B  L5 = getActorY(2)
+       - 3380  L5++
+       - 3383  putActorInRoom(4, 20)
+       - 3386  putActor(4, L4, L5)
+       - 338C  setClass(5, [0, 150, 148])
+       - 3399  actorOps(5) SO_COSTUME(4) SO_ELEVATION(71)
+       - 33A1  if (L0) {
+       - 33A6      actorOps(5) SO_PALETTE(11, 14) SO_PALETTE(3, 12) SO_PALETTE(9, 4)
+               }
+       - 33B2  animateActor(5, 250)
+       - 33B5  L4 = getActorX(3)
+       - 33BA  L5 = getActorY(3)
+       - 33BF  L5++
+       - 33C2  putActorInRoom(5, 20)
+       - 33C5  putActor(5, L4, L5)
+       - 33CB  L2 = 24
+       - 33D0  L3 = 23
+       - 33D5  if (L0) {
+       - 33DA      L2 = 12
+       - 33DF      L3 = 13
+               }
+       - 33E4  startScript[freezeRes](40, [L3])   // 40: music L0 (unless off)
+       - 33EA  animateActor(4, 9)
+       - 33ED  animateActor(5, 9)
+       - 33F0  L1 = 1
+               do {
+       - 33F5      breakHere()
+       - 33F6      L1++
+       - 33F9  } until (L1 > 6)
+       - 3400  animateActor(4, 10)
+       - 3403  animateActor(5, 10)
+       - 3406  L1 = 1
+               do {
+       - 340B      breakHere()
+       - 340C      L1++
+       - 340F  } until (L1 > L2)
+       - 3416  animateActor(4, 11)
+       - 3419  animateActor(5, 11)
+       - 341C  L1 = 1
+               do {
+       - 3421      breakHere()
+       - 3422      L1++
+       - 3425  } until (L1 > 6)
+       - 342C  putActorInRoom(4, 0)
+       - 342F  putActorInRoom(5, 0)
+       - 3432  breakHere()
+       - 3433  wait until (!music)   // one check a tick
+       - 3439  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 local 206  [343A..34E7), 41 instructions
+// starts: global 17, global 40
+       - 343A  cutscene([0])
+       - 343F  startScript(204, [0])   // 204: this room's local script
+               do {
+       - 3445      breakHere()
+       - 3446      result = isScriptRunning(204)   // 204: this room's local script
+       - 344A  } until (!result)
+       - 344F  setClass(4, [0, 150, 148])
+       - 345C  actorOps(4) SO_COSTUME(4) SO_ELEVATION(25)
+       - 3464  animateActor(4, 250)
+       - 3467  L1 = getActorX(1)
+       - 346C  L2 = getActorY(1)
+       - 3471  L2++
+       - 3474  putActorInRoom(4, 20)
+       - 3477  putActor(4, L1, L2)
+       - 347D  startScript[freezeRes](40, [23])   // 40: music L0 (unless off)
+       - 3483  animateActor(4, 9)
+       - 3486  L0 = 1
+               do {
+       - 348B      breakHere()
+       - 348C      L0++
+       - 348F  } until (L0 > 6)
+       - 3496  animateActor(4, 10)
+       - 3499  L0 = 1
+               do {
+       - 349E      breakHere()
+       - 349F      L0++
+       - 34A2  } until (L0 > 12)
+       - 34A9  startScript(17, [0, 0])
+       - 34B2  animateActor(1, Var[116])
+       - 34B6  L0 = 1
+               do {
+       - 34BB      breakHere()
+       - 34BC      L0++
+       - 34BF  } until (L0 > 12)
+       - 34C6  animateActor(4, 11)
+       - 34C9  L0 = 1
+               do {
+       - 34CE      breakHere()
+       - 34CF      L0++
+       - 34D2  } until (L0 > 6)
+       - 34D9  putActorInRoom(4, 0)
+       - 34DC  Bit[216.14] = 0
+       - 34E1  breakHere()
+       - 34E2  endCutscene()
+       - 34E3  chainScript(207, [])   // 207: this room's local script
+       - 34E6  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 local 207  [34E7..39CA), 170 instructions
+// starts: global 8, global 19, global 58
+       2 34E7  breakHere()
+       2 34E8  Bit[216.15] = 1
+       2 34ED  if (!Bit[216.14]) {
+       - 34F2      cutscene([0])
+       - 34F7      stopScript(210)   // 210: this room's local script
+       - 34F9      wait.forMessage()
+       - 34FB      selectedObj = 0
+       - 3500      startScript(8, [0])   // 8: show object L0's icon (0: none)
+       - 3506      startScript(19, [])
+       - 3509      breakHere()
+       - 350A      animateActor(2, 16)
+       - 350D      breakHere()
+       - 350E      animateActor(2, 17)
+       - 3511      breakHere()
+       - 3512      breakHere()
+       - 3513      animateActor(2, 249)
+       - 3516      animateActor(2, 6)
+       - 3519      breakHere()
+       - 351A      faceActor(2, 1)
+       - 351E      animateActor(3, 20)
+       - 3521      breakHere()
+       - 3522      animateActor(3, 21)
+       - 3525      breakHere()
+       - 3526      breakHere()
+       - 3527      animateActor(3, 250)
+       - 352A      animateActor(3, 10)
+       - 352D      breakHere()
+       - 352E      faceActor(3, 1)
+       - 3532      breakHere()
+       - 3533      breakHere()
+       - 3534      faceActor(1, 2)
+       - 3538      breakHere()
+       - 3539      breakHere()
+       - 353A      setClass(2, [0])
+       - 3541      actorOps(2) SO_ELEVATION(0) SO_TALK_ANIMATION(8, 9)
+       - 354A      putActor(2, 82, 98)
+       - 3550      setClass(3, [0])
+       - 3557      actorOps(3) SO_ELEVATION(0) SO_TALK_ANIMATION(12, 13)
+       - 3560      putActor(3, 116, 98)
+       - 3566      breakHere()
+       - 3567      beginOverride()
+       - 3569      goto L_397C
+       - 356C      if (Var[200] == 0) {
+       - 3573          print(2) center at(160, 152) text("Look!")
+       - 3582          wait.forMessage()
+       - 3584          breakHere()
+       - 3585          startScript(208, [])   // 208: this room's local script
+       - 3588          print(3) center text("Who are you?")
+       - 3599          wait.forMessage()
+       - 359B          breakHere()
+       - 359C          print(2) center text("How did you get up here?")
+       - 35B9          wait.forMessage()
+       - 35BB          breakHere()
+       - 35BC          print(1) center text("Well, I rang this little bell, see, and ...")
+       - 35EC          wait.forMessage()
+       - 35EE          breakHere()
+       - 35EF          print(2) center text("Sorry, kid.")
+       - 35FF          L0 = getActorX(1)
+       - 3604          if (L0 < 292) {
+       - 360B              wait.forMessage()
+       - 360D              breakHere()
+       - 360E              print(3) center text("Step back under the lens, please.")
+                       }
+                       do {
+       - 3634              breakHere()
+       - 3635              result = isScriptRunning(208)   // 208: this room's local script
+       - 3639          } until (!result)
+       - 363E          startScript(209, [])   // 209: this room's local script
+       - 3641          wait.forMessage()
+       - 3643          breakHere()
+       - 3644          print(2) center text("This is a restricted area.")
+       - 3663          wait.forMessage()
+       - 3665          breakHere()
+       - 3666          print(3) center text("That means NO visitors.")
+       - 3682          wait.forMessage()
+       - 3684          breakHere()
+       - 3685          print(3) center text("Hit it, Flute.")
+       - 369B      } else if (Var[200] == 1) {
+       - 36A2          print(2) center at(160, 152) text("Oh, no!")
+       - 36B3          wait.forMessage()
+       - 36B5          breakHere()
+       - 36B6          startScript(208, [])   // 208: this room's local script
+       - 36B9          print(3) center text("You again!")
+       - 36C8          wait.forMessage()
+       - 36CA          breakHere()
+       - 36CB          print(2) center text("Stopper, didn't I ask this kid to leave?")
+       - 36F8          wait.forMessage()
+       - 36FA          breakHere()
+       - 36FB          print(1) center text("But this is the only way to ...")
+       - 371F          wait.forMessage()
+       - 3721          breakHere()
+       - 3722          print(2) center text("Look, you're NOT supposed to be\xFF<1>up here, okay?")
+       - 3756          L0 = getActorX(1)
+       - 375B          if (L0 < 292) {
+       - 3762              wait.forMessage()
+       - 3764              breakHere()
+       - 3765              print(3) center text("Back under the lens.")
+                       }
+                       do {
+       - 377E              breakHere()
+       - 377F              result = isScriptRunning(208)   // 208: this room's local script
+       - 3783          } until (!result)
+       - 3788          startScript(209, [])   // 209: this room's local script
+       - 378B          wait.forMessage()
+       - 378D          breakHere()
+       - 378E          print(3) center text("We'll all be in BIG trouble\xFF<1>if anybody sees you.")
+       - 37C4          wait.forMessage()
+       - 37C6          breakHere()
+       - 37C7          print(3) center text("So forget what you saw here\xFF<1>and SCRAM.")
+                   } else {
+       - 37F6          print(2) center at(160, 152) text("I don't believe it.")
+       - 3813          wait.forMessage()
+       - 3815          breakHere()
+       - 3816          startScript(208, [])   // 208: this room's local script
+       - 3819          print(3) center text("Back AGAIN?")
+       - 3829          wait.forMessage()
+       - 382B          breakHere()
+       - 382C          print(2) center text("The kid's gonna blow our schedule!")
+       - 3853          wait.forMessage()
+       - 3855          breakHere()
+       - 3856          print(1) center text("C'mon, guys! I just want to ...")
+       - 387A          wait.forMessage()
+       - 387C          breakHere()
+       - 387D          print(2) center text("Listen, we have secret work to do up here.\xFF<1>You know what SECRET means?")
+       - 38C9          L0 = getActorX(1)
+       - 38CE          if (L0 < 292) {
+       - 38D5              wait.forMessage()
+       - 38D7              breakHere()
+       - 38D8              print(3) center text("Lens. NOW.")
+                       }
+                       do {
+       - 38E7              breakHere()
+       - 38E8              result = isScriptRunning(208)   // 208: this room's local script
+       - 38EC          } until (!result)
+       - 38F1          startScript(209, [])   // 209: this room's local script
+       - 38F4          wait.forMessage()
+       - 38F6          breakHere()
+       - 38F7          print(2) center text("You are NOT going to waltz through here\xFF<1>without us seeing you.")
+       - 393B          wait.forMessage()
+       - 393D          breakHere()
+       - 393E          print(3) center text("Go. Play. Somewhere. ELSE.")
+                   }
+       - 395D      breakHere()
+                   do {
+       - 395E          breakHere()
+       - 395F          result = isScriptRunning(209)   // 209: this room's local script
+       - 3963      } until (!result)
+                   do {
+       - 3968          breakHere()
+       - 3969          result = isScriptRunning(216)   // 216: this room's local script
+       - 396D      } until (!result)
+                   do {
+       - 3972          breakHere()
+       - 3973          result = isScriptRunning(217)   // 217: this room's local script
+       - 3977      } until (!result)
+               L_397C:
+       - 397C      if (override) {
+       - 3981          stopScript(208)   // 208: this room's local script
+       - 3983          stopScript(209)   // 209: this room's local script
+       - 3985          stopScript(216)   // 216: this room's local script
+       - 3987          stopScript(217)   // 217: this room's local script
+       - 3989          animateActor(2, 255)
+       - 398C          animateActor(3, 255)
+       - 398F          animateActor(2, 248)
+       - 3992          putActorInRoom(2, 20)
+       - 3995          putActor(2, 314, 134)
+       - 399B          animateActor(3, 249)
+       - 399E          putActorInRoom(3, 20)
+       - 39A1          putActor(3, 222, 102)
+       - 39A7          putActorInRoom(1, 20)
+       - 39AA          putActor(1, 292, 128)
+       - 39B0          animateActor(1, 248)
+                   }
+       - 39B3      setClass(371, [131])   // 371 "crystal"
+       - 39BA      wait.forMessage()
+       - 39BC      breakHere()
+       - 39BD      endCutscene()
+       - 39BE      chainScript(58, [])
+               }
+       2 39C1  if (!Bit[217.0]) {
+       1 39C6      startScript(210, [])   // 210: this room's local script
+               }
+       2 39C9  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 local 208  [39CA..3A10), 16 instructions
+       - 39CA  L0 = getActorX(2)
+       - 39CF  L1 = getActorX(1)
+       - 39D4  L2 = getActorY(1)
+       - 39D9  if (L0 > L1) {
+       - 39E0      L0 = L1
+       - 39E5      L0 -= 24
+               } else {
+       - 39ED      L0 = L1
+       - 39F2      L0 += 24
+               }
+       - 39F7  walkActorTo(2, L0, L2)
+       - 39FD  walkActorToActor(3, 1, 24)
+       - 3A01  wait.forActor(2)
+       - 3A04  faceActor(2, 1)
+       - 3A08  wait.forActor(3)
+       - 3A0B  faceActor(3, 1)
+       - 3A0F  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 local 209  [3A10..3A34), 11 instructions
+       - 3A10  L0 = getActorX(1)
+       - 3A15  if (L0 < 292) {
+       - 3A1C      startScript(216, [])   // 216: this room's local script
+               }
+       - 3A1F  startScript(217, [])   // 217: this room's local script
+       - 3A22  walkActorTo(1, 292, 128)
+       - 3A28  wait.forActor(1)
+       - 3A2B  animateActor(1, 250)
+       - 3A2E  breakHere()
+       - 3A2F  animateActor(1, 248)
+       - 3A32  breakHere()
+       - 3A33  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 local 210  [3A34..3E50), 56 instructions
+               loop {
+      16 3A34      breakHere()
+      16 3A35      Var[201]++
+      16 3A38      if (Var[201] == 1) {
+       1 3A3F          print(2) center at(160, msgY) text("Did you get a load o'that Bishop Mandible?")
+      15 3A76      } else if (Var[201] == 2) {
+       1 3A7D          print(2) center at(160, msgY) text("Swishin' 'round here like he owns the place!")
+      14 3AB6      } else if (Var[201] == 3) {
+       1 3ABD          print(3) center at(160, msgY) text("What do the Clerics want with a\xFF<1>Sphere of Scrying, anyway?")
+      13 3B05      } else if (Var[201] == 4) {
+       1 3B0C          print(3) center at(160, msgY) text("Thought they didn't believe\xFF<1>in the future.")
+      12 3B44      } else if (Var[201] == 5) {
+       1 3B4B          print(2) center at(160, msgY) text("Your guess is good as mine.")
+      11 3B73      } else if (Var[201] == 6) {
+       1 3B7A          print(2) center at(160, msgY) text("Crucible thinks they're up to\xFF<1>no good again.")
+      10 3BB4      } else if (Var[201] == 7) {
+       1 3BBB          print(3) center at(160, msgY) text("So why's he selling 'em one?")
+       9 3BE4      } else if (Var[201] == 8) {
+       1 3BEB          print(2) center at(160, msgY) text("You know Crucible.")
+       8 3C0A      } else if (Var[201] == 9) {
+       1 3C11          print(2) center at(160, msgY) text("He'd sell his own mother's spectacles\xFF<1>if the terms were cash up front.")
+       7 3C65      } else if (Var[201] == 10) {
+       1 3C6C          print(3) center at(160, msgY) text("Cash up front? Whew!")
+       6 3C8D      } else if (Var[201] == 11) {
+       1 3C94          print(3) center at(160, msgY) text("Spheres ain't what you call cheap.")
+       5 3CC3      } else if (Var[201] == 12) {
+       1 3CCA          print(2) center at(160, msgY) text("Still, Crucible's not takin' any chances.")
+       4 3D00      } else if (Var[201] == 13) {
+       1 3D07          print(2) center at(160, msgY) text("He figures if the Clerics are lookin'\xFF<1>for trouble, we're gonna be ready.")
+       3 3D5D      } else if (Var[201] == 14) {
+       1 3D64          print(2) center at(160, msgY) text("That's why you and me's up here\xFF<1>doin' major overtime.")
+       2 3DA7      } else if (Var[201] == 15) {
+       1 3DAE          print(3) center at(160, msgY) text("Ouch! ... I see whatcha mean.")
+       1 3DD8      } else if (Var[201] == 16) {
+       1 3DDF          Bit[217.0] = 1
+       1 3DE4          print(3) center at(160, msgY) text("One look at THIS little baby'll make them\xFF<1>Clerics think twice 'bout messin' with US.")
+      81 3E43          wait.forMessage()
+       1 3E45          stopScript(0)
+                   }
+     686 3E4A      wait.forMessage()
+               }
+       - 3E4F  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 local 211  [3E50..3EA1), 9 instructions
+       - 3E50  cutscene([0])
+       - 3E55  startScript(204, [1])   // 204: this room's local script
+               do {
+       - 3E5B      breakHere()
+       - 3E5C      result = isScriptRunning(204)   // 204: this room's local script
+       - 3E60  } until (!result)
+       - 3E65  print(1) center text("That draft won't do much good\xFF<1>if they can't see me.")
+       - 3E9E  breakHere()
+       - 3E9F  endCutscene()
+       - 3EA0  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 local 212  [3EA1..3EDC), 9 instructions
+       - 3EA1  cutscene([0])
+       - 3EA6  startScript(204, [1])   // 204: this room's local script
+               do {
+       - 3EAC      breakHere()
+       - 3EAD      result = isScriptRunning(204)   // 204: this room's local script
+       - 3EB1  } until (!result)
+       - 3EB6  print(1) center text("I guess I'm already invisible.")
+       - 3ED9  breakHere()
+       - 3EDA  endCutscene()
+       - 3EDB  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 local 213  [3EDC..3F17), 9 instructions
+       - 3EDC  cutscene([0])
+       - 3EE1  startScript(204, [1])   // 204: this room's local script
+               do {
+       - 3EE7      breakHere()
+       - 3EE8      result = isScriptRunning(204)   // 204: this room's local script
+       - 3EEC  } until (!result)
+       - 3EF1  print(1) center text("That draft won't work on them.")
+       - 3F14  breakHere()
+       - 3F15  endCutscene()
+       - 3F16  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 local 214  [3F17..3F3F), 2 instructions
+       - 3F17  print(1) center text("That draft won't work on the bell.")
+       - 3F3E  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 local 215  [3F3F..3F78), 3 instructions
+// starts: global 41
+       - 3F3F  startScript(41, [7, 94, 67, 100])   // 41: a draft that does nothing here: the puff over the object
+       - 3F4E  print(1) center text("That draft won't work on the scythe.")
+       - 3F77  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 local 216  [3F78..3F8A), 7 instructions
+       - 3F78  walkActorTo(2, 314, 134)
+       - 3F7E  wait.forActor(2)
+       - 3F81  animateActor(2, 250)
+       - 3F84  breakHere()
+       - 3F85  animateActor(2, 248)
+       - 3F88  breakHere()
+       - 3F89  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 local 217  [3F8A..3F9C), 7 instructions
+       - 3F8A  walkActorTo(3, 222, 102)
+       - 3F90  wait.forActor(3)
+       - 3F93  animateActor(3, 250)
+       - 3F96  breakHere()
+       - 3F97  animateActor(3, 249)
+       - 3F9A  breakHere()
+       - 3F9B  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 object 386 "scythe"  [0022..0030), 6 instructions
+// at 88,40 size 24x56
+
+             on verb 57 icon (sets iconImage):
+       - 0022      iconImage = 397
+       - 0027      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       - 0028      startScript(202, [])   // 202: this room's local script
+       - 002B      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 002C      startScript(215, [])   // 215: this room's local script
+       - 002F      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 object 387 "scythe"  [0022..0030), 6 instructions
+// at 112,40 size 96x16
+
+             on verb 57 icon (sets iconImage):
+       1 0022      iconImage = 397
+       1 0027      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       1 0028      startScript(202, [])   // 202: this room's local script
+       1 002B      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 002C      startScript(215, [])   // 215: this room's local script
+       - 002F      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 object 388 "bell"  [0020..003D), 7 instructions
+// at 0,96 size 16x16
+// starts: global 41, global 60
+
+             on verb 57 icon (sets iconImage):
+       1 0020      iconImage = 398
+       1 0025      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       1 0026      startScript(60, [])
+       - 0029      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 002A      startScript(41, [7, 7, 107, 100])   // 41: a draft that does nothing here: the puff over the object
+       - 0039      startScript(214, [])   // 214: this room's local script
+       - 003C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 object 389 "bell"  [0020..003D), 7 instructions
+// at 296,96 size 16x16
+// starts: global 41, global 58
+
+             on verb 57 icon (sets iconImage):
+       1 0020      iconImage = 398
+       1 0025      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       1 0026      startScript(58, [])
+       - 0029      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 002A      startScript(41, [7, 305, 107, 100])   // 41: a draft that does nothing here: the puff over the object
+       - 0039      startScript(214, [])   // 214: this room's local script
+       - 003C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 object 390 "workers"  [002C..0046), 12 instructions
+// at 72,48 size 16x48
+
+             on verb 57 icon (sets iconImage):
+       - 002C      iconImage = 399
+       - 0031      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       - 0032      startScript(203, [])   // 203: this room's local script
+       - 0035      stopObjectCode()
+
+             on verb 72 draft invisibility reversed (appearance):
+       - 0036      startScript(206, [])   // 206: this room's local script
+       - 0039      stopObjectCode()
+
+             on verb 71 draft invisibility:
+       - 003A      startScript(212, [])   // 212: this room's local script
+       - 003D      stopObjectCode()
+
+             on verb 73 draft terror:
+       - 003E      startScript(211, [])   // 211: this room's local script
+       - 0041      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 0042      startScript(213, [])   // 213: this room's local script
+       - 0045      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 20 object 391 "workers"  [002C..0046), 12 instructions
+// at 112,56 size 16x40
+
+             on verb 57 icon (sets iconImage):
+       - 002C      iconImage = 399
+       - 0031      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       - 0032      startScript(203, [])   // 203: this room's local script
+       - 0035      stopObjectCode()
+
+             on verb 72 draft invisibility reversed (appearance):
+       - 0036      startScript(206, [])   // 206: this room's local script
+       - 0039      stopObjectCode()
+
+             on verb 71 draft invisibility:
+       - 003A      startScript(212, [])   // 212: this room's local script
+       - 003D      stopObjectCode()
+
+             on verb 73 draft terror:
+       - 003E      startScript(211, [])   // 211: this room's local script
+       - 0041      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 0042      startScript(213, [])   // 213: this room's local script
+       - 0045      stopObjectCode()
+

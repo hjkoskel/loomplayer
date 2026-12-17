@@ -1,0 +1,48 @@
+// room 44: Mandible
+// 0 local scripts, 2 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 44 entry  [37A1..37F4), 13 instructions
+// starts: global 16, global 17
+       5 37A1  startScript(16, [16])
+       5 37A7  startScript(17, [0])
+       5 37AD  resourceRoutines.loadCostume(79)
+       5 37B0  setClass(2, [0, 150, 149])
+       5 37BD  actorOps(2) SO_COSTUME(79) SO_ELEVATION(0) SO_STEP_DIST(4, 2) SO_INIT_ANIMATION(3) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3) SO_TALK_ANIMATION(4, 5) SO_TALK_COLOR(142)
+       5 37D3  if (videomode == 4) {
+       - 37DA      actorOps(2) SO_TALK_COLOR(131)
+               }
+       5 37DF  if (Bit[219.7]) {
+       2 37E4      animateActor(2, 248)
+       2 37E7      putActorInRoom(2, 44)
+       2 37EA      putActor(2, 243, 126)
+       2 37F0      animateActor(2, 3)
+               }
+       5 37F3  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 44 exit  [37A0..37A1), 1 instructions
+       5 37A0  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 44 object 653  [0016..001A), 2 instructions
+// at 288,32 size 32x112
+// starts: global 92
+
+             on verb 56 reached (after walking there):
+       - 0016      startScript(92, [])
+       - 0019      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 44 object 654 "Mandible"  [0021..002B), 4 instructions
+// at 224,80 size 24x48
+// starts: global 95
+
+             on verb 57 icon (sets iconImage):
+       1 0021      iconImage = 655
+       1 0026      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       1 0027      startScript(95, [])
+       - 002A      stopObjectCode()
+

@@ -1,0 +1,91 @@
+// global 70  [0004..01A8), 82 instructions
+// started by: room 24 object 433 "sheep"
+// starts: global 39, global 74
+
+       1 0004  cutscene([1])
+       1 0009  draftHandled = 1
+       1 000E  wait until (!notePlaying)   // one check a tick
+       1 0014  draftReady = 0
+       4 0019  wait until (!spinning)   // one check a tick
+       1 001F  setCameraAt(352)
+       1 0022  startScript[freezeRes](39, [29])
+       1 0028  breakHere()
+       1 0029  breakHere()
+       1 002A  breakHere()
+       1 002B  L0 = 8
+               do {
+       3 0030      setClass(L0, [0, 150, 148])
+       3 003D      actorOps(L0) SO_COSTUME(83) SO_ELEVATION(0)
+       3 0046      animateActor(L0, 250)
+       3 004A      L0++
+       3 004D  } until (L0 > 10)
+       1 0054  putActorInRoom(8, 24)
+       1 0057  putActor(8, 272, 112)
+       1 005D  putActorInRoom(9, 24)
+       1 0060  putActor(9, 360, 112)
+       1 0066  putActorInRoom(10, 24)
+       1 0069  putActor(10, 448, 112)
+       1 006F  animateActor(8, 6)
+       1 0072  animateActor(9, 6)
+       1 0075  animateActor(10, 6)
+       1 0078  L1 = 1
+               do {
+       6 007D      breakHere()
+       6 007E      L1++
+       6 0081  } until (L1 > 6)
+       1 0088  drawObject(437, 255, 255)
+       1 008F  drawObject(439, 255, 255)
+       1 0096  L1 = 1
+               do {
+       6 009B      breakHere()
+       6 009C      L1++
+       6 009F  } until (L1 > 6)
+       1 00A6  putActorInRoom(8, 0)
+       1 00A9  putActorInRoom(9, 0)
+       1 00AC  putActorInRoom(10, 0)
+       1 00AF  breakHere()
+       1 00B0  setClass(8, [0, 150, 148])
+       1 00BD  actorOps(8) SO_COSTUME(67) SO_ELEVATION(0) SO_STEP_DIST(8, 2) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       1 00CE  putActorInRoom(8, 24)
+       1 00D1  putActor(8, 173, 55)
+       1 00D7  walkActorTo(8, 352, 98)
+      25 00DD  wait.forActor(8)
+       1 00E0  putActorAtObject(1, 430)
+       1 00E4  actorOps(8) SO_WALK_ANIMATION(6) SO_STAND_ANIMATION(6)
+       1 00EB  if (videomode == 4) {
+       - 00F2      actorOps(8) SO_PALETTE(7, 15) SO_PALETTE(8, 0)
+               }
+       1 00FB  walkActorTo(8, 531, 55)
+      25 0101  wait.forActor(8)
+       1 0104  loadRoom(27)
+       1 0106  setCameraAt(160)
+       1 0109  resourceRoutines.loadCostume(76)
+       1 010C  setClass(8, [0, 150, 148])
+       1 0119  actorOps(8) SO_COSTUME(76) SO_ELEVATION(0) SO_STEP_DIST(8, 2) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(6) SO_STAND_ANIMATION(6)
+       1 012A  if (videomode == 4) {
+       - 0131      actorOps(8) SO_PALETTE(7, 15) SO_PALETTE(8, 0)
+               }
+       1 013A  putActorInRoom(8, 27)
+       1 013D  putActor(8, 352, 128)
+       1 0143  walkActorTo(8, -32, 128)
+      51 0149  wait.forActor(8)
+       1 014C  setClass(8, [0, 150, 149])
+       1 0159  actorOps(8) SO_COSTUME(67) SO_ELEVATION(0) SO_STEP_DIST(8, 2) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(6) SO_STAND_ANIMATION(6)
+       1 016A  if (videomode == 4) {
+       - 0171      actorOps(8) SO_PALETTE(7, 15) SO_PALETTE(8, 0)
+               }
+       1 017A  putActorInRoom(8, 27)
+       1 017D  putActor(8, -32, 68)
+       1 0183  walkActorTo(8, 174, 68)
+      29 0189  wait.forActor(8)
+       1 018C  walkActorTo(8, 255, 108)
+      22 0192  wait.forActor(8)
+       1 0195  putActorInRoom(8, 0)
+       1 0198  breakHere()
+       1 0199  startScript(74, [])
+               do {
+      77 019C      breakHere()
+      77 019D      result = isScriptRunning(74)
+      77 01A1  } until (!result)
+       1 01A6  endCutscene()
+       1 01A7  stopObjectCode()

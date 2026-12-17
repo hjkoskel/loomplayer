@@ -1,0 +1,109 @@
+// global 18  [0004..02F6), 95 instructions
+// started by: global 3, global 14, global 17, global 29, global 48, global 59, global 69, global 74, global 79, global 80, global 81, global 83, global 84, global 101, global 109, room 9 local 223, room 9 local 224, room 9 object 271 "distaff", room 10 local 200, room 12 object 322, room 23 local 202, room 26 local 211, room 35 local 204, room 38 object 612 "distaff", room 45 object 657 "distaff"
+
+      42 0004  Var[100] = L0
+      42 0009  L4 = 144
+      42 000E  if (difficulty == 2) {
+       - 0015      L4 += 8
+               }
+      42 001A  verbOps(1) at(16, L4) image(100) on
+      42 0026  verbOps(2) at(48, L4) image(106) on
+      42 0032  verbOps(3) at(72, L4) image(112) on
+      42 003E  verbOps(4) at(96, L4) image(118) on
+      42 004A  verbOps(5) at(120, L4) image(124) on
+      42 0056  verbOps(6) at(144, L4) image(130) on
+      42 0062  verbOps(7) at(168, L4) image(136) on
+      42 006E  verbOps(8) at(192, L4) image(142) on
+      42 007A  if (difficulty == 2) {
+       - 0081      stopScript(0)
+               }
+      42 0083  verbOps(49) at(48, 168) image(148) on
+      42 008F  L1 = 7
+      42 0094  L2 = 4
+      42 0099  if (notesKnown < 1) {
+       - 00A0      L1 = 8
+       - 00A5      L2 = 8
+               }
+      42 00AA  L3 = 36
+      42 00AF  verbOps(50) at(24, 168) image(149) on
+      42 00BB  print(254) at(27, 169) color(L1) text("\x10")
+      42 00C8  print(254) at(L3, 177) color(L2) text("_")
+      42 00D5  print(254) at(L3, 185) color(L2) text("`")
+      42 00E2  L1 = 7
+      42 00E7  L2 = 12
+      42 00EC  if (notesKnown < 2) {
+       - 00F3      L1 = 8
+       - 00F8      L2 = 8
+               }
+      42 00FD  L3 = 60
+      42 0102  print(254) at(51, 169) color(L1) text("\x11")
+      42 010F  print(254) at(L3, 175) color(L2) text("_")
+      42 011C  print(254) at(L3, 183) color(L2) text("`")
+      42 0129  L1 = 7
+      42 012E  L2 = 14
+      42 0133  if (notesKnown < 3) {
+       - 013A      L1 = 8
+       - 013F      L2 = 8
+               }
+      42 0144  L3 = 84
+      42 0149  print(254) at(75, 169) color(L1) text("\x12")
+      42 0156  print(254) at(L3, 174) color(L2) text("_")
+      42 0163  print(254) at(L3, 182) color(L2) text("`")
+      42 0170  L1 = 7
+      42 0175  L2 = 10
+      42 017A  if (notesKnown < 4) {
+       5 0181      L1 = 8
+       5 0186      L2 = 8
+               }
+      42 018B  L3 = 108
+      42 0190  print(254) at(99, 169) color(L1) text("\x13")
+      42 019D  print(254) at(L3, 172) color(L2) text("_")
+      42 01AA  print(254) at(L3, 180) color(L2) text("`")
+      42 01B7  L1 = 7
+      42 01BC  L2 = 11
+      42 01C1  if (notesKnown < 5) {
+       7 01C8      L1 = 8
+       7 01CD      L2 = 8
+               }
+      42 01D2  L3 = 132
+      42 01D7  print(254) at(123, 169) color(L1) text("\x14")
+      42 01E4  print(254) at(L3, 171) color(L2) text("_")
+      42 01F1  print(254) at(L3, 179) color(L2) text("`")
+      42 01FE  L1 = 7
+      42 0203  L2 = 3
+      42 0208  if (notesKnown < 6) {
+      15 020F      L1 = 8
+      15 0214      L2 = 8
+               }
+      42 0219  L3 = 156
+      42 021E  print(254) at(147, 169) color(L1) text("\x15")
+      42 022B  print(254) at(L3, 169) color(L2) text("_")
+      42 0238  print(254) at(L3, 177) color(L2) text("`")
+      42 0245  L1 = 7
+      42 024A  L2 = 1
+      42 024F  if (notesKnown < 7) {
+      30 0256      L1 = 8
+      30 025B      L2 = 8
+               }
+      42 0260  L3 = 180
+      42 0265  print(254) at(171, 169) color(L1) text("\x16")
+      42 0272  print(254) at(L3, 168) color(L2) text("_")
+      42 027F  print(254) at(L3, 176) color(L2) text("`")
+      42 028C  L1 = 7
+      42 0291  L2 = 15
+      42 0296  if (notesKnown < 8) {
+      40 029D      L1 = 8
+      40 02A2      L2 = 8
+               }
+      42 02A7  L3 = 204
+      42 02AC  print(254) at(195, 169) color(L1) text("\x17")
+      42 02B9  print(254) at(L3, 173) color(L2) text("<")
+      42 02C6  print(254) at(L3, 181) color(L2) text("=")
+      42 02D3  notesSpun = 0
+      42 02D8  Var[99] = 0
+      42 02DD  Var[90] = setVarRange[4](0, 0, 0, 0)
+      42 02E5  if (difficulty == 0) {
+      42 02EC      verbOps(53) off
+               }
+      42 02F0  draftReady = 0
+      42 02F5  stopObjectCode()

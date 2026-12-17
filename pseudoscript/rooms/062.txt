@@ -1,0 +1,412 @@
+// room 62: gold@, straw, wheel, wheel
+// 11 local scripts, 5 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 entry  [3188..3244), 31 instructions
+// starts: global 16, global 17
+       1 3188  startScript(16, [16])
+       1 318E  startScript(17, [0])
+       1 3194  resourceRoutines.loadCostume(26)
+       1 3197  resourceRoutines.loadSound(23)
+       1 319A  resourceRoutines.loadSound(18)
+       1 319D  setClass(4, [0, 148, 150])
+       1 31AA  actorOps(4) SO_COSTUME(26)
+       1 31AF  animateActor(4, 250)
+       1 31B2  putActorInRoom(4, 62)
+       1 31B5  putActor(4, 184, 112)
+       1 31BB  if (Bit[214.1]) {
+       1 31C0      resourceRoutines.loadCostume(4)
+       1 31C3      setClass(2, [0, 150, 148])
+       1 31D0      actorOps(2) SO_COSTUME(4) SO_ELEVATION(0)
+       1 31D8      animateActor(2, 250)
+       1 31DB      setClass(3, [0, 150, 148])
+       1 31E8      actorOps(3) SO_COSTUME(4) SO_ELEVATION(0)
+       1 31F0      animateActor(3, 250)
+               }
+       1 31F3  if (Bit[216.10]) {
+       - 31F8      drawObject(814, 255, 255)
+       - 31FF      setObjectName(810, "gold@")   // 810 "straw"
+               } else {
+       1 320B      drawObject(816, 255, 255)
+       1 3212      setObjectName(810, "straw")   // 810 "straw"
+               }
+       1 321B  if (Bit[216.9]) {
+       1 3220      drawObject(813, 255, 255)
+       1 3227      setObjectName(809, "gold@")   // 809 "gold@"
+               } else {
+       - 3233      drawObject(815, 255, 255)
+       - 323A      setObjectName(809, "straw")   // 809 "gold@"
+               }
+       1 3243  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 exit  [3187..3188), 1 instructions
+       1 3187  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 local 200  [3244..32C1), 21 instructions
+// starts: global 23, global 25, global 28, global 30
+       1 3244  cutscene([0])
+       1 3249  if (ifClassOfIs(811, [3])) {   // 811 "wheel"
+       1 3252      setClass(811, [131])   // 811 "wheel"
+       1 3259      print(1) center text("This old wheel is pretty squeaky.")
+       1 327F      breakHere()
+               }
+       1 3280  animateActor(4, 6)
+       1 3283  startScript(28, [])   // 28: forget the notes spun
+       1 3286  startScript(23, [1])   // 23: unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+       1 328C  L0 = 0
+               do {
+       4 3291      L1 = draftNotes[L0]
+       4 3298      startScript(30, [L1])
+      44 329E      wait until (!notePlaying)   // one check a tick
+       4 32A4      L0++
+       4 32A7  } until (L0 > 3)
+       1 32AE  animateActor(4, 3)
+       1 32B1  breakHere()
+       1 32B2  endCutscene()
+       1 32B3  if (Var[100] == 2) {
+       1 32BA      startScript(25, [1])
+               }
+       1 32C0  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 local 201  [32C1..3343), 23 instructions
+// starts: global 40
+       - 32C1  cutscene([0])
+       - 32C6  draftHandled = 1
+       - 32CB  wait until (!notePlaying)   // one check a tick
+       - 32D1  draftReady = 0
+       - 32D6  wait until (!spinning)   // one check a tick
+       - 32DC  Bit[216.9] = 0
+       - 32E1  setClass(809, [132])   // 809 "gold@"
+       - 32E8  setObjectName(809, "straw")   // 809 "gold@"
+       - 32F1  startScript(40, [23])   // 40: music L0 (unless off)
+       - 32F7  startScript[recursive](206, [6, 3, 152, 102, 815])   // 206: this room's local script
+       - 3309  if (Bit[216.10]) {
+       - 330E      Bit[216.10] = 0
+       - 3313      setObjectName(810, "straw")   // 810 "straw"
+       - 331C      startScript[recursive](206, [12, 2, 228, 108, 816])   // 206: this room's local script
+               }
+       - 332E  L0 = 1
+               do {
+       - 3333      breakHere()
+       - 3334      L0++
+       - 3337  } until (L0 > 25)
+       - 333E  endCutscene()
+       - 333F  chainScript(205, [])   // 205: this room's local script
+       - 3342  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 local 202  [3343..33C5), 23 instructions
+// starts: global 40
+       - 3343  cutscene([0])
+       - 3348  draftHandled = 1
+       - 334D  wait until (!notePlaying)   // one check a tick
+       - 3353  draftReady = 0
+       - 3358  wait until (!spinning)   // one check a tick
+       - 335E  Bit[216.9] = 1
+       - 3363  setObjectName(809, "gold@")   // 809 "gold@"
+       - 336C  startScript(40, [23])   // 40: music L0 (unless off)
+       - 3372  startScript[recursive](206, [6, 3, 152, 102, 813])   // 206: this room's local script
+       - 3384  if (!Bit[216.10]) {
+       - 3389      Bit[216.10] = 1
+       - 338E      setClass(810, [132])   // 810 "straw"
+       - 3395      setObjectName(810, "gold@")   // 810 "straw"
+       - 339E      startScript[recursive](206, [12, 2, 228, 108, 814])   // 206: this room's local script
+               }
+       - 33B0  L0 = 1
+               do {
+       - 33B5      breakHere()
+       - 33B6      L0++
+       - 33B9  } until (L0 > 25)
+       - 33C0  endCutscene()
+       - 33C1  chainScript(205, [])   // 205: this room's local script
+       - 33C4  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 local 203  [33C5..3447), 23 instructions
+// starts: global 40
+       1 33C5  cutscene([0])
+       1 33CA  draftHandled = 1
+       1 33CF  wait until (!notePlaying)   // one check a tick
+       1 33D5  draftReady = 0
+       5 33DA  wait until (!spinning)   // one check a tick
+       1 33E0  Bit[216.10] = 1
+       1 33E5  setClass(810, [132])   // 810 "straw"
+       1 33EC  setObjectName(810, "gold@")   // 810 "straw"
+       1 33F5  startScript(40, [23])   // 40: music L0 (unless off)
+       1 33FB  startScript[recursive](206, [12, 2, 228, 108, 814])   // 206: this room's local script
+       1 340D  if (!Bit[216.9]) {
+       - 3412      Bit[216.9] = 1
+       - 3417      setObjectName(809, "gold@")   // 809 "gold@"
+       - 3420      startScript[recursive](206, [6, 3, 152, 102, 813])   // 206: this room's local script
+               }
+       1 3432  L0 = 1
+               do {
+      25 3437      breakHere()
+      25 3438      L0++
+      25 343B  } until (L0 > 25)
+       1 3442  endCutscene()
+       1 3443  chainScript(205, [])   // 205: this room's local script
+       - 3446  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 local 204  [3447..34C9), 23 instructions
+// starts: global 40
+       - 3447  cutscene([0])
+       - 344C  draftHandled = 1
+       - 3451  wait until (!notePlaying)   // one check a tick
+       - 3457  draftReady = 0
+       - 345C  wait until (!spinning)   // one check a tick
+       - 3462  Bit[216.10] = 0
+       - 3467  setObjectName(810, "straw")   // 810 "straw"
+       - 3470  startScript(40, [23])   // 40: music L0 (unless off)
+       - 3476  startScript[recursive](206, [12, 2, 228, 108, 816])   // 206: this room's local script
+       - 3488  if (Bit[216.9]) {
+       - 348D      Bit[216.9] = 0
+       - 3492      setClass(809, [132])   // 809 "gold@"
+       - 3499      setObjectName(809, "straw")   // 809 "gold@"
+       - 34A2      startScript[recursive](206, [6, 3, 152, 102, 815])   // 206: this room's local script
+               }
+       - 34B4  L0 = 1
+               do {
+       - 34B9      breakHere()
+       - 34BA      L0++
+       - 34BD  } until (L0 > 25)
+       - 34C4  endCutscene()
+       - 34C5  chainScript(205, [])   // 205: this room's local script
+       - 34C8  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 local 205  [34C9..34FF), 10 instructions
+// starts: global 23, global 29, global 34
+       1 34C9  startScript(23, [1])   // 23: unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+       1 34CF  if (!Bit[214.10]) {
+       1 34D4      startScript(34, [1])
+       1 34DA      startScript(23, [0])   // 23: unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+       1 34E0      if (Bit[214.10]) {
+       - 34E5          startScript(23, [2])   // 23: unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+       - 34EB          if (Bit[214.10] && !Bit[214.14]) {
+       - 34F5              chainScript(29, [4, 5])
+                       }
+                   }
+               }
+       1 34FE  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 local 206  [34FF..3578), 29 instructions
+// starts: global 8
+       1 34FF  putActorInRoom(L1, room)
+       1 3504  putActor(L1, L2, L3)
+       1 350B  animateActor(L1, L0)
+       1 3510  L5 = 1
+               do {
+       6 3515      breakHere()
+       6 3516      L5++
+       6 3519  } until (L5 > 6)
+       1 3520  L0++
+       1 3523  animateActor(L1, L0)
+       1 3528  L5 = 1
+               do {
+      12 352D      breakHere()
+      12 352E      L5++
+      12 3531  } until (L5 > 12)
+       1 3538  if (L4) {
+       1 353D      drawObject(L4, 255, 255)
+               }
+       1 3544  L5 = 1
+               do {
+      12 3549      breakHere()
+      12 354A      L5++
+      12 354D  } until (L5 > 12)
+       1 3554  L0++
+       1 3557  animateActor(L1, L0)
+       1 355C  L5 = 1
+               do {
+       6 3561      breakHere()
+       6 3562      L5++
+       6 3565  } until (L5 > 6)
+       1 356C  putActorInRoom(L1, 0)
+       1 3570  startScript(8, [iconObj])   // 8: show object L0's icon (0: none)
+       1 3576  breakHere()
+       1 3577  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 local 207  [3578..35D2), 14 instructions
+// starts: global 35
+       - 3578  cutscene([0])
+       - 357D  draftHandled = 1
+       - 3582  wait until (!notePlaying)   // one check a tick
+       - 3588  draftReady = 0
+       - 358D  wait until (!spinning)   // one check a tick
+       - 3593  if (Bit[214.10]) {
+       - 3598      print(1) center text("All the straw's been spun out\xFF<1>of this pile.")
+               } else {
+       - 35CC      startScript(35, [])
+               }
+       - 35CF  breakHere()
+       - 35D0  endCutscene()
+       - 35D1  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 local 208  [35D2..362B), 14 instructions
+// starts: global 35
+       - 35D2  cutscene([0])
+       - 35D7  draftHandled = 1
+       - 35DC  wait until (!notePlaying)   // one check a tick
+       - 35E2  draftReady = 0
+       - 35E7  wait until (!spinning)   // one check a tick
+       - 35ED  if (Bit[214.10]) {
+       - 35F2      print(1) center text("All the gold's been spun out\xFF<1>of this pile.")
+               } else {
+       - 3625      startScript(35, [])
+               }
+       - 3628  breakHere()
+       - 3629  endCutscene()
+       - 362A  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 local 209  [362B..365A), 2 instructions
+       - 362B  print(1) center text("That draft won't work on\xFF<1>a pile of gold.")
+       - 3659  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 local 210  [365A..368A), 2 instructions
+       - 365A  print(1) center text("That draft won't work on\xFF<1>a pile of straw.")
+       - 3689  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 object 808  [0016..001F), 2 instructions
+// at 64,24 size 56x64
+
+             on verb 56 reached (after walking there):
+       1 0016      loadRoomWithEgo(203, 5, 402, 89)
+       - 001E      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 object 809 "gold@"  [0027..00FC), 28 instructions
+// at 128,88 size 40x24
+// starts: global 41
+
+             on verb 57 icon (sets iconImage):
+       - 0027      iconImage = 818
+       - 002C      if (!Bit[216.9]) {
+       - 0031          iconImage = 817
+                   }
+       - 0036      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       - 0037      if (Bit[216.9]) {
+       - 003C          if (ifClassOfIs(809, [4])) {   // 809 "gold@"
+       - 0045              print(1) center text("People ought to clean up\xFF<1>after themselves.")
+                       } else {
+       - 0078              print(1) center text("Gold again. What a nuisance.")
+                       }
+                   } else {
+       - 009C          print(1) center text("Maybe I should spin this back.")
+                   }
+       - 00BF      stopObjectCode()
+
+             on verb 60 draft straw:
+       - 00C0      if (!Bit[216.9]) {
+       - 00C5          startScript(202, [])   // 202: this room's local script
+                   } else {
+       - 00CB          startScript(207, [])   // 207: this room's local script
+                   }
+       - 00CE      stopObjectCode()
+
+             on verb 61 draft straw reversed (gold):
+       - 00CF      if (Bit[216.9]) {
+       - 00D4          startScript(201, [])   // 201: this room's local script
+                   } else {
+       - 00DA          startScript(208, [])   // 208: this room's local script
+                   }
+       - 00DD      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 00DE      startScript(41, [5, 156, 100, 100])   // 41: a draft that does nothing here: the puff over the object
+       - 00ED      if (Bit[216.10]) {
+       - 00F2          startScript(209, [])   // 209: this room's local script
+                   } else {
+       - 00F8          startScript(210, [])   // 210: this room's local script
+                   }
+       - 00FB      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 object 810 "straw"  [0027..00DC), 28 instructions
+// at 208,96 size 48x24
+// starts: global 41
+
+             on verb 57 icon (sets iconImage):
+       2 0027      iconImage = 817
+       2 002C      if (Bit[216.10]) {
+       1 0031          iconImage = 818
+                   }
+       2 0036      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       - 0037      if (Bit[216.10]) {
+       - 003C          print(1) center text("This pile is spun.")
+       - 0056      } else if (ifClassOfIs(810, [4])) {   // 810 "straw"
+       - 005F          print(1) center text("This pile hasn't been spun yet.")
+                   } else {
+       - 0086          print(1) center text("Back to straw again.")
+                   }
+       - 009F      stopObjectCode()
+
+             on verb 60 draft straw:
+       1 00A0      if (!Bit[216.10]) {
+       1 00A5          startScript(203, [])   // 203: this room's local script
+                   } else {
+       - 00AB          startScript(207, [])   // 207: this room's local script
+                   }
+       1 00AE      stopObjectCode()
+
+             on verb 61 draft straw reversed (gold):
+       - 00AF      if (Bit[216.10]) {
+       - 00B4          startScript(204, [])   // 204: this room's local script
+                   } else {
+       - 00BA          startScript(208, [])   // 208: this room's local script
+                   }
+       - 00BD      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 00BE      startScript(41, [5, 222, 110, 100])   // 41: a draft that does nothing here: the puff over the object
+       - 00CD      if (Bit[216.10]) {
+       - 00D2          startScript(209, [])   // 209: this room's local script
+                   } else {
+       - 00D8          startScript(210, [])   // 210: this room's local script
+                   }
+       - 00DB      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 object 811 "wheel"  [0021..006A), 7 instructions
+// at 176,56 size 24x64
+// starts: global 41
+
+             on verb 57 icon (sets iconImage):
+       1 0021      iconImage = 819
+       1 0026      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       1 0027      startScript(200, [])   // 200: this room's local script
+       1 002A      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 002B      startScript(41, [5, 184, 80, 100])   // 41: a draft that does nothing here: the puff over the object
+       - 003A      print(1) center text("That draft won't work on a spinning wheel.")
+       - 0069      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 62 object 812 "wheel"  [001E..0028), 4 instructions
+// at 152,72 size 16x8
+
+             on verb 57 icon (sets iconImage):
+       - 001E      iconImage = 819
+       - 0023      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       - 0024      startScript(200, [])   // 200: this room's local script
+       - 0027      stopObjectCode()
+

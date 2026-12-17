@@ -1,0 +1,55 @@
+// global 48  [0004..00CE), 50 instructions
+// started by: room 63 object 822 "darkness", room 63 object 823 "darkness"
+// starts: global 8, global 18, global 19, global 34, global 40
+
+       1 0004  cutscene([0])
+       1 0009  draftHandled = 1
+       1 000E  Bit[216.11] = 1
+       1 0013  wait until (!notePlaying)   // one check a tick
+       1 0019  draftReady = 0
+       5 001E  wait until (!spinning)   // one check a tick
+       1 0024  breakHere()
+       1 0025  L0 = getActorX(1)
+       1 002A  L1 = getActorY(1)
+       1 002F  L2 = L1
+       1 0034  L2++
+       1 0037  setClass(2, [0, 150, 149])
+       1 0044  actorOps(2) SO_COSTUME(4) SO_ELEVATION(25)
+       1 004C  animateActor(2, 250)
+       1 004F  putActorInRoom(2, 63)
+       1 0052  putActor(2, L0, L2)
+       1 0058  startScript[freezeRes](40, [23])   // 40: music L0 (unless off)
+       1 005E  animateActor(2, 9)
+       1 0061  L3 = 1
+               do {
+       6 0066      breakHere()
+       6 0067      L3++
+       6 006A  } until (L3 > 6)
+       1 0071  animateActor(2, 10)
+       1 0074  L3 = 1
+               do {
+      24 0079      breakHere()
+      24 007A      L3++
+      24 007D  } until (L3 > 24)
+       1 0084  animateActor(2, 11)
+       1 0087  L3 = 1
+               do {
+       6 008C      breakHere()
+       6 008D      L3++
+       6 0090  } until (L3 > 6)
+       1 0097  putActorInRoom(2, 0)
+       1 009A  breakHere()
+       1 009B  selectedObj = 0
+       1 00A0  startScript(8, [0])   // 8: show object L0's icon (0: none)
+       1 00A6  startScript(19, [])
+       1 00A9  breakHere()
+       1 00AA  putActorInRoom(1, 62)
+       1 00AD  putActor(1, L0, L1)
+       1 00B3  oldRoomEffect.3(128)
+       1 00B7  loadRoom(62)
+       1 00B9  setCameraAt(160)
+       1 00BC  startScript(18, [2])
+       1 00C2  oldRoomEffect.3(129)
+       1 00C6  startScript(34, [3])
+       1 00CC  endCutscene()
+       1 00CD  stopObjectCode()

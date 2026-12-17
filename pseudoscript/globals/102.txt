@@ -1,0 +1,51 @@
+// global 102  [0004..00DE), 45 instructions
+// started by: room 51 object 742
+// starts: global 201, global 204
+
+       1 0004  cutscene([0])
+       1 0009  resourceRoutines.loadCostume(139)
+       1 000C  startScript(204, [])   // 204: this room's local script
+       1 000F  setClass(1, [0, 150, 149])
+       1 001C  actorOps(1) SO_COSTUME(124) SO_STEP_DIST(4, 1)
+       1 0024  walkActorTo(1, 160, 115)
+       1 002A  breakHere()
+       1 002B  print(255) center at(160, msgY) color(202) text("Leaving so soon, Weaver boy?")
+      17 0053  wait.forActor(1)
+       1 0056  walkActorTo(1, 160, 80)
+       1 005C  breakHere()
+       1 005D  breakHere()
+       1 005E  startScript(201, [])   // 201: this room's local script
+      35 0061  wait.forActor(1)
+               do {
+      27 0064      breakHere()
+      27 0065      result = isScriptRunning(201)   // 201: this room's local script
+      27 0069  } until (!result)
+       1 006E  loadRoom(66)
+       1 0070  setCameraAt(160)
+       1 0073  setClass(4, [0, 150, 149])
+       1 0080  putActorInRoom(1, 66)
+       1 0083  putActor(1, 212, 134)
+       1 0089  animateActor(1, 250)
+       1 008C  walkActorTo(12, 10, 86)
+       1 0092  breakHere()
+       1 0093  breakHere()
+       1 0094  L1 = 0
+               do {
+      11 0099      L1 += 2
+      11 009E      actorOps(1) SO_ELEVATION(L1)
+      11 00A4      breakHere()
+      11 00A5  } until (L1 >= 22)
+       1 00AC  actorOps(1) SO_ELEVATION(0)
+       1 00B2  putActor(1, 212, 112)
+       1 00B8  walkActorTo(1, 124, 112)
+      24 00BE  wait.forActor(1)
+       1 00C1  setClass(1, [0])
+       1 00C8  animateActor(1, 250)
+       1 00CB  putActorInRoom(1, 66)
+       1 00CE  putActor(1, 124, 112)
+       1 00D4  breakHere()
+      18 00D5  wait.forActor(12)
+       1 00D8  putActorInRoom(12, 0)
+       1 00DB  breakHere()
+       1 00DC  endCutscene()
+       1 00DD  stopObjectCode()

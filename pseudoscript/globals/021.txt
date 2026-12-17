@@ -1,0 +1,22 @@
+// global 21  [0004..003A), 16 instructions
+// spinning ends
+// started by: global 5, global 11, global 12, global 13, global 20, room 35 local 204
+
+      31 0004  stopScript(20)   // 20: spin the notes clicked (spun[0..3])
+      31 0006  draftReady = 0
+      31 000B  if (spinning) {
+      31 0010      animateActor(1, 7)
+      31 0013      breakHere()
+      31 0014      breakHere()
+      31 0015      breakHere()
+      31 0016      if (Bit[214.1]) {
+      31 001B          actorOps(1) SO_TALK_ANIMATION(4, 5)
+                   } else {
+       - 0024          actorOps(1) SO_TALK_ANIMATION(14, 15)
+                   }
+      31 002A      animateActor(1, Var[116])
+      31 002E      breakHere()
+      31 002F      spinning = 0
+               }
+      31 0034  notesSpun = 0
+      31 0039  stopObjectCode()

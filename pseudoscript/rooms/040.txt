@@ -1,0 +1,60 @@
+// room 40
+// 2 local scripts, 0 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 40 entry  [34A7..34DB), 11 instructions
+       2 34A7  resourceRoutines.loadCostume(153)
+       2 34AA  resourceRoutines.loadCostume(115)
+       2 34AD  setClass(4, [0, 150, 148])
+       2 34BA  actorOps(4) SO_COSTUME(115) SO_ELEVATION(20) SO_PALETTE(5, 1)
+       2 34C5  animateActor(4, 250)
+       2 34C8  putActorInRoom(4, 40)
+       2 34CB  putActor(4, 158, 140)
+       2 34D1  animateActor(4, 2)
+       2 34D4  startScript[freezeRes](201, [])   // 201: this room's local script
+       2 34D7  startScript[freezeRes](200, [])   // 200: this room's local script
+       2 34DA  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 40 exit  [34A6..34A7), 1 instructions
+       2 34A6  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 40 local 200  [34DB..350C), 11 instructions
+               loop {
+      82 34DB      drawObject(625, 255, 255)
+      82 34E2      drawObject(626, 255, 255)
+      82 34E9      breakHere()
+      81 34EA      drawObject(627, 255, 255)
+      81 34F1      drawObject(628, 255, 255)
+      81 34F8      breakHere()
+      80 34F9      drawObject(629, 255, 255)
+      80 3500      drawObject(630, 255, 255)
+      80 3507      breakHere()
+               }
+       - 350B  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 40 local 201  [350C..355A), 18 instructions
+       2 350C  setClass(6, [0, 150, 148])
+       2 3519  actorOps(6) SO_COSTUME(153) SO_ELEVATION(40)
+       2 3521  animateActor(6, 249)
+       2 3524  putActorInRoom(6, 40)
+       2 3527  putActor(6, 156, 145)
+       2 352D  animateActor(6, 3)
+               loop {
+      21 3530      L0 = 1
+                   do {
+     124 3535          breakHere()
+     123 3536          L0++
+     123 3539      } until (L0 > 6)
+      20 3540      animateActor(6, 248)
+      20 3543      L0 = 1
+                   do {
+     119 3548          breakHere()
+     118 3549          L0++
+     118 354C      } until (L0 > 6)
+      19 3553      animateActor(6, 249)
+               }
+       - 3559  stopObjectCode()
+

@@ -1,0 +1,113 @@
+// global 105  [0004..0211), 102 instructions
+// started by: room 9 object 274 "feather", room 51 object 744 "feather"
+// starts: global 40
+
+       1 0004  cutscene([1])
+       1 0009  Bit[220.10] = 1
+       1 000E  setClass(274, [152])   // 274 "feather"
+       1 0015  setClass(744, [152])   // 744 "feather"
+       1 001C  setClass(283, [24])
+       1 0023  breakHere()
+       1 0024  beginOverride()
+       - 0026  goto L_01E5
+       1 0029  print(1) center at(160, 152) text("Hetchel's feather! It's still there!")
+      41 0057  wait.forMessage()
+       1 0059  breakHere()
+       1 005A  L1 = getActorX(5)
+       1 005F  L2 = getActorY(5)
+       1 0064  L3 = L1
+       1 0069  L3 -= 23
+       1 006E  L4 = L2
+       1 0073  L4++
+       1 0076  walkActorTo(4, L3, L4)
+       1 007C  breakHere()
+       1 007D  print(4) center text("So it is, young Weaver.")
+       6 0099  wait.forActor(4)
+       1 009C  if (have_msg) {
+       1 00A1      animateActor(4, 4)
+               }
+      26 00A4  wait.forMessage()
+       1 00A6  breakHere()
+       1 00A7  L4 = L2
+       1 00AC  L4 -= 48
+       1 00B1  walkActorTo(5, L1, L4)
+       1 00B7  L0 = 1
+               do {
+      21 00BC      breakHere()
+      21 00BD      L0++
+      21 00C0  } until (L0 > 21)
+       1 00C7  animateActor(4, 10)
+       1 00CA  breakHere()
+       1 00CB  breakHere()
+       1 00CC  breakHere()
+       1 00CD  putActorInRoom(5, 0)
+       1 00D0  animateActor(4, 11)
+       1 00D3  breakHere()
+       1 00D4  breakHere()
+       1 00D5  print(4) center text("I shall keep it as a souvenir\xFF<1>of our encounter.")
+      50 010A  wait.forMessage()
+       1 010C  breakHere()
+       1 010D  setClass(5, [0, 150, 149])
+       1 011A  actorOps(5) SO_COSTUME(4) SO_ELEVATION(50) SO_PALETTE(11, 14) SO_PALETTE(3, 12) SO_PALETTE(9, 4)
+       1 012B  animateActor(5, 250)
+       1 012E  L3 = L1
+       1 0133  L3 -= 2
+       1 0138  L4 = L2
+       1 013D  L4 += 2
+       1 0142  putActorInRoom(5, room)
+       1 0146  putActor(5, L3, L4)
+       1 014C  startScript[freezeRes](40, [13])   // 40: music L0 (unless off)
+       1 0152  animateActor(5, 6)
+       1 0155  L0 = 1
+               do {
+       6 015A      breakHere()
+       6 015B      L0++
+       6 015E  } until (L0 > 6)
+       1 0165  animateActor(5, 7)
+       1 0168  L0 = 1
+               do {
+      12 016D      breakHere()
+      12 016E      L0++
+      12 0171  } until (L0 > 12)
+       1 0178  animateActor(5, 8)
+       1 017B  breakHere()
+       1 017C  breakHere()
+       1 017D  animateActor(4, 12)
+       1 0180  breakHere()
+       1 0181  breakHere()
+       1 0182  breakHere()
+       1 0183  breakHere()
+       1 0184  putActorInRoom(5, 0)
+       1 0187  animateActor(4, 6)
+       1 018A  breakHere()
+       1 018B  breakHere()
+       1 018C  print(1) center text("You leave that feather alone!")
+      36 01AE  wait.forMessage()
+       1 01B0  breakHere()
+       1 01B1  walkActorTo(4, 68, 130)
+       1 01B7  breakHere()
+       1 01B8  print(4) center text("Make me. Heh heh heh.")
+       4 01D2  wait.forActor(4)
+       1 01D5  animateActor(4, 245)
+       1 01D8  breakHere()
+       1 01D9  breakHere()
+       1 01DA  if (have_msg) {
+       1 01DF      animateActor(4, 4)
+               }
+      24 01E2  wait.forMessage()
+       1 01E4  breakHere()
+               L_01E5:
+       1 01E5  if (override) {
+       - 01EA      animateActor(4, 255)
+       - 01ED      animateActor(5, 255)
+       - 01F0      putActorInRoom(5, 0)
+       - 01F3      animateActor(4, 249)
+       - 01F6      putActorInRoom(4, room)
+       - 01FA      putActor(4, 68, 130)
+       - 0200      animateActor(4, 6)
+       - 0203      breakHere()
+               }
+       1 0204  print(1) center at(160, msgY) text("")
+       1 020E  breakHere()
+       1 020F  endCutscene()
+       1 0210  stopObjectCode()

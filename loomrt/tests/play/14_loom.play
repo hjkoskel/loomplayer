@@ -1,0 +1,44 @@
+# The Shore of Wonder, the Loom and the end
+dobj 698            # the swan
+wait 300
+idle 100
+obj 696             # west, beyond the lake (room 50, Loom island)
+wait 300
+idle 100
+obj 722             # east into the Sanctuary (room 7)
+wait 300
+idle 100
+obj 252             # on to the Loom (room 9)
+wait 300
+idle 100
+checkpoint loom
+dobj 272            # the Loom: Hetchel arrives, Chaos silences her (Silence learned)
+wait 600
+idle 100
+obj 273             # Hetchel
+idle 20
+draft silence reverse   # she can talk again; Chaos reshapes her (Shaping learned)
+wait 600
+idle 100
+obj 273
+idle 20
+draft shaping reverse   # Hetchel herself again; Chaos destroys her and sings Unmaking
+wait 600
+idle 100
+obj 272             # the Loom
+idle 20
+draft unmaking      # unmade: the Pattern is torn in two (room 51); note C
+wait 600
+idle 100
+checkpoint unmade
+dobj 744            # Hetchel's feather: Chaos takes it as a souvenir
+wait 400
+idle 100
+obj 742             # into the rift: "Leaving so soon, Weaver boy?" (room 66)
+wait 600
+idle 100
+obj 834             # "myself" ...
+idle 10
+draft transcendence # ... Bobbin becomes a swan and leaves with the Weavers
+wait 2500           # the ending and the credits
+checkpoint the-end

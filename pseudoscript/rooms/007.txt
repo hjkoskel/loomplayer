@@ -1,0 +1,78 @@
+// room 7
+// 1 local scripts, 2 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 7 entry  [1B2F..1B3F), 4 instructions
+// starts: global 16, global 17
+       3 1B2F  startScript(16, [16])
+       3 1B35  startScript(17, [0])
+       3 1B3B  startScript[freezeRes](200, [])   // 200: this room's local script
+       3 1B3E  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 7 exit  [1B2C..1B2F), 2 instructions
+       3 1B2C  resourceRoutines.clearHeap()
+       3 1B2E  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 7 local 200  [1B3F..1BCA), 31 instructions
+       3 1B3F  resourceRoutines.loadCostume(143)
+       3 1B42  setClass(2, [0, 150, 149])
+       3 1B4F  actorOps(2) SO_COSTUME(143) SO_ELEVATION(0)
+       3 1B57  animateActor(2, 250)
+       3 1B5A  putActorInRoom(2, 7)
+       3 1B5D  putActor(2, 640, 0)
+       3 1B63  L2 = 0
+               loop {
+     708 1B68      breakHere()
+     705 1B69      L0 = getActorX(1)
+     705 1B6E      if (L0 > 160) {
+     263 1B75          if (!L4) {
+       3 1B7A              L4 = 1
+       3 1B7F              L2 = 0
+       3 1B84              putActorInRoom(2, 0)
+                       }
+                   } else {
+     442 1B8A          L4 = 0
+     442 1B8F          L3 = getActorMoving(1)
+     442 1B93          if (L3) {
+     123 1B98              if (!L2) {
+       7 1B9D                  L2 = 1
+       7 1BA2                  animateActor(2, 2)
+                           }
+     319 1BA8          } else if (L2) {
+       4 1BAD              L2 = 0
+       4 1BB2              animateActor(2, 3)
+                       }
+     442 1BB5          L1 = getActorY(1)
+     442 1BBA          L1--
+     442 1BBD          putActorInRoom(2, 7)
+     442 1BC0          putActor(2, L0, L1)
+                   }
+               }
+       - 1BC9  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 7 object 251  [0016..002F), 5 instructions
+// at 0,56 size 48x56
+
+             on verb 56 reached (after walking there):
+       1 0016      if (Bit[215.10]) {
+       - 001B          loadRoomWithEgo(722, 50, 300, 134)
+                   } else {
+       1 0026          loadRoomWithEgo(201, 5, 160, 120)
+                   }
+       - 002E      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 7 object 252  [0016..002F), 5 instructions
+// at 400,16 size 48x128
+
+             on verb 56 reached (after walking there):
+       2 0016      if (Bit[215.10]) {
+       1 001B          loadRoomWithEgo(267, 9, 40, 132)
+                   } else {
+       1 0026          loadRoomWithEgo(253, 8, 60, 130)
+                   }
+       - 002E      stopObjectCode()
+

@@ -1,0 +1,369 @@
+// room 2: leaf, sky
+// 23 local scripts, 3 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 entry  [5F26..602D), 50 instructions
+// starts: global 16, global 17, global 39, global 42, global 45, global 113, global 114
+       7 5F26  resourceRoutines.loadScript(45)
+       7 5F29  if (videomode == 4) {
+       - 5F30      roomOps(5, 12) SO_ROOM_COLOR()
+               }
+       7 5F36  startScript(16, [112])
+       7 5F3C  resourceRoutines.loadCostume(141)
+       7 5F3F  setClass(4, [0, 150, 148])
+       7 5F4C  actorOps(4) SO_COSTUME(141) SO_ELEVATION(0)
+       7 5F54  animateActor(4, 250)
+       7 5F57  putActorInRoom(4, 2)
+       7 5F5A  putActor(4, 433, 129)
+       7 5F60  animateActor(4, 3)
+       7 5F63  if (!Bit[215.1]) {
+       5 5F68      if (!inCutscene) {
+       1 5F6D          startScript(17, [Var[124]])
+                   }
+       5 5F73      setState(157, 0)
+       5 5F77      if (Bit[218.4]) {
+       1 5F7C          setState(155, 1)
+       1 5F80          animateActor(5, 255)
+       1 5F83          putActorInRoom(5, 0)
+                   } else {
+       4 5F89          setState(155, 0)
+       4 5F8D          if (Bit[214.1]) {
+       1 5F92              resourceRoutines.loadCostume(150)
+                       }
+       4 5F95          if (ifClassOfIs(154, [24])) {   // 154 "leaf"
+       4 5F9E              startScript(200, [])   // 200: this room's local script
+                       } else {
+       - 5FA4              animateActor(5, 255)
+       - 5FA7              putActorInRoom(5, 0)
+                       }
+                   }
+       5 5FAA      if (!inCutscene) {
+       1 5FAF          startScript(45, [])
+       1 5FB2          Var[179] = setVarRange[5](660, 626, 485, 541, 561)
+       1 5FC0          Var[187] = setVarRange[5](8, 17, 40, 13, 9)
+       1 5FC9          startScript[freezeRes](42, [5])
+                   }
+       2 5FD2  } else if (lastRoom == 70) {
+       - 5FD9      setCameraAt(160)
+       - 5FDC      setClass(7, [0, 150, 149])
+       - 5FE9      actorOps(7) SO_COSTUME(140) SO_ELEVATION(0) SO_STEP_DIST(1, 3) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       - 5FFA      putActorInRoom(7, 2)
+       - 5FFD      putActor(7, 160, 32)
+       - 6003      verb_script = 115
+       - 6008      breakHere()
+       - 6009      startScript[freezeRes](39, [31])
+       - 600F      print(254) center at(160, 152) color(15) text("The End")
+       - 6022      startScript(113, [])
+       - 6025      startScript(114, [])
+       - 6028      cursorCommand.cursorOff()
+       - 602A      breakHere()
+       - 602B      breakHere()
+               }
+       7 602C  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 exit  [5F23..5F26), 2 instructions
+       6 5F23  stopScript(45)
+       6 5F25  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 200  [602D..6062), 8 instructions
+       4 602D  setClass(154, [24])   // 154 "leaf"
+       4 6034  setClass(5, [0, 150, 148])
+       4 6041  actorOps(5) SO_COSTUME(8) SO_ELEVATION(0) SO_STEP_DIST(2, 2) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       4 6052  animateActor(5, 250)
+       4 6055  putActorInRoom(5, 2)
+       4 6058  putActor(5, 807, 25)
+       4 605E  animateActor(5, 3)
+       4 6061  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 201  [6062..60B2), 23 instructions
+       1 6062  walkActorTo(3, 804, 32)
+      11 6068  wait.forActor(3)
+       1 606B  walkActorTo(3, 925, 54)
+      33 6071  wait.forActor(3)
+       1 6074  walkActorTo(3, 884, 63)
+      14 607A  wait.forActor(3)
+       1 607D  actorOps(3) SO_INIT_ANIMATION(7) SO_WALK_ANIMATION(7) SO_STAND_ANIMATION(7)
+       1 6086  putActor(3, 775, 108)
+       1 608C  breakHere()
+       1 608D  breakHere()
+       1 608E  breakHere()
+       1 608F  breakHere()
+       1 6090  breakHere()
+       1 6091  breakHere()
+       1 6092  walkActorTo(3, 740, 100)
+      11 6098  wait.forActor(3)
+       1 609B  walkActorTo(3, 685, 113)
+      16 60A1  wait.forActor(3)
+       1 60A4  walkActorTo(3, 634, 113)
+      15 60AA  wait.forActor(3)
+       1 60AD  putActorInRoom(3, 0)
+       1 60B0  breakHere()
+       1 60B1  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 202  [60B2..60C1), 5 instructions
+               do {
+      76 60B2      breakHere()
+      76 60B3      faceActor(1, 3)
+      76 60B7      result = isScriptRunning(201)   // 201: this room's local script
+      76 60BB  } until (!result)
+       1 60C0  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 203  [60C1..6134), 28 instructions
+       1 60C1  charinc = 5
+       1 60C6  roomOps(0, 5) SO_ROOM_PALETTE()
+       1 60CC  Bit[215.4] = 0
+       1 60D1  breakHere()
+       1 60D2  L0 = 205
+               do {
+      18 60D7      startScript(204, [])   // 204: this room's local script
+                   do {
+      38 60DA          startScript(L0, [])
+                       do {
+    1440 60DE              breakHere()
+    1440 60DF              if (Bit[215.4]) goto L_60F1
+    1422 60E7          } until (!have_msg)
+      20 60EC      } until (Bit[215.4])
+               L_60F1:
+      18 60F1      Bit[215.4] = 0
+      18 60F6      L0++
+      18 60F9  } until (L0 > 222)
+      35 6100  wait.forMessage()
+       1 6102  breakHere()
+       1 6103  print(254) center at(160, 160) color(5) text("The End")
+       1 6116  breakHere()
+       1 6117  roomOps(1, 5) SO_ROOM_PALETTE()
+       1 611D  breakHere()
+       1 611E  roomOps(9, 5) SO_ROOM_PALETTE()
+       1 6124  breakHere()
+       1 6125  roomOps(11, 5) SO_ROOM_PALETTE()
+       1 612B  breakHere()
+       1 612C  roomOps(15, 5) SO_ROOM_PALETTE()
+       1 6132  breakHere()
+       1 6133  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 204  [6134..617A), 20 instructions
+      18 6134  breakHere()
+      18 6135  roomOps(1, 5) SO_ROOM_PALETTE()
+      18 613B  breakHere()
+      18 613C  roomOps(9, 5) SO_ROOM_PALETTE()
+      18 6142  breakHere()
+      18 6143  roomOps(11, 5) SO_ROOM_PALETTE()
+      18 6149  breakHere()
+      18 614A  roomOps(15, 5) SO_ROOM_PALETTE()
+      18 6150  delay(360)
+      18 6154  roomOps(11, 5) SO_ROOM_PALETTE()
+      18 615A  breakHere()
+      18 615B  roomOps(9, 5) SO_ROOM_PALETTE()
+      18 6161  breakHere()
+      18 6162  roomOps(1, 5) SO_ROOM_PALETTE()
+      18 6168  breakHere()
+      18 6169  roomOps(0, 5) SO_ROOM_PALETTE()
+      18 616F  breakHere()
+      18 6170  delay(60)
+      18 6174  Bit[215.4] = 1
+      18 6179  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 205  [617A..61A7), 2 instructions
+       3 617A  print(255) height(10) center at(160, 152) color(5) text("\xFF<1>Illustrated by Mark Ferrari")
+       3 61A6  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 206  [61A7..61F0), 2 instructions
+       2 61A7  print(255) center text("Characters Designed and Animated by\xFF<1>Gary Winnick and Steve Purcell")
+       2 61EF  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 207  [61F0..624D), 2 instructions
+       1 61F0  print(255) center text("Visual Effects Animation by\xFF<1>Ken Macklin, Gary Winnick, Steve Purcell\xFF<1>and Mark Ferrari")
+       1 624C  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 208  [624D..62A0), 2 instructions
+       2 624D  print(255) center text("Music of Tchaikovsky\xFF<1>Transcribed by George Alistair Sanger\xFF<1>and Gary Hammond")
+       2 629F  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 209  [62A0..63D0), 14 instructions
+       2 62A0  if (soundcard == 3) {
+       - 62A7      print(255) center text("AdLib]^ Soundtrack by\xFF<1>Eric Hammond")
+       2 62D2  } else if (soundcard == 2) {
+       - 62D9      print(255) center text("CMS Stereo Soundtrack by\xFF<1>Eric Hammond")
+       2 6307  } else if (soundcard == 4) {
+       - 630E      print(255) center text("Roland Stereo Soundtrack by\xFF<1>George Alistair Sanger and David Warhol")
+       2 635A  } else if (videomode == 9) {
+       - 6361      print(255) center text("Tandy Soundtrack by\xFF<1>Dave Hayes and David Warhol")
+               } else {
+       2 6399      print(255) center text("IBM PC Soundtrack by\xFF<1>Dave Hayes and David Warhol")
+               }
+       2 63CF  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 210  [63D0..6401), 2 instructions
+       2 63D0  print(255) center text("Additional Programming by\xFF<1>Kalani Streicher")
+       2 6400  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 211  [6401..643C), 2 instructions
+       2 6401  print(255) center text("SCUMM Story System by\xFF<1>Ron Gilbert and Aric Wilmunder")
+       2 643B  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 212  [643C..6494), 5 instructions
+       3 643C  if (videomode == 9) {
+       - 6443      print(255) center text("\xFF<1>Tandy Edition by Aric Wilmunder")
+               } else {
+       3 646C      print(255) center text("\xFF<1>IBM PC Edition by Aric Wilmunder")
+               }
+       3 6493  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 213  [6494..64B4), 2 instructions
+       3 6494  print(255) center text("Lead Tester\xFF<1>Kirk Roulston")
+       3 64B3  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 214  [64B4..6539), 2 instructions
+       1 64B4  print(255) center text("Testers\xFF<1>Bret Barrett, Terry Bratcher, Tom Canham,\xFF<1>Eric Christensen, Carla Green, Jon Gubman,\xFF<1>Tony Hsieh, Tim Huber, Eric Liu")
+       1 6538  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 215  [6539..65AF), 2 instructions
+       1 6539  print(255) center text("Testers\xFF<1>Maniac Maxo, Ezra Palmer-Persen,\xFF<1>Alice Rosen, Jenny Sward, Aileen Treadwell\xFF<1>and Judith Lucero Turchin")
+       1 65AE  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 216  [65AF..65D5), 2 instructions
+       3 65AF  print(255) center text("\xFF<1>Produced by Gregory D. Hammond")
+       3 65D4  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 217  [65D5..663C), 2 instructions
+       1 65D5  print(255) center text("Thanks to Noah Falstein, David Fox,\xFF<1>A.J. Redmer, James Wood, Andrea Siegel\xFF<1>and Orson Scott Card")
+       1 663B  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 218  [663C..6662), 2 instructions
+       3 663C  print(255) center text("\xFF<1>Special Thanks to George Lucas")
+       3 6661  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 219  [6662..6688), 2 instructions
+       3 6662  print(255) center text("\xFF<1>A Lucasfilm Games]^ Production")
+       3 6687  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 220  [6688..66CF), 2 instructions
+       2 6688  print(255) center text("Created and Produced at Skywalker Ranch\xFF<1>Marin County, California")
+       2 66CE  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 221  [66CF..6719), 2 instructions
+       2 66CF  print(255) center text("Presented by LucasArts Entertainment\xFF<1>A Subsidiary of Lucasfilm Ltd.")
+       2 6718  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 local 222  [6719..6759), 2 instructions
+       2 6719  print(255) center text("]^ & >* 1990 LucasArts Entertainment\xFF<1>All rights reserved.")
+       2 6758  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 object 153  [0016..004A), 12 instructions
+// at 376,8 size 176x120
+
+             on verb 56 reached (after walking there):
+       2 0016      if (ifClassOfIs(153, [3])) {
+       1 001F          cutscene([0])
+       1 0024          setClass(153, [131])
+       1 002B          setState(152, 0)
+       1 002F          panCameraTo(440)
+      16 0032          wait until (camera_pos_x <= 440)   // one check a tick
+       1 003A          resourceRoutines.clearHeap()
+       1 003C          delay(60)
+       1 0040          endCutscene()
+                   }
+       2 0041      loadRoomWithEgo(160, 3, 250, 68)
+       - 0049      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 object 154 "leaf"  [0026..00C1), 24 instructions
+// at 800,16 size 16x16
+// starts: global 8, global 41
+
+             on verb 57 icon (sets iconImage):
+       1 0026      iconImage = 158
+       1 002B      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon), 65 draft twisting, 66 draft twisting reversed (untwisting):
+       - 002C      cutscene([0])
+       - 0031      draftHandled = 1
+       - 0036      setClass(154, [152])   // 154 "leaf"
+       - 003D      selectedObj = 0
+       - 0042      startScript(8, [0])   // 8: show object L0's icon (0: none)
+       - 0048      walkActorTo(5, 807, 152)
+       - 004E      L4 = 1
+                   do {
+       - 0053          breakHere()
+       - 0054          L4++
+       - 0057      } until (L4 > 8)
+       - 005E      animateActor(1, 246)
+       - 0061      breakHere()
+       - 0062      breakHere()
+       - 0063      print(1) center at(160, msgY) text("Last leaf of the year.")
+       - 0083      breakHere()
+       - 0084      endCutscene()
+       - 0085      wait.forActor(5)
+       - 0088      putActorInRoom(5, 0)
+       - 008B      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 008C      startScript(41, [6, 807, 27, 100])   // 41: a draft that does nothing here: the puff over the object
+       - 009B      print(1) center text("That draft won't work on a leaf.")
+       - 00C0      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 2 object 156 "sky"  [0028..0126), 21 instructions
+// at 616,8 size 104x40
+// starts: global 41, global 49
+
+             on verb 57 icon (sets iconImage):
+      34 0028      iconImage = 159
+      34 002D      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       1 002E      print(1) center text("Dawn.")
+       1 0038      stopObjectCode()
+
+             on verb 58 draft opening:
+       1 0039      startScript(49, [])
+       - 003C      stopObjectCode()
+
+             on verb 59 draft opening reversed (closing):
+       - 003D      draftHandled = 1
+       - 0042      if (Bit[218.4]) {
+       - 0047          print(1) center text("Seems to have closed itself.")
+                   } else {
+       - 006B          print(1) center text("I'd have to open it first.")
+                   }
+       - 008A      stopObjectCode()
+
+             on verb 64 draft nightvision:
+       - 008B      draftHandled = 1
+       - 0090      if (Bit[218.4]) {
+       - 0095          print(1) center text("Got enough light out of it already!")
+                   } else {
+       - 00C0          print(1) center text("Didn't work. Oh, well.\xFF<1>Dawn's coming anyway.")
+                   }
+       - 00F2      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 00F3      startScript(41, [6, 687, 37])   // 41: a draft that does nothing here: the puff over the object
+       - 00FF      print(1) center text("That draft won't work on the sky.")
+       - 0125      stopObjectCode()
+

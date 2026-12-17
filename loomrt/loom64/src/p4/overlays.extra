@@ -1,0 +1,232 @@
+# loom64 phase 4 test build: as src/p3/overlays.extra, with the heap's compaction in a bank of its own (the
+# engine's are in src/engine/overlays-p4.plan: its window is 3 KB). Resident: what the hot paths use (res_get on a heap hit,
+# res_keep, rh_find, the REU transfers, the trace writer, the hooks), and what runs before the KERNAL
+# is out (main; the loader's install is in ONCE).
+# The banks here are named (or 0, resident): `make ovlplan-p4` plans around these placements, and
+# renumbers its own banks, so a number other than 0 would not stay the bank it meant. "driver": resident,
+# and called from banked code through ovl_call0 (tools/ovl/ovlsplit.py): code that calls into banks
+# many times, so its calls do not each load its caller's bank again.
+resdisk _res_init
+resdisk _res_use_reu
+resdisk _res_mount
+resdisk _res_insert
+resdisk _sector
+resdisk _advance
+resdisk _disk_read
+resdisk _reu_cache
+resget _lookup
+resget _res_entry
+resget _res_where
+resget _where
+resget _res_need
+resget _reu_slot
+resget _chain_reu
+resget _chain_read
+resget _res_read
+resget _res_reu_at
+resget _refill
+resget _unpack
+resalloc _rh_init
+rescompact _compact
+resalloc _rh_alloc
+resalloc _merge
+resalloc _rh_free
+rescompact _rank
+rescompact _reverse
+rescompact _poison_block
+rescompact _swap_next
+resalloc _rh_keep_moved
+rescompact _moved
+resalloc _res_keep_moved
+resdisk _reu_detect
+resdisk _reu_compare_calibrate
+resdisk _reu_clear
+trace _frame_end
+trace _next_diff
+trace _next_actor_class
+harness _run
+resalloc _rh_forget
+resalloc _res_forget
+rareops _res_get_part
+paintlist _paint_lists
+paintlist _paint_list
+paintlist _pl_flush
+paintlist _pl_item
+paintlist _dirty_all
+actorkey _compose_sprites
+actorkey _as_hash
+actorkey _ap_key
+slices _actor_slices
+slices _covered
+slices _ab_setup
+apslices _pc_make
+apslices _pc_key
+apslices _as_hash_p
+apslices _pc_copy
+actorkey _pc_back
+apslices _pc_free
+actorpic _actor_band
+resget _cel_read
+roomobj _gfx_room_object
+drawactors _costume_draw
+drawactors _costume_load_draw
+drawactors _cd_setup
+drawactors _render_draw_actors
+drawactors _costume_limbs
+drawactors _as_limbs
+drawactors _as_celext
+0 _newDirToOldDir
+drawactors _gfx_actor_draw
+actordraw _gfx_actors_done
+actordraw _gfx_actor_begin
+actordraw _gfx_actor_cel
+actordraw _gfx_actor_end
+actordraw _as_aend
+rareops _o_saveLoadGame
+rareops _o_saveLoadVars
+resload _res_load
+bigload _big_load
+textprep _text_prepare
+textprep _marks_resolve
+muxprep _av_fill
+muxprep _mux_prepare
+muxprep _mp_scan
+muxprep _mp_end
+muxprep _dp_make
+mux _mux_try
+mux _mux_keep
+mux _mux_drop
+mux _key_gt
+mux _key_set
+muxprep _mux_reset
+actorpic _cel_col
+actorpic _cel_walk
+actorpic _cel_mask
+actorpic _cel_cols
+slices _cl_clamp
+actorpic _cst_put
+actors _animateCostume
+actors _costume_increaseAnims
+actors _costume_load
+actors _as_ianims
+rescompact _move
+rescompact _stage_stash
+rescompact _stage_fetch
+bigload _crc_block
+bigload _crc_table
+rescompact _cmerge
+driver _processActors
+driver _scummLoop
+actors _actors_animate
+mux _compose_mux
+mux _mx_busy
+mux _mux_same
+mux _mux_again
+mux _mux_compose
+mux _dp_build
+bigload _res_checked
+painttext _paint_band
+painttext _band_clear
+painttext _paint_glyph
+painttext _as_pgrow
+painttext _as_pglines
+paint _compose_paint
+paint _cell_encode_p
+csplits _paint_refix
+csplits _paint_restore
+textprep _paint_find
+textprep _paint_same
+paint _paint_px
+# (gfx_composes resident: main tests it first, so a tick that does not compose copies no bank in for gfx_compose)
+0 _gfx_composes
+cbitmap _bm_gather
+cbitmap _bm_merge
+# the compose skipped when nothing changed (compose.c compose_same)
+ccompose _key_make
+ccompose _frame_make_k
+ccompose _cursor_get
+ccompose _compose_same
+ccompose _motion_skip
+# (the plan's functions of these banks, named: the plan search keeps them)
+ccompose _gfx_compose
+csplits _compose_splits
+csplits _fix_line
+csplits _fix_lines
+cbitmap _cell_encode
+cbitmap _compose_bitmap
+cbitmap _cc_find
+cbitmap _cc_put
+# the interpreter's bank (src/engine/vmcore.s and what it calls each opcode or tick); sound_is_running too:
+# vmcore.s calls it for isSoundRunning, and its return would copy this bank in again
+interp _executeScript
+interp _executeOpcode
+interp _getScriptBaseAddress
+interp _local_get
+interp _resetScriptPointer
+interp _runAllScripts
+interp _sound_is_running
+interp _inQueue
+# (a local script not in the heap, loaded: rare, so not in the interpreter's bank, which holds vmcore.s's
+# handlers)
+rareops _local_load
+# the random generator's steps (src/engine/rng.s): a bank of its own, loaded at a dissolve or getRandomNr
+rng _rng_steps
+# the walk (actor.c walkActor and its step each tick of a leg): one bank, no copies between them
+walkstep _walkActors
+walkstep _walkActor
+walkstep _actorWalkStep
+walkstep _updateActorDirection
+walkstep _remapDirection
+walkstep _walk_box_flags
+walkleg _walkActor_leg
+walkstep _ws_dir
+walkstep _ws_snap
+walkstep _ws_end
+walkstep _ws_pos
+walkstep _ws_old
+walkstep _ws_snax
+walkstep _ws_enax
+# C64-only code (the PC call sequence the plan search reads lacks it) kept with its callers
+asprites _actor_sprites
+asprites _as_actor
+asprites _as_band
+asprites _as_count_cv
+asprites _as_get_srec
+asprites _as_load
+asprites _as_put1
+asprites _as_putrec
+asprites _as_spr_put
+asprites _as_spxp
+asprites _as_vsp
+asprites _mc_choose
+asprites _sprites_end
+glyphclr _glyphs_clear
+glyphclr _as_gclear
+asort _actors_sort
+asort _as_sort
+layout _layout_text
+layout _glyph_lt
+layout _glyph_lt_w
+layout _tl_eq
+layout _tl_same
+# small helpers that many banks call: a copy in each bank that calls one (tools/ovl/ovlsplit.py "copy"), so
+# the call copies no bank in, nor the caller's back after it (the actor opcodes' derefActor, faceToObject's
+# iabs, animateActor's oldDirToNewDir: about 4 of the 100 s of bank copies in ticks 1-1500)
+copy _isValidActor
+copy _derefActor
+copy _derefActorSafe
+copy _iabs
+copy _pc_copy
+copy _oldDirToNewDir
+# remapDirection's (walking, bank 51) getClass and getBoxFlags, with what they call: each call copied
+# bank 21 or 15 in and the return bank 51 back (the PC model: ~12,700 of each in ticks 1-7100)
+copy _getClass
+copy _class_bit
+copy _remap_class
+copy _getBoxFlags
+copy _box_index
+# the tick loop's engine_frame_delta (one variable read): a copy in its caller's bank (the game's tickloop,
+# the test build's main_run), so the call copies bank 26 in and the caller's bank back no more
+copy _engine_frame_delta
+# cursor_get (a few reads of G): a copy in gfx_irq_table's bank (the game's irqtab)
+copy _cursor_get

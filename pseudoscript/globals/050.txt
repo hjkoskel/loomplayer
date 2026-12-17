@@ -1,0 +1,25 @@
+// global 50  [0004..0063), 21 instructions
+// started by: global 49
+// starts: global 202
+
+       1 0004  loadRoom(3)
+       1 0006  setCameraAt(160)
+       1 0009  resourceRoutines.loadCostume(22)
+       1 000C  setClass(12, [0, 150, 149])
+       1 0019  actorOps(12) SO_COSTUME(22) SO_ELEVATION(12) SO_STEP_DIST(1, 1) SO_INIT_ANIMATION(4) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(4)
+       1 002A  animateActor(12, 248)
+       1 002D  putActorInRoom(12, 3)
+       1 0030  putActor(12, 218, 143)
+       1 0036  breakHere()
+       1 0037  walkActorTo(12, 83, 127)
+     137 003D  wait.forActor(12)
+       1 0040  loadRoom(10)
+       1 0042  setCameraAt(160)
+       1 0045  animateActor(3, 248)
+       1 0048  startScript(202, [390, 120])   // 202: this room's local script
+       1 0051  breakHere()
+       1 0052  walkActorToObject(3, 295)
+      43 0056  wait.forActor(3)
+       1 0059  Bit[220.9] = 1
+       1 005E  delay(60)
+       1 0062  stopObjectCode()

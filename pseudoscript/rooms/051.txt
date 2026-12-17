@@ -1,0 +1,228 @@
+// room 51: Dead One, feather
+// 6 local scripts, 3 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 51 entry  [4A00..4AE2), 35 instructions
+// starts: global 16, global 17, global 42
+       2 4A00  startScript(16, [16])
+       2 4A06  startScript(17, [0])
+       2 4A0C  resourceRoutines.loadCostume(4)
+       2 4A0F  resourceRoutines.loadCostume(139)
+       2 4A12  resourceRoutines.loadRoom(61)
+       2 4A15  resourceRoutines.loadCostume(148)
+       2 4A18  resourceRoutines.loadCostume(11)
+       2 4A1B  resourceRoutines.loadCostume(130)
+       2 4A1E  setClass(4, [0, 150, 148])
+       2 4A2B  actorOps(4) SO_COSTUME(130) SO_ELEVATION(0) SO_STEP_DIST(4, 2) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(6) SO_STAND_ANIMATION(6) SO_TALK_ANIMATION(4, 5) SO_TALK_COLOR(202)
+       2 4A41  animateActor(4, 249)
+       2 4A44  putActorInRoom(4, 51)
+       2 4A47  putActor(4, 40, 130)
+       2 4A4D  animateActor(4, 6)
+       2 4A50  if (Bit[221.0]) {
+       - 4A55      setClass(3, [0, 150, 149])
+       - 4A62      actorOps(3) SO_COSTUME(53) SO_ELEVATION(0) SO_STEP_DIST(4, 1) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3) SO_TALK_ANIMATION(4, 5) SO_TALK_COLOR(139)
+       - 4A78      animateActor(3, 250)
+       - 4A7B      putActorInRoom(3, 51)
+       - 4A7E      putActor(3, 160, 69)
+       - 4A84      animateActor(3, 3)
+               }
+       2 4A87  if (ifClassOfIs(744, [24])) {   // 744 "feather"
+       2 4A90      resourceRoutines.loadScript(105)
+       2 4A93      resourceRoutines.loadCostume(138)
+       2 4A96      setClass(5, [0, 150, 148])
+       2 4AA3      actorOps(5) SO_COSTUME(138) SO_ELEVATION(0) SO_STEP_DIST(2, 2) SO_INIT_ANIMATION(3) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3) SO_TALK_ANIMATION(0, 0)
+       2 4AB7      animateActor(5, 250)
+       2 4ABA      putActorInRoom(5, 51)
+       2 4ABD      putActor(5, 80, 130)
+       2 4AC3      animateActor(5, 3)
+               }
+       2 4AC6  Var[179] = setVarRange[5](164, 139, 203, 129, 197)
+       2 4ACF  Var[187] = setVarRange[5](86, 39, 33, 120, 106)
+       2 4AD8  startScript[freezeRes](42, [5])
+       2 4ADE  startScript[freezeRes](200, [])   // 200: this room's local script
+       2 4AE1  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 51 exit  [49FF..4A00), 1 instructions
+       2 49FF  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 51 local 200  [4AE2..4B96), 34 instructions
+               loop {
+     136 4AE2      drawObject(745, 255, 255)
+     136 4AE9      drawObject(746, 255, 255)
+     136 4AF0      drawObject(747, 255, 255)
+     136 4AF7      breakHere()
+     134 4AF8      drawObject(748, 255, 255)
+     134 4AFF      drawObject(749, 255, 255)
+     134 4B06      drawObject(750, 255, 255)
+     134 4B0D      breakHere()
+     134 4B0E      drawObject(751, 255, 255)
+     134 4B15      drawObject(752, 255, 255)
+     134 4B1C      drawObject(753, 255, 255)
+     134 4B23      breakHere()
+     134 4B24      drawObject(754, 255, 255)
+     134 4B2B      drawObject(755, 255, 255)
+     134 4B32      drawObject(756, 255, 255)
+     134 4B39      breakHere()
+     134 4B3A      drawObject(757, 255, 255)
+     134 4B41      drawObject(758, 255, 255)
+     134 4B48      drawObject(759, 255, 255)
+     134 4B4F      breakHere()
+     134 4B50      drawObject(760, 255, 255)
+     134 4B57      drawObject(761, 255, 255)
+     134 4B5E      drawObject(762, 255, 255)
+     134 4B65      breakHere()
+     134 4B66      drawObject(751, 255, 255)
+     134 4B6D      drawObject(752, 255, 255)
+     134 4B74      drawObject(753, 255, 255)
+     134 4B7B      breakHere()
+     134 4B7C      drawObject(754, 255, 255)
+     134 4B83      drawObject(755, 255, 255)
+     134 4B8A      drawObject(756, 255, 255)
+     134 4B91      breakHere()
+               }
+       - 4B95  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 51 local 201  [4B96..4C1A), 28 instructions
+       1 4B96  walkActorTo(4, 90, 130)
+       8 4B9C  wait.forActor(4)
+       1 4B9F  breakHere()
+       1 4BA0  animateActor(4, 9)
+       1 4BA3  L0 = 1
+               do {
+       8 4BA8      breakHere()
+       8 4BA9      L0++
+       8 4BAC  } until (L0 > 8)
+       1 4BB3  actorOps(4) SO_COSTUME(139)
+       1 4BB8  animateActor(4, 6)
+       1 4BBB  setClass(12, [0, 150, 149])
+       1 4BC8  actorOps(12) SO_COSTUME(139) SO_ELEVATION(0) SO_STEP_DIST(3, 1) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       1 4BD9  animateActor(12, 249)
+       1 4BDC  putActorInRoom(12, 51)
+       1 4BDF  putActor(12, 90, 130)
+       1 4BE5  walkActorTo(12, 218, 88)
+       1 4BEB  L0 = 1
+               do {
+       5 4BF0      breakHere()
+       5 4BF1      L0++
+       5 4BF4  } until (L0 > 5)
+       1 4BFB  actorOps(4) SO_COSTUME(130) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       1 4C06  animateActor(4, 3)
+      40 4C09  wait.forActor(12)
+       1 4C0C  putActorInRoom(12, 66)
+       1 4C0F  putActor(12, 168, 138)
+       1 4C15  animateActor(12, 248)
+       1 4C18  breakHere()
+       1 4C19  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 51 local 202  [4C1A..4C2A), 5 instructions
+      18 4C1A  wait.forActor(3)
+       1 4C1D  walkActorTo(3, 160, 69)
+      18 4C23  wait.forActor(3)
+       1 4C26  startScript[freezeRes](203, [])   // 203: this room's local script
+       1 4C29  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 51 local 203  [4C2A..4C5D), 13 instructions
+               loop {
+      41 4C2A      animateActor(3, 3)
+      41 4C2D      L0 = 1
+                   do {
+     327 4C32          breakHere()
+     326 4C33          actorOps(3) SO_ELEVATION(L0)
+     326 4C39          L0++
+     326 4C3C      } until (L0 > 8)
+      40 4C43      L0 = 7
+                   do {
+     319 4C48          breakHere()
+     318 4C49          actorOps(3) SO_ELEVATION(L0)
+     318 4C4F          L0--
+     318 4C52      } until (L0 < 0)
+               }
+       - 4C5C  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 51 local 204  [4C5D..4C89), 10 instructions
+       1 4C5D  stopScript(203)   // 203: this room's local script
+       1 4C5F  setClass(3, [0, 150, 149])
+       1 4C6C  walkActorTo(3, 160, 53)
+      19 4C72  wait.forActor(3)
+       1 4C75  walkActorTo(3, 247, 32)
+      24 4C7B  wait.forActor(3)
+       1 4C7E  actorOps(3) SO_ELEVATION(0)
+       1 4C84  putActorInRoom(3, 0)
+       1 4C87  breakHere()
+       1 4C88  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 51 local 205  [4C89..4CF9), 24 instructions
+       1 4C89  L0 = 6
+               do {
+       3 4C8E      setClass(L0, [0, 150, 149])
+       3 4C9B      actorOps(L0) SO_COSTUME(11) SO_ELEVATION(0) SO_STEP_DIST(3, 1) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       3 4CAD      animateActor(L0, 249)
+       3 4CB1      L0++
+       3 4CB4  } until (L0 > 8)
+       1 4CBB  putActorInRoom(6, 51)
+       1 4CBE  putActor(6, 90, 24)
+       1 4CC4  putActorInRoom(7, 51)
+       1 4CC7  putActor(7, 78, 32)
+       1 4CCD  putActorInRoom(8, 51)
+       1 4CD0  putActor(8, 66, 28)
+       1 4CD6  walkActorTo(6, 240, 24)
+       1 4CDC  breakHere()
+       1 4CDD  walkActorTo(7, 240, 32)
+       1 4CE3  breakHere()
+       1 4CE4  breakHere()
+       1 4CE5  walkActorTo(8, 240, 28)
+      60 4CEB  wait.forActor(8)
+       1 4CEE  putActorInRoom(6, 0)
+       1 4CF1  putActorInRoom(7, 0)
+       1 4CF4  putActorInRoom(8, 0)
+       1 4CF7  breakHere()
+       1 4CF8  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 51 object 742  [0016..001A), 2 instructions
+// at 104,16 size 120x128
+// starts: global 102
+
+             on verb 56 reached (after walking there):
+       1 0016      startScript(102, [])
+       - 0019      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 51 object 743 "Dead One"  [0024..0053), 6 instructions
+// at 32,72 size 40x64
+// starts: global 103
+
+             on verb 57 icon (sets iconImage):
+       - 0024      iconImage = 763
+       - 0029      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       - 002A      print(1) center text("Close. But not close enough ...")
+       - 004E      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 004F      startScript(103, [])
+       - 0052      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 51 object 744 "feather"  [0023..0032), 5 instructions
+// at 72,120 size 16x16
+// starts: global 105
+
+             on verb 57 icon (sets iconImage):
+       1 0023      iconImage = 764
+       1 0028      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon), 56 reached (after walking there):
+       2 0029      if (!Bit[220.10]) {
+       1 002E          startScript(105, [])
+                   }
+       1 0031      stopObjectCode()
+

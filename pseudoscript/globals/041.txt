@@ -1,0 +1,40 @@
+// global 41  [0004..00A0), 34 instructions
+// a draft that does nothing here: the puff over the object
+// started by: room 2 object 154 "leaf", room 2 object 156 "sky", room 4 object 171 "hole", room 4 object 172 "hole", room 4 object 173 "hole", room 4 object 174 "hole", room 4 object 175 "owl", room 4 object 176 "thorns", room 4 object 177 "grave", room 6 object 205 "dye pot", room 6 object 206 "wool", room 6 object 207 "wool", room 6 object 209 "book", room 6 object 210 "heap", room 6 object 211 "cloth rack", room 6 object 214 "flask", room 8 object 256 "tapestry", room 8 object 257 "tapestry", room 8 object 258 "tapestry", room 9 object 270 "egg", room 9 object 272 "loom", room 10 object 296 "clam", room 10 object 297 "gull", room 10 object 298 "gull", room 10 object 299 "gull", room 10 object 300 "gull", room 13 object 325 "waterspout", room 16 local 204, room 16 object 350 "workers", room 17 object 357 "grave", room 17 object 358 "grave", room 18 object 369 "bell", room 18 object 370 "sphere", room 18 object 371 "crystal", room 20 local 215, room 20 object 388 "bell", room 20 object 389 "bell", room 22 object 403 "bell", room 22 object 404 "crystal", room 22 object 405 "chalice", room 24 object 431 "cemetery", room 24 object 433 "sheep", room 31 object 523 "pool", room 31 object 524 "dry hole", room 34 object 562 "boy@@", room 34 object 563 "grave", room 34 object 587 "Rusty", room 37 object 605 "woodbin", room 38 object 611 "straw", room 38 object 617 "door", room 38 object 618 "door", room 43 object 644 "cage", room 46 object 683 "hole", room 46 object 684 "hole", room 46 object 685 "hole", room 46 object 686 "hole", room 47 object 698 "swan", room 62 object 809 "gold@", room 62 object 810 "straw", room 62 object 811 "wheel", room 63 object 821 "gold", room 65 object 829 "darkness"
+// starts: global 40
+
+       - 0004  cutscene([])
+       - 0006  draftHandled = 1
+       - 000B  wait until (!notePlaying)   // one check a tick
+       - 0011  draftReady = 0
+       - 0016  setClass(L0, [0, 150, 148])
+       - 0023  actorOps(L0) SO_COSTUME(4) SO_ELEVATION(L3) SO_PALETTE(11, 14) SO_PALETTE(3, 12) SO_PALETTE(9, 4)
+       - 0035  animateActor(L0, 250)
+       - 0039  L2 += L3
+       - 003E  putActorInRoom(L0, room)
+       - 0043  putActor(L0, L1, L2)
+       - 004A  startScript(40, [13])   // 40: music L0 (unless off)
+       - 0050  animateActor(L0, 6)
+       - 0054  L4 = 1
+               do {
+       - 0059      breakHere()
+       - 005A      L4++
+       - 005D  } until (L4 > 6)
+       - 0064  animateActor(L0, 7)
+       - 0068  L4 = 1
+               do {
+       - 006D      breakHere()
+       - 006E      L4++
+       - 0071  } until (L4 > 12)
+       - 0078  animateActor(L0, 8)
+       - 007C  L4 = 1
+               do {
+       - 0081      breakHere()
+       - 0082      L4++
+       - 0085  } until (L4 > 6)
+       - 008C  putActorInRoom(L0, 0)
+       - 0090  actorOps(L0) SO_ELEVATION(0)
+       - 0097  wait until (!spinning)   // one check a tick
+       - 009D  breakHere()
+       - 009E  endCutscene()
+       - 009F  stopObjectCode()

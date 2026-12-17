@@ -1,0 +1,15 @@
+// global 35  [0004..0085), 14 instructions
+// started by: room 6 local 211, room 6 local 212, room 62 local 207, room 62 local 208
+
+       - 0004  draftHandled = 1
+       - 0009  wait until (!notePlaying)   // one check a tick
+       - 000F  draftReady = 0
+       - 0014  wait until (!spinning)   // one check a tick
+       - 001A  print(ego) center at(160, msgY) text("Those threads didn't feel quite right.")
+       - 004B  wait.forMessage()
+       - 004D  animateActor(ego, 246)
+       - 0051  breakHere()
+       - 0052  breakHere()
+       - 0053  print(ego) center at(160, msgY) text("Think I'm on the right track, though.")
+       - 0083  breakHere()
+       - 0084  stopObjectCode()

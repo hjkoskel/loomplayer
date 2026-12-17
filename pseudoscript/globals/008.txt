@@ -1,0 +1,23 @@
+// global 8  [0004..0063), 14 instructions
+// show object L0's icon (0: none)
+// started by: global 2, global 4, global 5, global 6, global 7, global 15, global 48, global 51, global 52, global 53, global 65, global 69, global 79, global 80, global 81, global 83, global 84, global 87, global 91, global 94, global 95, global 101, global 106, global 109, global 111, room 2 object 154 "leaf", room 4 local 202, room 4 local 209, room 4 object 169, room 4 object 170, room 6 local 200, room 6 local 215, room 6 object 209 "book", room 8 local 211, room 8 local 212, room 8 local 213, room 8 local 214, room 8 local 215, room 8 local 216, room 9 object 271 "distaff", room 10 local 212, room 10 local 213, room 12 object 322, room 13 local 202, room 18 object 374 "crystal", room 20 local 207, room 22 local 204, room 22 local 205, room 22 local 214, room 23 local 210, room 23 local 212, room 23 local 214, room 24 local 213, room 24 object 432 "sheep", room 26 local 211, room 28 local 200, room 28 local 201, room 28 local 211, room 28 local 215, room 31 local 203, room 33 local 205, room 34 local 201, room 34 local 202, room 34 local 203, room 34 local 209, room 35 local 204, room 35 local 207, room 37 local 205, room 38 local 202, room 38 object 612 "distaff", room 41 local 204, room 41 local 206, room 41 local 207, room 41 local 210, room 41 object 633 "conversation", room 45 object 657 "distaff", room 46 local 202, room 46 local 203, room 62 local 206
+
+    3884 0004  if (iconObj) {
+    3491 0009      iconImage = 0
+    3491 000E      verbOps(54) off
+    3491 0012      drawBox(232, 152, 312, 192, 0)
+               }
+    3884 001D  iconObj = L0
+    3884 0022  if (L0) {
+    3491 0027      startObject(L0, 57, [])
+    3491 002C      if (iconImage) {
+    3491 0031          verbOps(54) at(248, 152) image(iconImage) on
+    3491 003D          if (L0 == selectedObj) {
+      11 0044              L1 = getDist(ego, L0)
+      11 004B              if (L1 < 2) {
+       4 0052                  print(254) center at(272, 181) color(143) text("\xFF<6:16384>")
+                           }
+                       }
+                   }
+               }
+    3884 0062  stopObjectCode()

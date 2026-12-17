@@ -1,0 +1,94 @@
+// global 52  [0004..0175), 81 instructions
+// started by: room 10 object 295
+// starts: global 8, global 39, global 210, global 211, global 212, global 213
+
+       1 0004  cutscene([0])
+       1 0009  wait.forMessage()
+       1 000B  selectedObj = 0
+       1 0010  startScript(8, [0])   // 8: show object L0's icon (0: none)
+       1 0016  breakHere()
+       1 0017  actorOps(3) SO_COSTUME(19) SO_ELEVATION(0) SO_STEP_DIST(8, 2) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       1 0028  putActor(1, 390, 120)
+       1 002E  animateActor(3, 7)
+       1 0031  L0 = 1
+               do {
+      15 0036      breakHere()
+      15 0037      L0++
+      15 003A  } until (L0 > 15)
+       1 0041  animateActor(3, 3)
+       1 0044  breakHere()
+       1 0045  delay(60)
+       1 0049  loadRoom(11)
+       1 004B  setCameraAt(160)
+       1 004E  if (!Bit[219.12] && notesKnown > 3) {
+       1 005A      resourceRoutines.loadCostume(82)
+       1 005D      L1 = 4
+                   do {
+       4 0062          setClass(L1, [0, 150, 149])
+       4 006F          actorOps(L1) SO_COSTUME(82) SO_ELEVATION(0) SO_STEP_DIST(1, 1) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3) SO_PALETTE(15, 0) SO_PALETTE(7, 0) SO_PALETTE(8, 0) SO_PALETTE(0, 0)
+       4 008D          animateActor(L1, 248)
+       4 0091          L1++
+       4 0094      } until (L1 > 7)
+               }
+       1 009B  setClass(3, [0, 150, 149])
+       1 00A8  actorOps(3) SO_COSTUME(81) SO_STEP_DIST(1, 1)
+       1 00B0  animateActor(3, 248)
+       1 00B3  putActorInRoom(3, 11)
+       1 00B6  putActor(3, 234, 112)
+       1 00BC  breakHere()
+       1 00BD  breakHere()
+       1 00BE  startScript[freezeRes](39, [25])
+       1 00C4  breakHere()
+       1 00C5  beginOverride()
+       - 00C7  goto L_0146
+       1 00CA  walkActorTo(3, 0, 112)
+       1 00D0  L0 = 1
+               do {
+      40 00D5      breakHere()
+      40 00D6      L0++
+      40 00D9  } until (L0 > 40)
+       1 00E0  startScript(210, [])   // 210: this room's local script
+       1 00E3  if (!Bit[219.12] && notesKnown > 3) {
+       1 00EF      startScript(211, [])   // 211: this room's local script
+       1 00F2      L0 = 1
+                   do {
+       8 00F7          breakHere()
+       8 00F8          L0++
+       8 00FB      } until (L0 > 8)
+       1 0102      startScript(213, [])   // 213: this room's local script
+       1 0105      L0 = 1
+                   do {
+       8 010A          breakHere()
+       8 010B          L0++
+       8 010E      } until (L0 > 8)
+       1 0115      startScript(212, [])   // 212: this room's local script
+       1 0118      L0 = 1
+                   do {
+       8 011D          breakHere()
+       8 011E          L0++
+       8 0121      } until (L0 > 8)
+       1 0128      putActorInRoom(7, 11)
+       1 012B      putActor(7, 234, 105)
+       1 0131      walkActorTo(7, 175, 91)
+      61 0137      wait.forActor(7)
+       1 013A      walkActorTo(7, 0, 91)
+     177 0140      wait.forActor(7)
+       1 0143      putActorInRoom(7, 0)
+               }
+               L_0146:
+       1 0146  if (override) {
+       - 014B      stopScript(210)   // 210: this room's local script
+       - 014D      stopScript(211)   // 211: this room's local script
+       - 014F      stopScript(212)   // 212: this room's local script
+       - 0151      stopScript(213)   // 213: this room's local script
+       - 0153      L1 = 3
+                   do {
+       - 0158          animateActor(L1, 255)
+       - 015C          putActorInRoom(L1, 0)
+       - 0160          L1++
+       - 0163      } until (L1 > 7)
+               }
+       1 016A  breakHere()
+       1 016B  endCutscene()
+       1 016C  loadRoomWithEgo(324, 13, 280, 120)
+       1 0174  stopObjectCode()

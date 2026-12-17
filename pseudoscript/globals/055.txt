@@ -1,0 +1,20 @@
+// global 55  [0004..0038), 15 instructions
+// starts: global 57, global 64, global 202
+
+       - 0004  cutscene([])
+       - 0006  startScript(64, [])
+               do {
+       - 0009      breakHere()
+       - 000A      result = isScriptRunning(64)
+       - 000E  } until (!result)
+       - 0013  startScript(202, [1, 360, 120])   // 202: this room's local script
+               do {
+       - 001F      breakHere()
+       - 0020      result = isScriptRunning(202)   // 202: this room's local script
+       - 0024  } until (!result)
+       - 0029  endCutscene()
+       - 002A  Bit[216.15] = 0
+       - 002F  loadRoom(20)
+       - 0031  setCameraAt(160)
+       - 0034  chainScript(57, [])
+       - 0037  stopObjectCode()

@@ -1,0 +1,10 @@
+// global 25  [0004..0027), 7 instructions
+// started by: global 65, global 101, room 4 local 200, room 6 local 201, room 6 local 215, room 9 local 200, room 9 local 223, room 9 local 224, room 10 local 205, room 13 object 325 "waterspout", room 20 local 202, room 23 local 202, room 24 local 204, room 25 local 204, room 31 local 200, room 62 local 200
+
+      16 0004  draftKnown = 1
+      16 0009  L1 = L0
+      16 000E  L1 *= 2
+      16 0013  L2 = drafts[L1]
+      16 001A  L2 |= 8192
+      16 001F  drafts[L1] = L2
+      16 0026  stopObjectCode()

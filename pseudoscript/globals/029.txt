@@ -1,0 +1,64 @@
+// global 29  [0004..00E8), 52 instructions
+// started by: global 49, global 54, global 104, room 6 local 200, room 8 local 217, room 9 object 270 "egg", room 10 local 212, room 28 local 200, room 46 local 204, room 62 local 205
+// starts: global 18, global 19, global 23, global 30, global 40
+
+       5 0004  cutscene([])
+       5 0006  if (!Bit[214.14]) {
+       5 000E      startScript(23, [15])   // 23: unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+       5 0014      if (!Bit[214.10]) goto L_001E
+               }
+       - 0019  notesKnown = 3
+               L_001E:
+       5 001E  notesKnown = L0
+       5 0023  if (L1) {
+       5 0028      setClass(L1, [0, 150, 148])
+       5 0035      actorOps(L1) SO_COSTUME(4) SO_ELEVATION(25)
+       5 003E      animateActor(L1, 250)
+       5 0042      L3 = getActorX(1)
+       5 0047      L4 = getActorY(1)
+       5 004C      L4++
+       5 004F      putActorInRoom(L1, room)
+       5 0054      putActor(L1, L3, L4)
+       5 005B      L5 = 9
+       5 0060      if (Var[124] != 0) {
+       1 0067          L5 = 6
+                   }
+       5 006C      animateActor(L1, L5)
+               }
+       5 0071  startScript(40, [18])   // 40: music L0 (unless off)
+       5 0077  if (L1) {
+       5 007C      L6 = 1
+                   do {
+      30 0081          breakHere()
+      30 0082          L6++
+      30 0085      } until (L6 > 6)
+       5 008C      L5++
+       5 008F      animateActor(L1, L5)
+       5 0094      L6 = 1
+                   do {
+      60 0099          breakHere()
+      60 009A          L6++
+      60 009D      } until (L6 > 12)
+       5 00A4      L5++
+       5 00A7      animateActor(L1, L5)
+       5 00AC      L6 = 1
+                   do {
+      30 00B1          breakHere()
+      30 00B2          L6++
+      30 00B5      } until (L6 > 6)
+       5 00BC      putActorInRoom(L1, 0)
+       5 00C0      breakHere()
+               }
+               do {
+     129 00C1      breakHere()
+     129 00C2      result = isScriptRunning(40)   // 40: music L0 (unless off)
+     129 00C6  } until (!result)
+       5 00CB  startScript(30, [L0])
+      53 00D1  wait until (!notePlaying)   // one check a tick
+       5 00D7  if (Bit[214.1]) {
+       5 00DC      startScript(19, [])
+       5 00DF      startScript(18, [2])
+               }
+       5 00E5  breakHere()
+       5 00E6  endCutscene()
+       5 00E7  stopObjectCode()

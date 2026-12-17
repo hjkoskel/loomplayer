@@ -1,0 +1,63 @@
+// global 96  [0004..00F9), 57 instructions
+// started by: room 43 object 640
+// starts: global 201, global 202
+
+       1 0004  cutscene([])
+       1 0006  drawObject(647, 255, 255)
+       1 000D  breakHere()
+       1 000E  setClass(4, [0, 150, 149])
+       1 001B  actorOps(4) SO_COSTUME(132) SO_STEP_DIST(4, 2) SO_ELEVATION(0) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3) SO_PALETTE(10, 8) SO_PALETTE(2, 8) SO_PALETTE(3, 8) SO_PALETTE(11, 8)
+       1 0038  animateActor(4, 248)
+       1 003B  putActorInRoom(4, 43)
+       1 003E  putActor(4, 220, 93)
+       1 0044  walkActorTo(4, 110, 93)
+      30 004A  wait.forActor(4)
+       1 004D  loadRoom(45)
+       1 004F  setCameraAt(160)
+       1 0052  resourceRoutines.loadCostume(133)
+       1 0055  putActorInRoom(1, 45)
+       1 0058  putActor(1, 320, 121)
+       1 005E  breakHere()
+       1 005F  breakHere()
+       1 0060  walkActorTo(1, 238, 121)
+      23 0066  wait.forActor(1)
+       1 0069  startScript(202, [])   // 202: this room's local script
+       1 006C  animateActor(1, 250)
+       1 006F  breakHere()
+       1 0070  animateActor(1, 249)
+       1 0073  breakHere()
+       1 0074  print(1) center at(160, msgY) text("Yipes!")
+       1 0084  breakHere()
+       1 0085  setClass(1, [0, 150, 148])
+       1 0092  animateActor(1, 250)
+       1 0095  breakHere()
+       1 0096  animateActor(1, 248)
+       1 0099  breakHere()
+       1 009A  actorOps(1) SO_COSTUME(133)
+       1 009F  animateActor(1, 6)
+       1 00A2  L0 = 1
+               do {
+      11 00A7      breakHere()
+      11 00A8      L0++
+      11 00AB  } until (L0 > 11)
+       1 00B2  actorOps(1) SO_COSTUME(1)
+       1 00B7  putActor(1, 208, 104)
+       1 00BD  animateActor(1, 3)
+       1 00C0  breakHere()
+       1 00C1  animateActor(1, 245)
+       1 00C4  breakHere()
+       1 00C5  breakHere()
+       1 00C6  actorOps(1) SO_COSTUME(133)
+       1 00CB  animateActor(1, 7)
+       1 00CE  startScript(201, [])   // 201: this room's local script
+       1 00D1  L0 = 1
+               do {
+      19 00D6      breakHere()
+      19 00D7      L0++
+      19 00DA  } until (L0 > 19)
+       1 00E1  putActor(1, 320, 120)
+       1 00E7  breakHere()
+       1 00E8  endCutscene()
+       1 00E9  setClass(1, [0])
+       1 00F0  loadRoomWithEgo(686, 46, 832, 108)   // 686 "hole"
+       1 00F8  stopObjectCode()

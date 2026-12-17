@@ -1,0 +1,156 @@
+// global 99  [0004..050A), 147 instructions
+// started by: room 49 object 708 "Goodmold"
+
+       1 0004  cutscene([1])
+       1 0009  breakHere()
+       1 000A  if (L0) {
+       - 000F      draftHandled = 1
+       - 0014      print(3) center at(160, 152) text("Save your magic for the Dead Ones,\xFF<1>Weaver boy.")
+       - 004D      wait until (!notePlaying)   // one check a tick
+       - 0053      draftReady = 0
+       - 0058      wait until (!spinning)   // one check a tick
+       - 005E      wait.forMessage()
+       - 0060      breakHere()
+       - 0061      beginOverride()
+       - 0063      goto L_04DB
+       - 0066      print(1) center text("Master Goodmold! You're still ...")
+       - 008C      wait.forMessage()
+       - 008E      breakHere()
+       - 008F      print(3) center text("Alive. At the moment, yes.")
+       - 00AE      wait.forMessage()
+       - 00B0      breakHere()
+               } else {
+       1 00B4      beginOverride()
+       - 00B6      goto L_04DB
+       1 00B9      print(1) center at(160, 152) text("Master Goodmold. You're hurt.")
+      36 00E0      wait.forMessage()
+       1 00E2      breakHere()
+       1 00E3      print(3) center text("Ah. Weaver boy. Returned?")
+      32 0101      wait.forMessage()
+       1 0103      breakHere()
+       1 0104      print(3) center text("You, at least, have escaped the\xFF<1>attention of the Dead Ones.")
+      60 0145      wait.forMessage()
+       1 0147      breakHere()
+               }
+       1 0148  print(3) center text("Crystalgard ... not so fortunate.")
+      39 016E  wait.forMessage()
+       1 0170  breakHere()
+       1 0171  print(1) center text("I don't understand.")
+      27 0189  wait.forMessage()
+       1 018B  breakHere()
+       1 018C  print(1) center text("You're the keepers of the Great Scythe!\xFF<1>Why didn't you use it?")
+      62 01D0  wait.forMessage()
+       1 01D2  breakHere()
+       1 01D3  loadRoom(20)
+       1 01D5  setCameraAt(160)
+       1 01D8  resourceRoutines.loadCostume(130)
+       1 01DB  setClass(11, [0, 150, 149])
+       1 01E8  actorOps(11) SO_COSTUME(130) SO_STEP_DIST(4, 2) SO_ELEVATION(0) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3) SO_TALK_ANIMATION(0, 0)
+       1 01FC  animateActor(11, 249)
+       1 01FF  putActorInRoom(11, 20)
+       1 0202  putActor(11, -16, 99)
+       1 0208  resourceRoutines.loadCostume(162)
+       1 020B  setClass(12, [0, 150, 148])
+       1 0218  actorOps(12) SO_COSTUME(162) SO_ELEVATION(0) SO_INIT_ANIMATION(1)
+       1 0222  animateActor(12, 250)
+       1 0225  breakHere()
+       1 0226  breakHere()
+       1 0227  walkActorTo(11, 155, 99)
+       1 022D  print(255) center at(160, 152) color(139) text("We never doubted that the Scythe\xFF<1>could save us.")
+       1 0269  breakHere()
+      44 026A  wait.forActor(11)
+       1 026D  animateActor(11, 250)
+       1 0270  breakHere()
+       5 0271  wait.forMessage()
+       1 0273  breakHere()
+       1 0274  print(255) center text("Even the Dead would have fallen\xFF<1>in the wake of its wrath!")
+      58 02B3  wait.forMessage()
+       1 02B5  breakHere()
+       1 02B6  actorOps(11) SO_COSTUME(129)
+       1 02BB  animateActor(11, 6)
+       1 02BE  L1 = 1
+               do {
+       4 02C3      breakHere()
+       4 02C4      L1++
+       4 02C7  } until (L1 > 4)
+       1 02CE  drawObject(392, 255, 255)
+       1 02D5  drawObject(393, 255, 255)
+       1 02DC  drawObject(394, 255, 255)
+       1 02E3  drawObject(395, 255, 255)
+       1 02EA  drawObject(396, 255, 255)
+       1 02F1  putActorInRoom(12, 20)
+       1 02F4  putActor(12, 153, 110)
+       1 02FA  animateActor(12, 6)
+       1 02FD  L1 = 1
+               do {
+       5 0302      breakHere()
+       5 0303      L1++
+       5 0306  } until (L1 > 5)
+       1 030D  actorOps(11) SO_COSTUME(130) SO_WALK_ANIMATION(6) SO_STAND_ANIMATION(6)
+       1 0316  animateActor(11, 250)
+       1 0319  walkActorTo(11, 350, 99)
+       1 031F  breakHere()
+       1 0320  print(255) center text("But to unleash such merciless evil would\xFF<1>make us as cowardly as they.")
+      68 036B  wait.forMessage()
+       1 036D  wait.forActor(11)
+       1 0370  breakHere()
+       1 0371  loadRoom(49)
+       1 0373  setCameraAt(160)
+       1 0376  breakHere()
+       1 0377  breakHere()
+       1 0378  print(3) center at(160, 152) text("We wished not to become like our enemy.")
+      44 03A9  wait.forMessage()
+       1 03AB  breakHere()
+       1 03AC  print(3) center text("And so we stayed our hand.\xFF<1>We knew the price.")
+      48 03DF  wait.forMessage()
+       1 03E1  breakHere()
+       1 03E2  print(1) center text("Can I do anything?")
+      26 03F9  wait.forMessage()
+       1 03FB  breakHere()
+       1 03FC  print(3) center text("Remember us, my young friend.")
+      36 041E  wait.forMessage()
+       1 0420  breakHere()
+       1 0421  print(3) center text("Tell the world we fought with courage,\xFF<1>and chose death with clarity.")
+      67 046B  wait.forMessage()
+       1 046D  breakHere()
+       1 046E  print(3) center text("Above all else ... clarity.")
+      34 048E  wait.forMessage()
+       1 0490  breakHere()
+       1 0491  delay(60)
+       1 0495  animateActor(3, 6)
+       1 0498  L1 = 1
+               do {
+      10 049D      breakHere()
+      10 049E      L1++
+      10 04A1  } until (L1 > 10)
+       1 04A8  delay(60)
+       1 04AC  animateActor(3, 7)
+       1 04AF  L1 = 1
+               do {
+      13 04B4      breakHere()
+      13 04B5      L1++
+      13 04B8  } until (L1 > 13)
+       1 04BF  actorOps(3) SO_PALETTE(14, 15)
+       1 04C5  breakHere()
+       1 04C6  actorOps(3) SO_PALETTE(14, 11)
+       1 04CC  breakHere()
+       1 04CD  actorOps(3) SO_PALETTE(14, 9)
+       1 04D3  breakHere()
+       1 04D4  actorOps(3) SO_PALETTE(14, 1)
+       1 04DA  breakHere()
+               L_04DB:
+       1 04DB  putActorInRoom(3, 0)
+       1 04DE  setClass(708, [152])   // 708 "Goodmold"
+       1 04E5  Bit[220.1] = 1
+       1 04EA  breakHere()
+       1 04EB  if (override) {
+       - 04F0      if (room != 49) {
+       - 04F7          loadRoom(49)
+       - 04F9          setCameraAt(160)
+                   }
+       - 04FC      breakHere()
+               }
+       1 04FD  print(1) center at(160, msgY) text("")
+       1 0507  breakHere()
+       1 0508  endCutscene()
+       1 0509  stopObjectCode()

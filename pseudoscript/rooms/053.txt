@@ -1,0 +1,41 @@
+// room 53
+// 2 local scripts, 0 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 53 entry  [2857..285F), 2 instructions
+       1 2857  drawObject(765, 255, 255)
+       1 285E  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 53 exit  [2856..2857), 1 instructions
+       1 2856  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 53 local 200  [285F..288F), 12 instructions
+               loop {
+       5 285F      L0 = 1
+                   do {
+      80 2864          breakHere()
+      80 2865          actorOps(3) SO_ELEVATION(L0)
+      80 286B          L0++
+      80 286E      } until (L0 > 16)
+       5 2875      L0 = 15
+                   do {
+      64 287A          breakHere()
+      62 287B          actorOps(3) SO_ELEVATION(L0)
+      62 2881          L0--
+      62 2884      } until (L0 < 0)
+               }
+       - 288E  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 53 local 201  [288F..28B5), 8 instructions
+       1 288F  setClass(3, [0, 150, 149])
+       1 289C  putActorInRoom(3, 53)
+       1 289F  putActor(3, 256, 106)
+       1 28A5  walkActorTo(3, 100, 106)
+      23 28AB  wait.forActor(3)
+       1 28AE  animateActor(3, 250)
+       1 28B1  animateActor(3, 3)
+       1 28B4  stopObjectCode()
+

@@ -1,0 +1,13 @@
+// global 60  [0004..0021), 8 instructions
+// started by: room 20 object 388 "bell"
+// starts: global 61, global 201
+
+       1 0004  cutscene([])
+       1 0006  startScript(201, [1, 360, 120])   // 201: this room's local script
+               do {
+      37 0012      breakHere()
+      37 0013      result = isScriptRunning(201)   // 201: this room's local script
+      37 0017  } until (!result)
+       1 001C  endCutscene()
+       1 001D  chainScript(61, [])
+       - 0020  stopObjectCode()

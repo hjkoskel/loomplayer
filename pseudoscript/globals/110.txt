@@ -1,0 +1,24 @@
+// global 110  [0004..0061), 20 instructions
+// started by: room 46 object 683 "hole"
+// starts: global 17
+
+       1 0004  cutscene([0])
+       1 0009  setClass(683, [131])   // 683 "hole"
+       1 0010  Var[124] = 0
+       1 0015  Var[119] = 124
+       1 001A  loadRoom(49)
+       1 001C  setCameraAt(160)
+       1 001F  setClass(1, [0, 150, 148])
+       1 002C  putActorInRoom(1, 49)
+       1 002F  putActor(1, 156, 99)
+       1 0035  animateActor(1, 250)
+       1 0038  walkActorTo(1, 156, 119)
+      12 003E  wait.forActor(1)
+       1 0041  setClass(1, [0])
+       1 0048  Var[119] = 1
+       1 004D  startScript(17, [0])
+       1 0053  putActor(1, 156, 119)
+       1 0059  Var[113] = 705
+       1 005E  breakHere()
+       1 005F  endCutscene()
+       1 0060  stopObjectCode()

@@ -1,0 +1,10 @@
+// global 30  [0004..001D), 5 instructions
+// started by: global 29, global 46, global 65, global 95, room 4 local 201, room 6 local 201, room 6 local 215, room 9 local 200, room 9 local 207, room 9 local 209, room 9 local 212, room 10 local 206, room 10 local 207, room 10 local 208, room 10 local 209, room 13 object 325 "waterspout", room 19 local 201, room 20 local 202, room 23 local 202, room 23 local 219, room 24 local 204, room 24 local 205, room 24 local 206, room 24 local 207, room 24 local 208, room 24 local 209, room 24 local 210, room 25 local 204, room 25 local 205, room 25 local 206, room 31 local 200, room 62 local 200, room 86 local 201
+// starts: global 27, global 31
+
+     123 0004  Bit[214.11] = 1
+     123 0009  if (Var[100] == 2) {
+      83 0010      startScript(27, [L0])   // 27: show a note spun (Practice)
+               }
+     123 0016  chainScript(31, [L0])   // 31: play one note (notePlaying while it sounds)
+       - 001C  stopObjectCode()

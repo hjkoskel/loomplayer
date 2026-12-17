@@ -1,0 +1,56 @@
+# Crystalgard: the Tower (Terror, Sharpening), the graves, the Hall of the Chalice
+obj 339             # east to Crystalgard
+room 16
+idle 100
+dobj 350            # the workers at the top of the tower
+idle 40
+draft invisibility  # "That felt right."
+idle 60
+obj 346             # into the tower
+room 18
+idle 100
+dobj 372            # listen: Bishop Mandible and Master Crucible discuss the Sphere
+idle 60
+dobj 371            # the crystal: a glass bell carries Bobbin up the tower (room 20)
+room 20
+idle 60
+dobj 387            # the scythe: learn Sharpening
+idle 60
+dobj 388            # ride the bell back down
+room 18
+idle 100
+dobj 370            # the Sphere, three times: a vision of the shepherds teaches Terror
+idle 60
+dobj 370
+idle 60
+dobj 370
+idle 60
+dobj 369            # up in the bell again ...
+room 20
+idle 100
+dobj 389            # ... and down in the other one, out of the bell
+room 18
+idle 100
+obj 368             # out of the tower
+room 22
+idle 100
+obj 401             # back to the crystal city ...
+room 16
+idle 60
+obj 344             # ... to the shore (the upper trail does not lead to the shepherds' clearing) ...
+room 15
+idle 60
+obj 338             # ... and into the woods
+room 23
+idle 100
+checkpoint back-to-shepherds
+click 40 120        # west: the shepherds are back
+idle 40
+click 20 120
+wait 100
+idle 100
+obj 424             # a shepherd
+idle
+draft terror        # "Aieeeee!" - they flee
+idle 100
+checkpoint terror

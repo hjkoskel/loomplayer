@@ -1,0 +1,17 @@
+// global 2  [0004..002F), 11 instructions
+// cutscene start (VAR_CUTSCENE_START_SCRIPT): no cursor, no input, other scripts frozen
+// starts: global 8, global 19
+
+     142 0004  cursorCommand.cursorSoftOff()
+     142 0006  cursorCommand.userputSoftOff()
+     142 0008  freezeScripts(127)
+     142 000A  inCutscene = 1
+     142 000F  override = 0
+     142 0014  if (L0 == 1) {
+      22 001B      startScript(19, [])
+      22 001E      if (iconObj) {
+      17 0023          selectedObj = 0
+      17 0028          startScript(8, [0])   // 8: show object L0's icon (0: none)
+                   }
+               }
+     142 002E  stopObjectCode()

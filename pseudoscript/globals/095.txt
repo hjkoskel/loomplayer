@@ -1,0 +1,304 @@
+// global 95  [0004..0786), 293 instructions
+// started by: room 44 object 654 "Mandible"
+// starts: global 8, global 23, global 28, global 30, global 40, global 203
+
+       1 0004  cutscene([])
+       1 0006  resourceRoutines.clearHeap()
+       1 0008  resourceRoutines.loadCostume(126)
+       1 000B  resourceRoutines.loadRoom(42)
+       1 000E  resourceRoutines.loadCostume(134)
+       1 0011  if (soundcard == 4) {
+       - 0018      resourceRoutines.loadSound(53)
+               } else {
+       1 001E      resourceRoutines.loadSound(21)
+               }
+       1 0021  selectedObj = 0
+       1 0026  startScript(8, [0])   // 8: show object L0's icon (0: none)
+       1 002C  breakHere()
+       1 002D  beginOverride()
+       - 002F  goto L_0707
+       1 0032  animateActor(2, 246)
+       1 0035  breakHere()
+       1 0036  breakHere()
+       1 0037  print(2) center at(160, 152) text("I see Cob is being lax in his duties.")
+      42 0066  wait.forMessage()
+       1 0068  breakHere()
+       1 0069  print(2) center text("No matter. You're just in time to\xFF<1>witness the dawn of a new era.")
+      64 00AF  wait.forMessage()
+       1 00B1  breakHere()
+       1 00B2  animateActor(1, 247)
+       1 00B5  breakHere()
+       1 00B6  print(1) center text("You don't know what you're\xFF<1>doing, Mandible!")
+      46 00E7  wait.forMessage()
+       1 00E9  breakHere()
+       1 00EA  print(1) center text("The Pattern is worn enough already.\xFF<1>If you rip a hole in it now ...")
+      66 0133  wait.forMessage()
+       1 0135  breakHere()
+       1 0136  print(2) center text("Spare me your Weaver mysticism.")
+      37 015A  wait.forMessage()
+       1 015C  breakHere()
+       1 015D  animateActor(2, 244)
+       1 0160  breakHere()
+       1 0161  print(2) center text("No more shall the Dead envy the Living!")
+      44 018D  wait.forMessage()
+       1 018F  animateActor(1, 244)
+       1 0192  breakHere()
+       1 0193  animateActor(2, 11)
+       1 0196  breakHere()
+       1 0197  breakHere()
+       1 0198  breakHere()
+       1 0199  startScript(28, [])   // 28: forget the notes spun
+       1 019C  startScript(23, [0])   // 23: unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+       1 01A2  L2 = 0
+               do {
+       4 01A7      L3 = draftNotes[L2]
+       4 01AE      if (L3 == 1) {
+       1 01B5          L6 = setVarRange[3](13, 5, 4)
+       3 01BF      } else if (L3 == 2) {
+       1 01C6          L6 = setVarRange[3](14, 12, 4)
+       2 01D0      } else if (L3 == 3) {
+       2 01D7          L6 = setVarRange[3](14, 10, 2)
+                   }
+       4 01E1      actorOps(2) SO_PALETTE(14, L6) SO_PALETTE(13, L7) SO_PALETTE(5, L8)
+       4 01F0      animateActor(2, 13)
+       4 01F3      startScript(30, [L3])
+      44 01F9      wait until (!notePlaying)   // one check a tick
+       4 01FF      breakHere()
+       4 0200      L2++
+       4 0203  } until (L2 > 3)
+       1 020A  animateActor(2, 12)
+       1 020D  breakHere()
+       1 020E  breakHere()
+       1 020F  breakHere()
+       1 0210  animateActor(2, 3)
+       1 0213  breakHere()
+       1 0214  startScript[freezeRes](40, [21])   // 40: music L0 (unless off)
+       1 021A  roomOps(0, 0) SO_ROOM_SHAKE_ON()
+       1 0220  delay(60)
+       1 0224  setClass(11, [0, 150, 149])
+       1 0231  actorOps(11) SO_COSTUME(134) SO_ELEVATION(0) SO_INIT_ANIMATION(1) SO_PALETTE(13, 1)
+       1 023E  animateActor(11, 250)
+       1 0241  putActorInRoom(11, 44)
+       1 0244  putActor(11, 128, 96)
+       1 024A  animateActor(11, 6)
+       1 024D  L0 = 1
+               do {
+      14 0252      breakHere()
+      14 0253      L0++
+      14 0256  } until (L0 > 14)
+       1 025D  putActorInRoom(11, 0)
+       1 0260  loadRoom(42)
+       1 0262  setCameraAt(160)
+       1 0265  setClass(11, [0, 150, 148])
+       1 0272  actorOps(11) SO_COSTUME(126) SO_ELEVATION(0) SO_PALETTE(5, 1)
+       1 027D  animateActor(11, 250)
+       1 0280  putActorInRoom(11, 42)
+       1 0283  putActor(11, 153, 98)
+       1 0289  breakHere()
+       1 028A  animateActor(11, 6)
+       1 028D  L0 = 1
+               do {
+       5 0292      breakHere()
+       5 0293      L0++
+       5 0296  } until (L0 > 5)
+       1 029D  setClass(2, [0, 150, 148])
+       1 02AA  putActorInRoom(2, 45)
+       1 02AD  putActor(2, 243, 126)
+       1 02B3  putActorInRoom(1, 45)
+       1 02B6  putActor(1, 232, 132)
+       1 02BC  setClass(657, [152])   // 657 "distaff"
+       1 02C3  roomOps(0, 0) SO_ROOM_SHAKE_OFF()
+       1 02C9  loadRoom(45)
+       1 02CB  setCameraAt(160)
+       1 02CE  resourceRoutines.clearHeap()
+       1 02D0  resourceRoutines.loadCostume(4)
+       1 02D3  resourceRoutines.loadCostume(102)
+       1 02D6  resourceRoutines.loadCostume(130)
+       1 02D9  resourceRoutines.loadCostume(158)
+       1 02DC  setClass(3, [0, 150, 149])
+       1 02E9  actorOps(3) SO_COSTUME(130) SO_STEP_DIST(4, 2) SO_ELEVATION(0) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3) SO_TALK_ANIMATION(4, 5) SO_TALK_COLOR(139)
+       1 02FF  if (videomode == 4) {
+       - 0306      actorOps(3) SO_TALK_COLOR(133)
+               }
+       1 030B  animateActor(3, 250)
+       1 030E  putActorInRoom(3, 45)
+       1 0311  putActor(3, 144, 180)
+       1 0317  animateActor(3, 3)
+       1 031A  breakHere()
+       1 031B  breakHere()
+       1 031C  print(1) center at(160, 152) text("Wow! You must've opened everything\xFF<1>within fifty miles of here!")
+      62 0365  wait.forMessage()
+       1 0367  breakHere()
+       1 0368  print(2) center text("Including the eyes of the Dead. Behold!")
+       1 0394  breakHere()
+       1 0395  L1 = 2
+               do {
+      74 039A      breakHere()
+      74 039B      actorOps(3) SO_ELEVATION(L1)
+      74 03A1      L1++
+      74 03A4  } until (L1 >= 76)
+       1 03AB  actorOps(1) SO_STEP_DIST(8, 2)
+       1 03B1  walkActorTo(1, 264, 132)
+       7 03B7  wait.forActor(1)
+       1 03BA  animateActor(1, 244)
+       1 03BD  breakHere()
+       1 03BE  breakHere()
+       1 03BF  wait.forMessage()
+       1 03C1  print(1) center text("I have a very bad feeling about this.")
+       1 03EB  breakHere()
+       1 03EC  walkActorTo(3, 162, 180)
+       7 03F2  wait.forActor(3)
+      35 03F5  wait.forMessage()
+       1 03F7  breakHere()
+       1 03F8  print(3) center text("Who dares disturb the peace\xFF<1>of Those Who Sleep?")
+      50 042D  wait.forMessage()
+       1 042F  breakHere()
+       1 0430  print(2) center text("Greetings, noble spirit.")
+      31 044D  wait.forMessage()
+       1 044F  breakHere()
+       1 0450  print(2) center text("I am Bishop Mandible, Transultimate Apostle\xFF<1>of the Antisecular Conclave of Clerics.")
+      80 04A9  wait.forMessage()
+       1 04AB  breakHere()
+       1 04AC  print(2) center text("Who have I the honor of summoning?")
+      40 04D3  wait.forMessage()
+       1 04D5  breakHere()
+       1 04D6  startScript(203, [])
+       1 04D9  startScript(28, [])   // 28: forget the notes spun
+       1 04DC  startScript(23, [14])   // 23: unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+       1 04E2  L2 = 0
+               do {
+       4 04E7      notesSpun = 0
+       4 04EC      L3 = draftNotes[L2]
+       4 04F3      if (L3 == 1) {
+       - 04FA          L6 = setVarRange[3](13, 5, 4)
+       4 0504      } else if (L3 == 2) {
+       - 050B          L6 = setVarRange[3](14, 12, 4)
+       4 0515      } else if (L3 == 3) {
+       - 051C          L6 = setVarRange[3](14, 10, 2)
+       4 0526      } else if (L3 == 4) {
+       - 052D          L6 = setVarRange[3](11, 3, 2)
+       4 0537      } else if (L3 == 5) {
+       - 053E          L6 = setVarRange[3](11, 3, 1)
+       4 0548      } else if (L3 == 6) {
+       2 054F          L6 = setVarRange[3](11, 3, 9)
+       2 0559      } else if (L3 == 7) {
+       2 0560          L6 = setVarRange[3](11, 9, 1)
+       - 056A      } else if (L3 == 8) {
+       - 0571          L6 = setVarRange[3](11, 7, 8)
+                   }
+       4 057B      actorOps(3) SO_PALETTE(14, L6) SO_PALETTE(10, L7) SO_PALETTE(2, L8)
+       4 058A      animateActor(3, 8)
+       4 058D      startScript(30, [L3])
+      44 0593      wait until (!notePlaying)   // one check a tick
+       4 0599      if (L2 == 3) {
+       1 05A0          walkActorToObject(1, 656)
+                   }
+       4 05A4      breakHere()
+       4 05A5      L2++
+       4 05A8  } until (L2 > 3)
+               do {
+      28 05AF      breakHere()
+      28 05B0      result = isScriptRunning(203)
+      28 05B4  } until (!result)
+       1 05B9  setClass(5, [0, 150, 148])
+       1 05C6  actorOps(5) SO_COSTUME(4) SO_ELEVATION(25)
+       1 05CE  animateActor(5, 250)
+       1 05D1  L4 = getActorX(2)
+       1 05D6  L5 = getActorY(2)
+       1 05DB  L5++
+       1 05DE  putActorInRoom(5, 45)
+       1 05E1  putActor(5, L4, L5)
+       1 05E7  animateActor(5, 9)
+       1 05EA  L0 = 1
+               do {
+       6 05EF      breakHere()
+       6 05F0      L0++
+       6 05F3  } until (L0 > 6)
+       1 05FA  animateActor(5, 10)
+       1 05FD  L0 = 1
+               do {
+      12 0602      breakHere()
+      12 0603      L0++
+      12 0606  } until (L0 > 12)
+       1 060D  animateActor(5, 11)
+       1 0610  L0 = 1
+               do {
+       6 0615      breakHere()
+       6 0616      L0++
+       6 0619  } until (L0 > 6)
+       1 0620  putActorInRoom(5, 0)
+       1 0623  breakHere()
+       1 0624  print(255) center at(160, 152) color(142) text("EeeaaarrrRRRGH!")
+       1 063F  actorOps(2) SO_COSTUME(102)
+       1 0644  animateActor(2, 250)
+       1 0647  animateActor(2, 6)
+       1 064A  L0 = 1
+               do {
+      11 064F      breakHere()
+      11 0650      L0++
+      11 0653  } until (L0 > 11)
+       1 065A  setClass(657, [24])   // 657 "distaff"
+       1 0661  setClass(5, [0, 150, 148])
+       1 066E  actorOps(5) SO_COSTUME(158) SO_ELEVATION(0)
+       1 0676  animateActor(5, 248)
+       1 0679  putActorInRoom(5, 45)
+       1 067C  putActor(5, 256, 132)
+       1 0682  animateActor(5, 3)
+       1 0685  L0 = 1
+               do {
+      11 068A      breakHere()
+      11 068B      L0++
+      11 068E  } until (L0 > 11)
+       1 0695  delay(60)
+       1 0699  animateActor(2, 7)
+       1 069C  L0 = 1
+               do {
+      15 06A1      breakHere()
+      15 06A2      L0++
+      15 06A5  } until (L0 > 15)
+       1 06AC  putActorInRoom(2, 0)
+       1 06AF  breakHere()
+       1 06B0  walkActorTo(3, -16, 144)
+       1 06B6  breakHere()
+       1 06B7  wait.forMessage()
+       1 06B9  breakHere()
+       1 06BA  print(3) center text("I see it has been too long\xFF<1>since my last visit.")
+      46 06EF  wait.forActor(3)
+       5 06F2  wait.forMessage()
+       1 06F4  putActorInRoom(3, 0)
+       1 06F7  breakHere()
+       1 06F8  actorOps(1) SO_STEP_DIST(4, 2)
+       1 06FE  walkActorTo(1, 264, 132)
+      13 0704  wait.forActor(1)
+               L_0707:
+       1 0707  Bit[215.10] = 1
+       1 070C  Bit[218.2] = 1
+       1 0711  Bit[217.6] = 1
+       1 0716  Bit[217.5] = 1
+       1 071B  if (override) {
+       - 0720      animateActor(3, 255)
+       - 0723      putActorInRoom(3, 0)
+       - 0726      animateActor(2, 255)
+       - 0729      putActorInRoom(2, 0)
+       - 072C      animateActor(1, 255)
+       - 072F      actorOps(1) SO_STEP_DIST(4, 2)
+       - 0735      animateActor(1, 250)
+       - 0738      putActorInRoom(1, 45)
+       - 073B      putActor(1, 264, 132)
+       - 0741      setClass(657, [24])   // 657 "distaff"
+       - 0748      setClass(5, [0, 150, 148])
+       - 0755      actorOps(5) SO_COSTUME(158) SO_ELEVATION(0)
+       - 075D      animateActor(5, 248)
+       - 0760      putActorInRoom(5, 45)
+       - 0763      putActor(5, 256, 132)
+       - 0769      animateActor(5, 3)
+       - 076C      if (room != 45) {
+       - 0773          loadRoom(45)
+       - 0775          setCameraAt(160)
+                   }
+       - 0778      breakHere()
+               }
+       1 0779  print(1) center at(160, msgY) text("")
+       1 0783  breakHere()
+       1 0784  endCutscene()
+       1 0785  stopObjectCode()

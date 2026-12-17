@@ -1,0 +1,22 @@
+// global 59  [0004..0045), 17 instructions
+// started by: global 58
+// starts: global 18, global 202
+
+       1 0004  Var[124] = 1
+       1 0009  Var[113] = 0
+       1 000E  loadRoom(18)
+       1 0010  setCameraAt(160)
+       1 0013  breakHere()
+       1 0014  cutscene([])
+       1 0016  delay(60)
+       1 001A  startScript(202, [1, 150, 103])   // 202: this room's local script
+               do {
+      35 0026      breakHere()
+      35 0027      result = isScriptRunning(202)   // 202: this room's local script
+      35 002B  } until (!result)
+       1 0030  if (Var[100] != 2 && Bit[214.1]) {
+       - 003C      startScript(18, [2])
+       - 0042      breakHere()
+               }
+       1 0043  endCutscene()
+       1 0044  stopObjectCode()

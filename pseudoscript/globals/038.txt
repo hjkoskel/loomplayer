@@ -1,0 +1,14 @@
+// global 38  [0004..0024), 10 instructions
+
+       - 0004  if (music) {
+       - 0009      stopSound(music)
+               }
+       - 000C  if (sfx) {
+       - 0011      stopSound(sfx)
+               }
+       - 0014  stopScript(40)   // 40: music L0 (unless off)
+       - 0016  stopScript(39)
+       - 0018  music = 0
+       - 001D  sfx = 0
+       - 0022  breakHere()
+       - 0023  stopObjectCode()

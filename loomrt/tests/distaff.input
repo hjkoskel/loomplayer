@@ -1,0 +1,10 @@
+# PRACTICE; test hooks give Bobbin the distaff with 4 notes; select the leaf; play c d e f
+150 160 95 L
+1500 0 0 V122=4
+1500 0 0 S18,2
+1560 168 24 L
+1640 30 156 L
+1680 55 156 L
+1720 78 156 L
+1760 102 156 L
+1900 160 95 M

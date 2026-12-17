@@ -1,0 +1,6 @@
+// global 16  [0004..0017), 3 instructions
+// started by: room 2 entry, room 3 entry, room 4 entry, room 5 entry, room 6 entry, room 7 entry, room 8 entry, room 9 entry, room 10 entry, room 12 entry, room 13 entry, room 15 entry, room 16 entry, room 17 entry, room 18 entry, room 19 entry, room 20 entry, room 22 entry, room 23 entry, room 24 entry, room 25 entry, room 26 entry, room 27 entry, room 28 entry, room 30 entry, room 31 entry, room 32 entry, room 33 entry, room 34 entry, room 35 entry, room 36 entry, room 37 entry, room 38 entry, room 41 entry, room 43 entry, room 44 entry, room 45 entry, room 46 entry, room 47 entry, room 49 entry, room 50 entry, room 51 entry, room 62 entry, room 63 entry, room 65 entry, room 66 entry
+
+     138 0004  msgY = L0
+     138 0009  print(1) height(10) center at(160, msgY) text("")
+     138 0016  stopObjectCode()

@@ -1,0 +1,12 @@
+// global 103  [0004..0078), 11 instructions
+// started by: room 51 object 743 "Dead One"
+
+       - 0004  cutscene([0])
+       - 0009  draftHandled = 1
+       - 000E  wait until (!notePlaying)   // one check a tick
+       - 0014  draftReady = 0
+       - 0019  wait until (!spinning)   // one check a tick
+       - 001F  print(3) center text("No use, Bobbin. That side of the Pattern\xFF<1>is beyond the reach of our threads now.")
+       - 0075  breakHere()
+       - 0076  endCutscene()
+       - 0077  stopObjectCode()

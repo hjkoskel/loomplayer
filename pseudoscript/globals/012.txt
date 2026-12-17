@@ -1,0 +1,20 @@
+// global 12  [0004..0053), 13 instructions
+// "Maybe I ought to stand a bit closer."
+// started by: global 9, global 10
+// starts: global 21, global 28
+
+       - 0004  cutscene([0])
+       - 0009  animateActor(1, 255)
+       - 000C  startScript(28, [])   // 28: forget the notes spun
+       - 000F  startScript(21, [])   // 21: spinning ends
+               do {
+       - 0012      breakHere()
+       - 0013      result = isScriptRunning(21)   // 21: spinning ends
+       - 0017  } until (!result)
+       - 001C  breakHere()
+       - 001D  if (!Bit[214.12]) {
+       - 0022      print(1) center at(160, msgY) text("Maybe I ought to stand a bit closer.")
+               }
+       - 0050  breakHere()
+       - 0051  endCutscene()
+       - 0052  stopObjectCode()

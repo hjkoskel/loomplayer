@@ -1,0 +1,191 @@
+// room 36
+// 4 local scripts, 2 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 36 entry  [41BF..42BB), 47 instructions
+// starts: global 16, global 17, global 39
+       1 41BF  noSpinningHere = 1
+       1 41C4  startScript(16, [16])
+       1 41CA  startScript(17, [Var[124]])
+       1 41D0  if (lastRoom == 70) {
+       - 41D7      if (Var[171] < 5) goto L_41FB
+       - 41E1      goto L_41EE
+       1 41E7  } else if (lastRoom == 37) {
+               L_41EE:
+       - 41EE      setClass(600, [24])
+       - 41F5      startScript(202, [])   // 202: this room's local script
+               } else {
+               L_41FB:
+       1 41FB      setClass(600, [152])
+       1 4202      startScript(201, [])   // 201: this room's local script
+               }
+       1 4205  resourceRoutines.loadCostume(97)
+       1 4208  resourceRoutines.loadCostume(108)
+       1 420B  resourceRoutines.loadCostume(109)
+       1 420E  resourceRoutines.loadCostume(107)
+       1 4211  setClass(3, [0, 150, 148])
+       1 421E  actorOps(3) SO_COSTUME(109) SO_ELEVATION(0) SO_INIT_ANIMATION(1)
+       1 4228  animateActor(3, 250)
+       1 422B  putActorInRoom(3, 36)
+       1 422E  putActor(3, 186, 35)
+       1 4234  animateActor(3, 6)
+       1 4237  setClass(4, [0, 150, 148])
+       1 4244  actorOps(4) SO_COSTUME(108) SO_ELEVATION(0) SO_INIT_ANIMATION(1)
+       1 424E  animateActor(4, 250)
+       1 4251  putActorInRoom(4, 36)
+       1 4254  putActor(4, 266, 77)
+       1 425A  animateActor(4, 6)
+       1 425D  setClass(5, [0, 150, 148])
+       1 426A  actorOps(5) SO_COSTUME(107) SO_ELEVATION(0) SO_INIT_ANIMATION(1)
+       1 4274  animateActor(5, 250)
+       1 4277  putActorInRoom(5, 36)
+       1 427A  putActor(5, 434, 124)
+       1 4280  animateActor(5, 6)
+       1 4283  setClass(2, [0, 150, 148])
+       1 4290  actorOps(2) SO_COSTUME(97) SO_ELEVATION(0)
+       1 4298  animateActor(2, 250)
+       1 429B  putActorInRoom(2, 36)
+       1 429E  putActor(2, 165, 135)
+       1 42A4  startScript(200, [])   // 200: this room's local script
+       1 42A7  startScript[freezeRes](203, [])   // 203: this room's local script
+       1 42AA  if (!Bit[219.14]) {
+       1 42AF      startScript[freezeRes](39, [27])
+       1 42B5      Bit[219.14] = 1
+               }
+       1 42BA  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 36 exit  [41AD..41BF), 4 instructions
+       1 41AD  if (music != 27) {
+       - 41B4      music = 0
+               }
+       1 41B9  noSpinningHere = 0
+       1 41BE  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 36 local 200  [42BB..43C5), 58 instructions
+// starts: global 17
+       1 42BB  breakHere()
+       1 42BC  L0 = getActorWalkBox(1)
+               loop {
+     245 42C0      breakHere()
+     244 42C1      L1 = getActorWalkBox(1)
+     244 42C5      if (L1 == L0) continue
+       6 42CC      L0 = L1
+       6 42D1      if (L0 == 3) {
+       1 42D8          cutscene([0])
+       1 42DD          animateActor(1, 255)
+       1 42E0          startScript(17, [1])
+       1 42E6          putActor(1, 77, 102)
+       1 42EC          startScript(202, [])   // 202: this room's local script
+       1 42EF          if (walkX < 118) {
+       - 42F6              walkX = 118
+                       }
+       1 42FB          walkActorTo(1, walkX, walkY)
+     151 4301          wait.forActor(1)
+       1 4304          endCutscene()
+       5 4308      } else if (L0 == 4) {
+       - 430F          cutscene([0])
+       - 4314          animateActor(1, 255)
+       - 4317          startScript(17, [0])
+       - 431D          putActor(1, 87, 92)
+       - 4323          startScript(201, [])   // 201: this room's local script
+       - 4326          walkActorTo(1, walkX, walkY)
+       - 432C          wait.forActor(1)
+       - 432F          endCutscene()
+       5 4333      } else if (L0 == 9) {
+       1 433A          cutscene([0])
+       1 433F          animateActor(1, 255)
+       1 4342          startScript(17, [0])
+       1 4348          putActor(1, 358, 108)
+       1 434E          if (walkX < 376) {
+       - 4355              walkX = 376
+                       }
+       1 435A          if (walkY < 124) {
+       1 4361              walkY = 124
+                       }
+       1 4366          walkActorTo(1, walkX, walkY)
+      23 436C          wait.forActor(1)
+       1 436F          setClass(600, [24])
+       1 4376          endCutscene()
+       4 437A      } else if (L0 == 10) {
+       - 4381          cutscene([0])
+       - 4386          animateActor(1, 255)
+       - 4389          startScript(17, [1])
+       - 438F          putActor(1, 346, 96)
+       - 4395          if (walkX > 322) {
+       - 439C              walkX = 322
+                       }
+       - 43A1          if (walkY > 79) {
+       - 43A8              walkY = 79
+                       }
+       - 43AD          walkActorTo(1, walkX, walkY)
+       - 43B3          wait.forActor(1)
+       - 43B6          setClass(600, [152])
+       - 43BD          endCutscene()
+                   }
+               }
+       - 43C4  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 36 local 201  [43C5..43DD), 7 instructions
+       1 43C5  setState(601, 0)
+       1 43C9  setBoxFlags(0, 0)
+       1 43CC  setBoxFlags(1, 0)
+       1 43CF  setBoxFlags(2, 0)
+       1 43D2  setBoxFlags(3, 0)
+       1 43D5  setClass(599, [24])
+       1 43DC  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 36 local 202  [43DD..43F5), 7 instructions
+       1 43DD  setState(601, 1)
+       1 43E1  setBoxFlags(0, 128)
+       1 43E4  setBoxFlags(1, 128)
+       1 43E7  setBoxFlags(2, 128)
+       1 43EA  setBoxFlags(3, 128)
+       1 43ED  setClass(599, [152])
+       1 43F4  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 36 local 203  [43F5..4442), 22 instructions
+       1 43F5  L1 = 12
+       1 43FA  L2 = 27
+       1 43FF  if (soundcard == 4) {
+       - 4406      L1 += 32
+       - 440B      L2 += 32
+               }
+       1 4410  resourceRoutines.loadSound(L1)
+       1 4414  animateActor(2, 6)
+               loop {
+      60 4417      breakHere()
+      60 4418      breakHere()
+      60 4419      if (Bit[219.14] && sfx != L2 && soundMode != 2) {
+       - 442C          startSound(L1)
+       - 442F          music = L1
+       - 4434          sfx = 0
+                   }
+      60 4439      breakHere()
+      60 443A      breakHere()
+      60 443B      breakHere()
+      59 443C      breakHere()
+      59 443D      breakHere()
+               }
+       - 4441  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 36 object 599  [0016..001F), 2 instructions
+// at 0,8 size 24x136
+
+             on verb 56 reached (after walking there):
+       - 0016      loadRoomWithEgo(589, 35, 64, 88)
+       - 001E      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 36 object 600  [0016..001F), 2 instructions
+// at 464,0 size 16x144
+
+             on verb 56 reached (after walking there):
+       1 0016      loadRoomWithEgo(602, 37, 24, 101)
+       - 001E      stopObjectCode()
+

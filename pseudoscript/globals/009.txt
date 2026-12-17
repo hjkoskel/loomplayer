@@ -1,0 +1,35 @@
+// global 9  [0004..007F), 26 instructions
+// spin the last draft again (Practice's button, verb 53)
+// started by: global 5
+// starts: global 12, global 13, global 20, global 27
+
+       - 0004  if (Var[100] == 2) {
+       - 000B      if (!selectedObj) {
+       - 0010          chainScript(13, [])   // 13: "I suppose I ought to point at something first."
+                   }
+       - 0013      L3 = getDist(ego, selectedObj)
+       - 001A      if (L3 > 1) {
+       - 0021          chainScript(12, [])   // 12: "Maybe I ought to stand a bit closer."
+                   }
+       - 0024      if (difficulty == 0 && Var[99]) {
+       - 0030          cutscene([0])
+       - 0035          L1 = Var[99]
+       - 003A          L1--
+       - 003D          L0 = 0
+                       do {
+       - 0042              if (!draftReady && notesSpun < 4) {
+       - 004E                  if (!notesSpun) {
+       - 0053                      startScript[freezeRes](20, [])   // 20: spin the notes clicked (spun[0..3])
+                               }
+       - 0056                  L2 = Var[90 + L0]
+       - 005D                  startScript(27, [L2])   // 27: show a note spun (Practice)
+       - 0063                  spun[notesSpun] = L2
+       - 006A                  notesSpun++
+                           }
+       - 006D              L0++
+       - 0070          } until (L0 > L1)
+       - 0077          wait until (!spinning)   // one check a tick
+       - 007D          endCutscene()
+                   }
+               }
+       - 007E  stopObjectCode()

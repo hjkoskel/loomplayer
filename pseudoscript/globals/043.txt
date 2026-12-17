@@ -1,0 +1,5 @@
+// global 43  [0004..0038), 2 instructions
+// started by: global 5
+
+       - 0004  print(1) center at(160, msgY) text("Can't save your game in demo mode. Sorry.")
+       - 0037  stopObjectCode()

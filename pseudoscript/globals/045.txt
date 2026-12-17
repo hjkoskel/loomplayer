@@ -1,0 +1,48 @@
+// global 45  [0004..00C6), 46 instructions
+// started by: global 44, global 49, room 2 entry
+// starts: global 17
+
+       3 0004  breakHere()
+       3 0005  L0 = getActorWalkBox(1)
+               loop {
+     813 0009      breakHere()
+     810 000A      L1 = getActorWalkBox(1)
+     810 000E      if (L1 == L0) continue
+      30 0015      L0 = L1
+      30 001A      if (L0 == 4) {
+       2 0021          cutscene([0])
+       2 0026          animateActor(1, 255)
+       2 0029          startScript(17, [1])
+       2 002F          putActor(1, 798, 118)
+       2 0035          delay(20)
+       2 0039          walkActorTo(1, 758, 103)
+      46 003F          wait.forActor(1)
+       2 0042          endCutscene()
+      28 0046      } else if (L0 == 5) {
+       1 004D          cutscene([0])
+       1 0052          animateActor(1, 255)
+       1 0055          startScript(17, [0])
+       1 005B          putActor(1, 890, 118)
+       1 0061          delay(20)
+       1 0065          walkActorTo(1, 812, 80)
+      47 006B          wait.forActor(1)
+       1 006E          endCutscene()
+      27 0072      } else if (L0 == 10) {
+       2 0079          cutscene([0])
+       2 007E          animateActor(1, 255)
+       2 0081          startScript(17, [2])
+       2 0087          putActor(1, 627, 124)
+       2 008D          walkActorTo(1, 609, 110)
+      34 0093          wait.forActor(1)
+       2 0096          endCutscene()
+      25 009A      } else if (L0 == 11) {
+       1 00A1          cutscene([0])
+       1 00A6          animateActor(1, 255)
+       1 00A9          startScript(17, [1])
+       1 00AF          putActor(1, 642, 134)
+       1 00B5          walkActorTo(1, 660, 116)
+      21 00BB          wait.forActor(1)
+       1 00BE          endCutscene()
+                   }
+               }
+       - 00C5  stopObjectCode()

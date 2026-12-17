@@ -1,0 +1,128 @@
+// global 4  [0004..020B), 116 instructions
+// started by: global 5, global 115
+// starts: global 6, global 8, global 19, global 28, global 201, global 202, global 203, global 204, global 206, global 208, global 209
+
+       - 0004  cutscene([0])
+       - 0009  wait until (!notePlaying)   // one check a tick
+       - 000F  draftReady = 0
+       - 0014  wait until (!spinning)   // one check a tick
+       - 001A  pause_key = 0
+       - 001F  cutsceneexit_key = 0
+       - 0024  stopScript(40)   // 40: music L0 (unless off)
+       - 0026  stopScript(39)
+       - 0028  if (music) {
+       - 002D      stopSound(music)
+               }
+       - 0030  music = 0
+       - 0035  sfx = 0
+       - 003A  Bit[219.13] = 0
+       - 003F  Bit[219.14] = 0
+       - 0044  Bit[220.13] = 0
+       - 0049  Bit[220.0] = 0
+       - 004E  Bit[220.14] = 0
+       - 0053  startScript(28, [])   // 28: forget the notes spun
+       - 0056  selectedObj = 0
+       - 005B  startScript(8, [0])   // 8: show object L0's icon (0: none)
+       - 0061  startScript(19, [])
+       - 0064  animateActor(1, 255)
+       - 0067  Var[171] = getActorWalkBox(ego)
+       - 006C  Var[172] = getActorX(ego)
+       - 0071  Var[173] = getActorY(ego)
+       - 0076  breakHere()
+       - 0077  roomOps(5, 5) SO_ROOM_PALETTE()
+       - 007D  loadRoom(70)
+       - 007F  setCameraAt(160)
+       - 0082  setClass(901, [4])
+       - 0089  Bit[215.2] = 0
+       - 008E  L2 = verb_script
+       - 0093  verb_script = 200
+       - 0098  startScript(208, [])   // 208: this room's local script
+       - 009B  startScript(206, [])   // 206: this room's local script
+       - 009E  breakHere()
+       - 009F  lastRoom = 70
+               L_00A4:
+               loop {
+       - 00A4      startScript(202, [4])   // 202: this room's local script
+               L_00AA:
+                   loop {
+       - 00AA          Bit[215.3] = 0
+       - 00AF          startScript(206, [])   // 206: this room's local script
+       - 00B2          startScript(208, [])   // 208: this room's local script
+       - 00B5          startScript(209, [])   // 209: this room's local script
+       - 00B8          cursorCommand.cursorOn()
+       - 00BA          cursorCommand.userputOn()
+       - 00BC          Var[169] = 0
+       - 00C1          wait until (Var[169])   // one check a tick
+       - 00C7          L0 = Var[169]
+       - 00CC          startScript(202, [255])   // 202: this room's local script
+       - 00D2          if (L0 == 903) goto L_01DA
+       - 00DC          if (L0 == 902) {
+       - 00E3              startScript(202, [13])   // 202: this room's local script
+                       } else {
+       - 00EC              startScript(202, [14])   // 202: this room's local script
+                       }
+       - 00F2          startScript(203, [])   // 203: this room's local script
+       - 00F5          startScript(209, [])   // 209: this room's local script
+       - 00F8          startScript(201, [Var[170]])   // 201: this room's local script
+                       loop {
+       - 00FE              setClass(900, [24])
+       - 0105              cursorCommand.userputOn()
+       - 0107              cursorCommand.cursorOn()
+       - 0109              Var[169] = 0
+       - 010E              wait until (Var[169])   // one check a tick
+       - 0114              if (Var[169] == 904) goto L_00A4
+       - 011E              L5 = Var[170]
+       - 0123              L5 += 9
+       - 0128              L5--
+       - 012B              if (L0 == 901) {
+       - 0132                  Var[167] = stringOps.getChar(L5, 0)
+       - 0139                  if (!Var[167]) {
+       - 013E                      startScript(202, [11])   // 202: this room's local script
+       - 0144                      continue
+                               }
+       - 0147                  startScript(202, [17, L5])   // 202: this room's local script
+       - 0150                  breakHere()
+       - 0151                  Var[167] = expr(Var[170] 128 + )
+       - 015C                  L3 = saveLoadGame(Var[167])
+       - 0161                  startScript(202, [L3])   // 202: this room's local script
+       - 0167                  startScript(204, [])   // 204: this room's local script
+       - 016A                  goto L_00AA
+                           }
+       - 016D              if (L0 != 902) goto L_01D7
+       - 0174              stopScript(202)   // 202: this room's local script
+       - 0176              Var[167] = stringOps.getChar(L5, 0)
+       - 017D              if (Var[167]) break
+       - 0182              startScript(202, [12])   // 202: this room's local script
+                       }
+       - 018B          startScript(202, [16, L5])   // 202: this room's local script
+       - 0194          breakHere()
+       - 0195          startScript(204, [])   // 204: this room's local script
+       - 0198          Var[167] = expr(Var[170] 192 + )
+       - 01A3          L3 = saveLoadGame(Var[167])
+       - 01A8          if (L3 != 7) {
+       - 01AF              Var[167] = expr(Var[170] 64 + )
+       - 01BA              L3 = saveLoadGame(Var[167])
+       - 01BF              if (L3 == 3) {
+       - 01C6                  L0 = 902
+       - 01CB                  goto L_01DA
+                           }
+                       }
+       - 01CE          startScript(202, [L3])   // 202: this room's local script
+                   }
+               }
+               L_01DA:
+       - 01DA  verb_script = L2
+       - 01DF  L4 = 9
+               do {
+       - 01E4      stringOps.load(L4, "")
+       - 01E9      L4++
+       - 01EC  } until (L4 > 20)
+       - 01F3  stopScript(202)   // 202: this room's local script
+       - 01F5  inCutscene = 0
+       - 01FA  Var[100] = 0
+       - 01FF  endCutscene()
+       - 0200  cursorCommand.cursorOn()
+       - 0202  cursorCommand.userputOn()
+       - 0204  chainScript(6, [0])   // 6: clicks in the room: runs for ever, one pass a tick; select, walk to, double-click
+       - 020A  stopObjectCode()
+               L_01D7:   // (target not at an instruction here)

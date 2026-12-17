@@ -1,0 +1,13 @@
+// global 64  [0004..005E), 9 instructions
+// started by: global 55, global 56, room 22 local 204, room 22 local 205
+
+       1 0004  if (ifClassOfIs(371, [4])) {   // 371 "crystal"
+       1 000D      print(1) center text("There's a little glass bell in here.")
+      41 0036      wait.forMessage()
+       1 0038      breakHere()
+       1 0039      print(1) center text("Wonder what'll happen if ...")
+       1 005A      breakHere()
+       1 005B      breakHere()
+       1 005C      breakHere()
+               }
+       1 005D  stopObjectCode()

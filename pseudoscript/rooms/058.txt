@@ -1,0 +1,14 @@
+// room 58
+// 0 local scripts, 0 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 58 entry  [244B..2459), 3 instructions
+       1 244B  if (videomode == 4) {
+       - 2452      roomOps(15, 7) SO_ROOM_COLOR()
+               }
+       1 2458  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 58 exit  [244A..244B), 1 instructions
+       1 244A  stopObjectCode()
+

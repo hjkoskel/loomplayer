@@ -1,0 +1,42 @@
+# Loom island, part 1: the cliff (after tests/play/difficulty/*.play)
+idle
+checkpoint cliff
+click 62 131        # down the cliff path; the camera follows
+idle
+click 20 140
+idle
+click 60 126
+idle
+click 20 60         # exit to the village
+room 3
+idle
+checkpoint village
+dobj 161            # to the tents
+room 5
+idle
+checkpoint tents
+dobj 201            # the Sanctuary tent
+room 7
+idle
+click 300 100       # east through the Sanctuary
+idle
+click 300 100
+room 8
+idle
+click 300 131       # on to the Loom: the Elders' gathering
+idle
+click 300 131
+idle 60
+click 300 131
+idle 60
+click 300 131
+room 9              # the Elders' council; Hetchel becomes an egg, the Elders fly off as swans
+idle 200
+checkpoint loom
+dobj 271            # take the distaff
+idle 30
+obj 270             # select the egg
+idle
+draft opening       # Hetchel hatches as a cygnet and flies after the swans
+idle 60
+checkpoint hetchel

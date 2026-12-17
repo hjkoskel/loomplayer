@@ -1,0 +1,28 @@
+// global 40  [0004..0051), 19 instructions
+// music L0 (unless off)
+// started by: global 11, global 29, global 31, global 41, global 46, global 47, global 48, global 49, global 65, global 69, global 78, global 88, global 91, global 94, global 95, global 101, global 104, global 105, global 106, global 111, room 4 local 209, room 6 local 200, room 8 local 207, room 9 local 221, room 9 local 222, room 9 local 225, room 9 local 229, room 10 local 200, room 10 local 211, room 13 local 202, room 16 local 204, room 17 local 206, room 18 local 202, room 18 local 203, room 20 local 200, room 20 local 201, room 20 local 204, room 20 local 206, room 22 local 203, room 22 local 204, room 22 local 205, room 23 local 230, room 24 local 214, room 24 local 215, room 24 local 216, room 25 local 207, room 26 local 202, room 26 local 209, room 28 local 202, room 28 local 213, room 28 local 215, room 28 local 218, room 31 local 203, room 31 local 204, room 33 local 205, room 34 local 202, room 34 local 203, room 34 local 209, room 34 local 218, room 35 local 212, room 37 local 205, room 38 local 202, room 38 local 203, room 41 local 213, room 46 local 202, room 46 local 203, room 62 local 201, room 62 local 202, room 62 local 203, room 62 local 204, room 66 local 208, room 69 local 203, room 69 object 877, room 69 object 878, room 69 object 879, room 70 local 200, room 70 local 201, room 70 local 205
+
+     313 0004  if (music) {
+      10 0009      stopSound(music)
+      10 000C      music = 0
+               }
+     313 0011  if (sfx) {
+      11 0016      stopSound(sfx)
+      11 0019      sfx = 0
+               }
+     313 001E  if (soundMode != 2) {
+     313 0025      breakHere()
+     313 0026      if (soundcard == 4) {
+       - 002D          L0 += 32
+                   }
+     313 0032      music = L0
+     313 0037      sfx = 0
+     313 003C      startSound(L0)
+     313 003F      breakHere()
+                   do {
+    5425 0040          breakHere()
+    5339 0041          result = isSoundRunning(L0)
+    5339 0046      } until (!result)
+     227 004B      music = 0
+               }
+     227 0050  stopObjectCode()

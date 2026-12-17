@@ -1,0 +1,27 @@
+// global 10  [0004..005A), 17 instructions
+// a note clicked on the distaff
+// started by: global 5
+// starts: global 11, global 12, global 13, global 20, global 27
+
+     124 0004  if (Var[100] == 2) {
+     124 000B      if (!selectedObj) {
+       - 0010          chainScript(13, [])   // 13: "I suppose I ought to point at something first."
+                   }
+     124 0013      L1 = getDist(ego, selectedObj)
+     124 001A      if (L1 > 1) {
+       - 0021          chainScript(12, [])   // 12: "Maybe I ought to stand a bit closer."
+                   }
+     124 0024      if (L0 > notesKnown) {
+       - 002B          chainScript(11, [])   // 11: "That thread is too high for me!"
+                   }
+     124 002E      if (!draftReady && notesSpun < 4) {
+     124 003A          spun[notesSpun] = L0
+     124 0041          notesSpun++
+     124 0044          if (notesSpun == 1) {
+      31 004B              Var[99] = 0
+      31 0050              startScript[freezeRes](20, [])   // 20: spin the notes clicked (spun[0..3])
+                       }
+     124 0053          chainScript(27, [L0])   // 27: show a note spun (Practice)
+                   }
+               }
+       - 0059  stopObjectCode()

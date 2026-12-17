@@ -1,0 +1,43 @@
+// global 20  [0004..007C), 32 instructions
+// spin the notes clicked (spun[0..3])
+// started by: global 9, global 10
+// starts: global 21, global 22, global 28, global 31
+
+      31 0004  spinning = 1
+      31 0009  animateActor(1, 255)
+      31 000C  breakHere()
+      31 000D  animateActor(1, 6)
+      31 0010  breakHere()
+      31 0011  breakHere()
+      31 0012  breakHere()
+      31 0013  actorOps(1) SO_TALK_ANIMATION(16, 16)
+      31 0019  L0 = 0
+               loop {
+     124 001E      L1 = spun[L0]
+     124 0025      startScript[freezeRes](31, [L1])   // 31: play one note (notePlaying while it sounds)
+    1240 002B      wait until (!notePlaying)   // one check a tick
+     124 0031      L0++
+     124 0034      if (L0 >= 4) {
+      31 003B          draftReady = 1
+      31 0040          startScript(22, [])   // 22: which draft was spun: then cast it (26)
+      31 0043          tmr_1 = 0
+                       loop {
+      53 0048              breakHere()
+      53 0049              if (!draftReady) {
+      31 004E                  chainScript(21, [])   // 21: spinning ends
+                           }
+      22 0051              if (tmr_1 >= 180) {
+       - 0058                  chainScript(21, [])   // 21: spinning ends
+                           }
+                       }
+                   }
+      93 005E      tmr_1 = 0
+                   do {
+     465 0063          breakHere()
+     465 0064          if (tmr_1 >= 180) {
+       - 006B              startScript(28, [])   // 28: forget the notes spun
+       - 006E              chainScript(21, [])   // 21: spinning ends
+                       }
+     465 0071      } until (L0 < notesSpun)
+               }
+       - 007B  stopObjectCode()

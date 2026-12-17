@@ -1,0 +1,196 @@
+// room 11
+// 14 local scripts, 0 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 11 entry  [429B..42EA), 16 instructions
+       4 429B  if (Bit[218.4]) {
+       3 42A0      drawObject(311, 255, 255)
+               }
+       4 42A7  if (Bit[220.2]) {
+       1 42AC      drawObject(315, 255, 255)
+       1 42B3      drawObject(316, 255, 255)
+       1 42BA      drawObject(317, 255, 255)
+       1 42C1      drawObject(318, 255, 255)
+       1 42C8      drawObject(319, 255, 255)
+               } else {
+       3 42D2      setState(315, 0)
+       3 42D6      setState(316, 0)
+       3 42DA      setState(317, 0)
+       3 42DE      setState(318, 0)
+       3 42E2      setState(319, 0)
+               }
+       4 42E6  startScript[freezeRes](200, [])   // 200: this room's local script
+       4 42E9  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 11 exit  [429A..429B), 1 instructions
+       4 429A  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 11 local 200  [42EA..4306), 8 instructions
+               loop {
+     236 42EA      drawObject(312, 255, 255)
+     236 42F1      breakHere()
+     235 42F2      drawObject(313, 255, 255)
+     235 42F9      breakHere()
+     233 42FA      drawObject(314, 255, 255)
+     233 4301      breakHere()
+               }
+       - 4305  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 11 local 201  [4306..4353), 33 instructions
+       1 4306  setClass(12, [0, 150, 148])
+       1 4313  actorOps(12) SO_COSTUME(23) SO_ELEVATION(0)
+       1 431B  animateActor(12, 250)
+       1 431E  putActorInRoom(12, 11)
+       1 4321  putActor(12, 58, 22)
+       1 4327  animateActor(12, 8)
+       1 432A  breakHere()
+       1 432B  breakHere()
+       1 432C  breakHere()
+       1 432D  breakHere()
+       1 432E  breakHere()
+       1 432F  animateActor(12, 9)
+       1 4332  breakHere()
+       1 4333  breakHere()
+       1 4334  breakHere()
+       1 4335  breakHere()
+       1 4336  breakHere()
+       1 4337  breakHere()
+       1 4338  breakHere()
+       1 4339  breakHere()
+       1 433A  animateActor(12, 3)
+               loop {
+      17 433D      Bit[215.9] = 0
+      17 4342      breakHere()
+      16 4343      Bit[215.9] = 1
+      16 4348      breakHere()
+      16 4349      breakHere()
+      16 434A      breakHere()
+      16 434B      breakHere()
+      16 434C      breakHere()
+      16 434D      breakHere()
+      16 434E      breakHere()
+               }
+       - 4352  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 11 local 202  [4353..4375), 7 instructions
+       1 4353  walkActorTo(2, 58, 62)
+      93 4359  wait.forActor(2)
+       1 435C  actorOps(2) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3) SO_STEP_DIST(1, 1)
+       1 4368  walkActorTo(2, 58, 22)
+      42 436E  wait.forActor(2)
+       1 4371  putActorInRoom(2, 0)
+       1 4374  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 11 local 203  [4375..4391), 7 instructions
+       1 4375  walkActorTo(3, 68, 62)
+      87 437B  wait.forActor(3)
+       1 437E  actorOps(3) SO_STEP_DIST(1, 1)
+       1 4384  walkActorTo(3, 58, 22)
+      42 438A  wait.forActor(3)
+       1 438D  putActorInRoom(3, 0)
+       1 4390  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 11 local 204  [4391..43AD), 7 instructions
+       1 4391  walkActorTo(4, 68, 62)
+      86 4397  wait.forActor(4)
+       1 439A  actorOps(4) SO_STEP_DIST(1, 1)
+       1 43A0  walkActorTo(4, 58, 22)
+      42 43A6  wait.forActor(4)
+       1 43A9  putActorInRoom(4, 0)
+       1 43AC  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 11 local 205  [43AD..43C9), 7 instructions
+       1 43AD  walkActorTo(5, 68, 62)
+      86 43B3  wait.forActor(5)
+       1 43B6  actorOps(5) SO_STEP_DIST(1, 1)
+       1 43BC  walkActorTo(5, 58, 22)
+      42 43C2  wait.forActor(5)
+       1 43C5  putActorInRoom(5, 0)
+       1 43C8  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 11 local 206  [43C9..43E5), 7 instructions
+       1 43C9  walkActorTo(6, 58, 62)
+      92 43CF  wait.forActor(6)
+       1 43D2  actorOps(6) SO_STEP_DIST(1, 1)
+       1 43D8  walkActorTo(6, 58, 22)
+      42 43DE  wait.forActor(6)
+       1 43E1  putActorInRoom(6, 0)
+       1 43E4  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 11 local 207  [43E5..4401), 7 instructions
+       1 43E5  walkActorTo(7, 58, 62)
+      92 43EB  wait.forActor(7)
+       1 43EE  actorOps(7) SO_STEP_DIST(1, 1)
+       1 43F4  walkActorTo(7, 58, 22)
+      42 43FA  wait.forActor(7)
+       1 43FD  putActorInRoom(7, 0)
+       1 4400  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 11 local 208  [4401..441D), 7 instructions
+       1 4401  walkActorTo(8, 48, 62)
+      97 4407  wait.forActor(8)
+       1 440A  actorOps(8) SO_STEP_DIST(1, 1)
+       1 4410  walkActorTo(8, 58, 22)
+      42 4416  wait.forActor(8)
+       1 4419  putActorInRoom(8, 0)
+       1 441C  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 11 local 209  [441D..4439), 7 instructions
+       1 441D  walkActorTo(9, 48, 62)
+      97 4423  wait.forActor(9)
+       1 4426  actorOps(9) SO_STEP_DIST(1, 1)
+       1 442C  walkActorTo(9, 58, 22)
+      42 4432  wait.forActor(9)
+       1 4435  putActorInRoom(9, 0)
+       1 4438  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 11 local 210  [4439..4440), 3 instructions
+     196 4439  wait.forActor(3)
+       1 443C  putActorInRoom(3, 0)
+       1 443F  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 11 local 211  [4440..445F), 8 instructions
+       1 4440  putActorInRoom(4, 11)
+       1 4443  putActor(4, 234, 111)
+       1 4449  walkActorTo(4, 123, 84)
+     113 444F  wait.forActor(4)
+       1 4452  walkActorTo(4, 0, 84)
+     125 4458  wait.forActor(4)
+       1 445B  putActorInRoom(4, 0)
+       1 445E  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 11 local 212  [445F..447E), 8 instructions
+       1 445F  putActorInRoom(5, 11)
+       1 4462  putActor(5, 234, 109)
+       1 4468  walkActorTo(5, 191, 99)
+      45 446E  wait.forActor(5)
+       1 4471  walkActorTo(5, 0, 99)
+     193 4477  wait.forActor(5)
+       1 447A  putActorInRoom(5, 0)
+       1 447D  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 11 local 213  [447E..449D), 8 instructions
+       1 447E  putActorInRoom(6, 11)
+       1 4481  putActor(6, 234, 107)
+       1 4487  walkActorTo(6, 151, 87)
+      85 448D  wait.forActor(6)
+       1 4490  walkActorTo(6, 0, 87)
+     153 4496  wait.forActor(6)
+       1 4499  putActorInRoom(6, 0)
+       1 449C  stopObjectCode()
+

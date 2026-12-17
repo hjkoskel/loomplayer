@@ -1,0 +1,31 @@
+// global 112  [0004..0082), 25 instructions
+// started by: room 34 object 562 "boy@@"
+
+       2 0004  if (Bit[220.12]) {
+       1 0009      print(1) center text("Still napping.")
+       1 001C      stopScript(0)
+               }
+       1 001E  cutscene([0])
+       1 0023  Bit[220.12] = 1
+       1 0028  beginOverride()
+       - 002A  goto L_006E
+       1 002D  loadRoom(29)
+       1 002F  setCameraAt(160)
+       1 0032  breakHere()
+       1 0033  breakHere()
+       1 0034  L0 = 1
+               do {
+       2 0039      print(255) center at(160, 32) color(143) text("Strange place to take a nap.")
+      70 0061      wait.forMessage()
+       2 0063      L0++
+       2 0066  } until (L0 > 2)
+       1 006D  breakHere()
+               L_006E:
+       1 006E  loadRoom(34)
+       1 0070  setCameraAt(160)
+       1 0073  breakHere()
+       1 0074  breakHere()
+       1 0075  print(1) center at(160, msgY) text("")
+       1 007F  breakHere()
+       1 0080  endCutscene()
+       1 0081  stopObjectCode()

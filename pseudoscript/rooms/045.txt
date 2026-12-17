@@ -1,0 +1,147 @@
+// room 45: distaff
+// 4 local scripts, 2 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 45 entry  [3345..3393), 14 instructions
+// starts: global 16, global 17
+       2 3345  Bit[215.10] = 1
+       2 334A  Var[174] = 96
+       2 334F  startScript(16, [16])
+       2 3355  startScript(17, [0])
+       2 335B  drawObject(658, 255, 255)
+       2 3362  if (ifClassOfIs(657, [24])) {   // 657 "distaff"
+       - 336B      setClass(5, [0, 150, 148])
+       - 3378      actorOps(5) SO_COSTUME(158) SO_ELEVATION(0)
+       - 3380      animateActor(5, 248)
+       - 3383      putActorInRoom(5, 45)
+       - 3386      putActor(5, 256, 132)
+       - 338C      animateActor(5, 3)
+               }
+       2 338F  startScript[freezeRes](200, [])   // 200: this room's local script
+       2 3392  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 45 exit  [3344..3345), 1 instructions
+       2 3344  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 45 local 200  [3393..340B), 22 instructions
+               loop {
+     275 3393      drawObject(665, 255, 255)
+     275 339A      drawObject(666, 255, 255)
+     275 33A1      drawObject(667, 255, 255)
+     275 33A8      drawObject(668, 255, 255)
+     275 33AF      drawObject(669, 255, 255)
+     275 33B6      breakHere()
+     275 33B7      drawObject(675, 255, 255)
+     275 33BE      drawObject(676, 255, 255)
+     275 33C5      drawObject(677, 255, 255)
+     275 33CC      breakHere()
+     275 33CD      drawObject(670, 255, 255)
+     275 33D4      drawObject(671, 255, 255)
+     275 33DB      drawObject(672, 255, 255)
+     275 33E2      drawObject(673, 255, 255)
+     275 33E9      drawObject(674, 255, 255)
+     275 33F0      breakHere()
+     275 33F1      drawObject(678, 255, 255)
+     275 33F8      drawObject(679, 255, 255)
+     275 33FF      drawObject(680, 255, 255)
+     275 3406      breakHere()
+               }
+       - 340A  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 45 local 201  [340B..343C), 13 instructions
+       1 340B  drawObject(659, 255, 255)
+       1 3412  breakHere()
+       1 3413  drawObject(660, 255, 255)
+       1 341A  breakHere()
+       1 341B  drawObject(661, 255, 255)
+       1 3422  breakHere()
+       1 3423  drawObject(662, 255, 255)
+       1 342A  breakHere()
+       1 342B  drawObject(663, 255, 255)
+       1 3432  breakHere()
+       1 3433  drawObject(664, 255, 255)
+       1 343A  breakHere()
+       1 343B  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 45 local 202  [343C..3455), 6 instructions
+// starts: global 33
+       1 343C  putActorInRoom(4, 45)
+       1 343F  putActor(4, 320, 120)
+       1 3445  startScript(33, [4])
+       1 344B  walkActorTo(4, 238, 121)
+      23 3451  wait.forActor(4)
+       1 3454  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 45 local 203  [3455..3497), 13 instructions
+       1 3455  L0 = 1
+               do {
+       2 345A      print(3) center text("I am Chaos.")
+      42 346A      wait.forMessage()
+       2 346C      L0++
+       2 346F  } until (L0 > 2)
+       1 3476  breakHere()
+       1 3477  L0 = 1
+               do {
+       2 347C      print(3) center text("Join me.")
+      36 3489      wait.forMessage()
+       2 348B      L0++
+       2 348E  } until (L0 > 2)
+       1 3495  breakHere()
+       1 3496  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 45 object 656  [0016..0022), 5 instructions
+// at 288,32 size 32x112
+// starts: global 92
+
+             on verb 56 reached (after walking there):
+       1 0016      wait until (!Bit[215.9])   // one check a tick
+       1 001C      stopScript(42)
+       1 001E      startScript(92, [])
+       - 0021      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 45 object 657 "distaff"  [0023..00A6), 30 instructions
+// at 216,128 size 48x16
+// starts: global 8, global 17, global 18
+
+             on verb 57 icon (sets iconImage):
+       1 0023      iconImage = 681
+       1 0028      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon), 56 reached (after walking there):
+       1 0029      if (!Bit[214.1]) {
+       1 002E          cutscene([0])
+       1 0033          Bit[214.1] = 1
+       1 0038          setClass(657, [152])   // 657 "distaff"
+       1 003F          putActorInRoom(1, 0)
+       1 0042          animateActor(5, 6)
+       1 0045          breakHere()
+       1 0046          breakHere()
+       1 0047          breakHere()
+       1 0048          breakHere()
+       1 0049          breakHere()
+       1 004A          putActorInRoom(5, 0)
+       1 004D          putActorInRoom(1, 45)
+       1 0050          putActorAtObject(1, 657)   // 657 "distaff"
+       1 0054          startScript(17, [0])
+       1 005A          animateActor(1, 248)
+       1 005D          breakHere()
+       1 005E          selectedObj = 0
+       1 0063          startScript(8, [0])   // 8: show object L0's icon (0: none)
+       1 0069          startScript(18, [2])
+       1 006F          breakHere()
+       1 0070          animateActor(1, 246)
+       1 0073          breakHere()
+       1 0074          breakHere()
+       1 0075          print(1) center at(160, msgY) text("Can't seem to hold on to this thing.")
+       1 00A3          breakHere()
+       1 00A4          endCutscene()
+                   }
+       1 00A5      stopObjectCode()
+

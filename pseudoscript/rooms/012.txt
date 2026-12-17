@@ -1,0 +1,92 @@
+// room 12
+// 1 local scripts, 3 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 12 entry  [2111..2195), 20 instructions
+// starts: global 16
+       - 2111  startScript(16, [16])
+       - 2117  resourceRoutines.loadCostume(19)
+       - 211A  resourceRoutines.loadCostume(17)
+       - 211D  setClass(1, [0])
+       - 2124  if (ifClassOfIs(322, [24])) {
+       - 212D      Bit[214.1] = 0
+       - 2132      setClass(9, [0, 150, 148])
+       - 213F      actorOps(9) SO_COSTUME(19) SO_ELEVATION(0) SO_STEP_DIST(4, 1) SO_INIT_ANIMATION(6) SO_WALK_ANIMATION(6) SO_STAND_ANIMATION(6)
+       - 2150      animateActor(9, 248)
+       - 2153      putActorInRoom(9, 12)
+       - 2156      putActor(9, 64, 119)
+       - 215C      animateActor(9, 6)
+       - 215F      actorOps(1) SO_COSTUME(17) SO_ELEVATION(0) SO_STEP_DIST(4, 2) SO_INIT_ANIMATION(3) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3) SO_TALK_ANIMATION(4, 5) SO_TALK_COLOR(143)
+       - 2175      if (videomode == 4) {
+       - 217C          actorOps(1) SO_PALETTE(8, 0) SO_PALETTE(7, 15)
+                   }
+       - 2185      animateActor(1, 250)
+       - 2188      putActorInRoom(1, 12)
+       - 218B      putActor(1, 192, 120)
+       - 2191      animateActor(1, 3)
+               }
+       - 2194  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 12 exit  [2103..2111), 3 instructions
+       - 2103  setClass(1, [0])
+       - 210A  actorOps(1) SO_ELEVATION(0)
+       - 2110  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 12 local 200  [2195..21B3), 2 instructions
+       - 2195  print(1) center text("Better not swim too far.")
+       - 21B2  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 12 object 320  [0019..001D), 2 instructions
+// at 0,0 size 32x144
+
+             on verb 54 examine (double-click, or the icon), 56 reached (after walking there):
+       - 0019      startScript(200, [])   // 200: this room's local script
+       - 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 12 object 321  [0019..001D), 2 instructions
+// at 288,0 size 32x144
+
+             on verb 54 examine (double-click, or the icon), 56 reached (after walking there):
+       - 0019      startScript(200, [])   // 200: this room's local script
+       - 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 12 object 322  [0016..0095), 28 instructions
+// at 32,88 size 96x32
+// starts: global 8, global 18
+
+             on verb 56 reached (after walking there):
+       - 0016      cutscene([])
+       - 0018      wait.forMessage()
+       - 001A      breakHere()
+       - 001B      setClass(322, [152])
+       - 0022      putActorInRoom(9, 0)
+       - 0025      setClass(1, [0, 150, 148])
+       - 0032      actorOps(1) SO_COSTUME(19) SO_ELEVATION(1)
+       - 003A      animateActor(1, 7)
+       - 003D      L0 = 1
+                   do {
+       - 0042          breakHere()
+       - 0043          L0++
+       - 0046      } until (L0 > 15)
+       - 004D      animateActor(1, 3)
+       - 0050      breakHere()
+       - 0051      selectedObj = 0
+       - 0056      startScript(8, [0])   // 8: show object L0's icon (0: none)
+       - 005C      Bit[214.1] = 1
+       - 0061      startScript(18, [2])
+       - 0067      breakHere()
+       - 0068      walkActorTo(1, -88, 120)
+       - 006E      breakHere()
+       - 006F      print(1) center text("Here we go again.")
+       - 0085      wait.forActor(1)
+       - 0088      wait.forMessage()
+       - 008A      breakHere()
+       - 008B      endCutscene()
+       - 008C      loadRoomWithEgo(324, 13, 280, 120)
+       - 0094      stopObjectCode()
+

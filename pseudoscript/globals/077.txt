@@ -1,0 +1,21 @@
+// global 77  [0004..0049), 18 instructions
+// started by: room 30 object 507, room 65 object 828
+
+       - 0004  cutscene([])
+       - 0006  animateActor(1, 255)
+       - 0009  oldRoomEffect.3(-32512)
+       - 000D  loadRoom(28)
+       - 000F  setCameraAt(328)
+       - 0012  breakHere()
+       - 0013  setClass(1, [0, 150, 149, 146])
+       - 0023  putActorInRoom(1, 28)
+       - 0026  putActor(1, 336, 136)
+       - 002C  animateActor(1, 250)
+       - 002F  walkActorTo(1, 336, 83)
+       - 0035  wait.forActor(1)
+       - 0038  breakHere()
+       - 0039  setClass(1, [0])
+       - 0040  putActor(1, 336, 83)
+       - 0046  breakHere()
+       - 0047  endCutscene()
+       - 0048  stopObjectCode()

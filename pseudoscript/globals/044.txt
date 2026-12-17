@@ -1,0 +1,318 @@
+// global 44  [0004..069E), 303 instructions
+// started by: global 1
+// starts: global 17, global 39, global 42, global 45, global 113, global 114, global 200, global 201, global 202, global 210
+
+       1 0004  cursorCommand.cursorOff()
+       1 0006  cursorCommand.userputOff()
+       1 0008  resourceRoutines.clearHeap()
+       1 000A  resourceRoutines.loadRoom(1)
+       1 000D  resourceRoutines.loadCostume(164)
+       1 0010  resourceRoutines.loadRoom(2)
+       1 0013  resourceRoutines.loadCostume(5)
+       1 0016  resourceRoutines.loadCostume(141)
+       1 0019  resourceRoutines.loadCostume(8)
+       1 001C  resourceRoutines.loadCostume(7)
+       1 001F  resourceRoutines.loadCostume(6)
+       1 0022  resourceRoutines.loadScript(45)
+       1 0025  resourceRoutines.loadRoom(53)
+       1 0028  resourceRoutines.loadScript(113)
+       1 002B  resourceRoutines.loadScript(114)
+       1 002E  breakHere()
+       1 002F  oldRoomEffect.3(128)
+       1 0033  override = 0
+       1 0038  L9 = 0
+       1 003D  if (soundcard != 4) {
+       1 0044      startScript[freezeRes](39, [25])
+               } else {
+       - 004D      roomOps(0, 15) SO_ROOM_PALETTE()
+       - 0053      breakHere()
+       - 0054      setState(899, 1)
+       - 0058      startScript[freezeRes](39, [24])
+       - 005E      beginOverride()
+       - 0060      goto L_00C6
+       - 0063      wait until (music_timer >= 4)   // one check a tick
+       - 006B      roomOps(1, 15) SO_ROOM_PALETTE()
+       - 0071      breakHere()
+       - 0072      roomOps(9, 15) SO_ROOM_PALETTE()
+       - 0078      breakHere()
+       - 0079      roomOps(11, 15) SO_ROOM_PALETTE()
+       - 007F      breakHere()
+       - 0080      roomOps(15, 15) SO_ROOM_PALETTE()
+       - 0086      wait until (music_timer >= 198)   // one check a tick
+       - 008E      roomOps(11, 15) SO_ROOM_PALETTE()
+       - 0094      breakHere()
+       - 0095      roomOps(9, 15) SO_ROOM_PALETTE()
+       - 009B      breakHere()
+       - 009C      roomOps(1, 15) SO_ROOM_PALETTE()
+       - 00A2      breakHere()
+       - 00A3      roomOps(0, 15) SO_ROOM_PALETTE()
+       - 00A9      breakHere()
+       - 00AA      setState(899, 0)
+       - 00AE      breakHere()
+       - 00AF      roomOps(15, 15) SO_ROOM_PALETTE()
+       - 00B5      wait until (music_timer >= 204)   // one check a tick
+       - 00BD      loadRoom(2)
+       - 00BF      setCameraAt(160)
+       - 00C2      delay(60)
+               }
+               L_00C6:
+       1 00C6  loadRoom(1)
+       1 00C8  setCameraAt(160)
+       1 00CB  setState(152, 0)
+       1 00CF  L0 = 1
+               do {
+      10 00D4      setClass(L0, [0, 150, 148])
+      10 00E1      actorOps(L0) SO_COSTUME(5) SO_ELEVATION(0)
+      10 00EA      animateActor(L0, 250)
+      10 00EE      L0++
+      10 00F1  } until (L0 > 10)
+       1 00F8  if (soundcard == 4 && override) {
+       - 0104      L9 = 1
+       - 0109      stopScript(39)
+       - 010B      stopSound(sfx)
+       - 010E      sfx = 0
+       - 0113      roomOps(15, 15) SO_ROOM_PALETTE()
+       - 0119      breakHere()
+       - 011A      breakHere()
+       - 011B      startScript[freezeRes](39, [25])
+               }
+       1 0121  breakHere()
+       1 0122  breakHere()
+       1 0123  override = 0
+       1 0128  beginOverride()
+       - 012A  goto L_0617
+       1 012D  if (videomode == 4) {
+       - 0134      print(255) center at(160, 112) color(143) text("]^ & >* 1990 LucasArts Entertainment\xFF<1>All rights reserved.")
+               }
+       1 017A  if (soundcard == 4 && !L9) {
+       - 0186      delay(60)
+               }
+       1 018A  Var[142] = setVarRange[10](93, 99, 107, 117, 119, 129, 133, 141, 151, 162)
+       1 0198  Var[152] = setVarRange[10](58, 80, 58, 81, 57, 63, 86, 61, 69, 86)
+       1 01A6  L5 = 0
+       1 01AB  L1 = 200
+               do {
+      10 01B0      L2 = Var[142 + L5]
+      10 01B7      L3 = Var[152 + L5]
+      10 01BE      startScript(L1, [L2, L3])
+      10 01C8      L5++
+      10 01CB      breakHere()
+      10 01CC      L1++
+      10 01CF  } until (L1 > 209)
+       1 01D6  breakHere()
+       1 01D7  Var[142] = setVarRange[10](163, 171, 178, 183, 189, 196, 202, 205, 216, 227)
+       1 01E5  Var[152] = setVarRange[10](57, 64, 83, 57, 63, 80, 71, 58, 75, 84)
+       1 01F3  L5 = 0
+       1 01F8  L1 = 200
+               do {
+      10 01FD      L2 = Var[142 + L5]
+      10 0204      L3 = Var[152 + L5]
+      10 020B      startScript(L1, [L2, L3])
+      10 0215      L5++
+      10 0218      breakHere()
+      10 0219      L1++
+      10 021C  } until (L1 > 209)
+       1 0223  breakHere()
+               do {
+      12 0224      breakHere()
+      12 0225      result = isScriptRunning(209)   // 209: this room's local script
+      12 0229  } until (!result)
+       1 022E  wait.forMessage()
+       1 0230  breakHere()
+       1 0231  delay(60)
+       1 0235  loadRoom(2)
+       1 0237  setCameraAt(160)
+       1 023A  delay(60)
+       1 023E  loadRoom(1)
+       1 0240  setCameraAt(160)
+       1 0243  setState(152, 1)
+       1 0247  breakHere()
+       1 0248  startScript(113, [])
+       1 024B  startScript(114, [])
+       1 024E  delay(60)
+       1 0252  startScript(210, [])   // 210: this room's local script
+               do {
+     124 0255      breakHere()
+     124 0256      result = isScriptRunning(210)   // 210: this room's local script
+     124 025A  } until (!result)
+       1 025F  if (soundcard == 4 && !L9) {
+       - 026B      wait until (music_timer >= 278)   // one check a tick
+               }
+       1 0273  loadRoom(2)
+       1 0275  setCameraAt(160)
+       1 0278  setClass(1, [0])
+       1 027F  actorOps(1) SO_COSTUME(6) SO_ELEVATION(0) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       1 028D  if (videomode == 4) {
+       - 0294      actorOps(1) SO_PALETTE(8, 0) SO_PALETTE(7, 15)
+               }
+       1 029D  animateActor(1, 248)
+       1 02A0  putActorInRoom(1, 2)
+       1 02A3  putActor(1, 828, 61)
+       1 02A9  delay(60)
+       1 02AD  if (soundcard == 4 && !L9) {
+       - 02B9      startScript[freezeRes](39, [25])
+               }
+       1 02BF  breakHere()
+       1 02C0  panCameraTo(472)
+      40 02C3  wait.forCamera()
+       1 02C5  delay(60)
+       1 02C9  setClass(3, [0, 150, 148])
+       1 02D6  actorOps(3) SO_COSTUME(7) SO_ELEVATION(0) SO_STEP_DIST(4, 1) SO_INIT_ANIMATION(7) SO_WALK_ANIMATION(7) SO_STAND_ANIMATION(7)
+       1 02E7  if (videomode == 4) {
+       - 02EE      actorOps(3) SO_PALETTE(11, 4) SO_PALETTE(3, 4)
+               }
+       1 02F7  putActorInRoom(3, 2)
+       1 02FA  putActor(3, 431, 123)
+       1 0300  timer_next = 0
+       1 0305  walkActorTo(3, 559, 91)
+      35 030B  wait.forActor(3)
+       1 030E  setClass(3, [0, 150, 149])
+       1 031B  walkActorTo(3, 440, 77)
+      33 0321  wait.forActor(3)
+       1 0324  setClass(3, [0, 150, 148])
+       1 0331  actorOps(3) SO_INIT_ANIMATION(6) SO_WALK_ANIMATION(6) SO_STAND_ANIMATION(6)
+       1 033A  walkActorTo(3, 472, 73)
+      11 0340  wait.forActor(3)
+       1 0343  panCameraTo(744)
+       1 0346  L2 = 472
+               do {
+      34 034B      L2 += 8
+      34 0350      putActor(3, L2, 73)
+      34 0356      breakHere()
+      34 0357  } until (camera_pos_x >= 744)
+       1 035E  timer_next = 0
+       1 0363  actorOps(3) SO_ELEVATION(100)
+       1 0369  putActor(3, 744, 173)
+       1 036F  walkActorTo(3, 871, 142)
+      34 0375  wait.forActor(3)
+       1 0378  setClass(3, [0, 150, 149])
+       1 0385  actorOps(3) SO_ELEVATION(0)
+       1 038B  putActor(3, 871, 42)
+       1 0391  walkActorTo(3, 804, 32)
+      20 0397  wait.forActor(3)
+       1 039A  walkActorTo(3, 812, 40)
+      10 03A0  wait.forActor(3)
+       1 03A3  timer_next = 6
+       1 03A8  breakHere()
+       1 03A9  breakHere()
+       1 03AA  breakHere()
+       1 03AB  breakHere()
+       1 03AC  stopScript(113)
+       1 03AE  stopScript(114)
+       1 03B0  loadRoom(53)
+       1 03B2  setCameraAt(160)
+       1 03B5  setClass(3, [0, 150, 148])
+       1 03C2  actorOps(3) SO_COSTUME(7) SO_ELEVATION(0) SO_STEP_DIST(8, 2) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       1 03D3  animateActor(3, 250)
+       1 03D6  putActorInRoom(3, 53)
+       1 03D9  putActor(3, 100, 106)
+       1 03DF  animateActor(3, 3)
+       1 03E2  startScript(200, [])   // 200: this room's local script
+       1 03E5  breakHere()
+       1 03E6  print(255) height(10) center at(100, 48) color(143) text("Rise, son of Cygna.")
+      27 0408  wait.forMessage()
+       1 040A  breakHere()
+       1 040B  stopScript(200)   // 200: this room's local script
+       1 040D  walkActorTo(3, 340, 106)
+       1 0413  print(255) center at(100, 48) text("It is the dawn of your\xFF<1>seventeenth year.")
+      32 0446  wait.forActor(3)
+       1 0449  putActorInRoom(3, 0)
+       1 044C  breakHere()
+       1 044D  drawObject(766, 255, 255)
+       1 0454  breakHere()
+       1 0455  drawObject(767, 255, 255)
+       1 045C  drawObject(770, 255, 255)
+       1 0463  breakHere()
+       1 0464  startScript(201, [])   // 201: this room's local script
+       1 0467  startScript(200, [])   // 200: this room's local script
+      10 046A  wait.forMessage()
+       1 046C  breakHere()
+       1 046D  drawObject(769, 255, 255)
+       1 0474  breakHere()
+       1 0475  drawObject(768, 255, 255)
+       1 047C  breakHere()
+       1 047D  drawObject(769, 255, 255)
+       1 0484  breakHere()
+       1 0485  drawObject(770, 255, 255)
+       1 048C  breakHere()
+       1 048D  print(255) center at(100, 48) text("I am sent by the Elders\xFF<1>to summon you.")
+      42 04BE  wait.forMessage()
+       1 04C0  breakHere()
+       1 04C1  drawObject(769, 255, 255)
+       1 04C8  breakHere()
+       1 04C9  drawObject(768, 255, 255)
+       1 04D0  breakHere()
+       1 04D1  drawObject(769, 255, 255)
+       1 04D8  breakHere()
+       1 04D9  drawObject(770, 255, 255)
+       1 04E0  breakHere()
+       1 04E1  print(255) center at(100, 48) text("The High Council awaits your\xFF<1>presence in the Sanctuary.")
+      56 0523  wait.forMessage()
+       1 0525  breakHere()
+       1 0526  stopScript(201)   // 201: this room's local script
+       1 0528  stopScript(200)   // 200: this room's local script
+       1 052A  loadRoom(2)
+       1 052C  setCameraAt(800)
+       1 052F  setClass(3, [0, 150, 149])
+       1 053C  actorOps(3) SO_ELEVATION(0) SO_STEP_DIST(4, 1) SO_INIT_ANIMATION(6) SO_WALK_ANIMATION(6) SO_STAND_ANIMATION(6)
+       1 054B  animateActor(3, 250)
+       1 054E  putActorInRoom(3, 2)
+       1 0551  putActor(3, 812, 40)
+       1 0557  animateActor(3, 6)
+       1 055A  breakHere()
+       1 055B  animateActor(1, 6)
+       1 055E  L4 = 1
+               do {
+       7 0563      breakHere()
+       7 0564      L4++
+       7 0567  } until (L4 > 7)
+       1 056E  startScript(17, [0])
+       1 0574  animateActor(1, 246)
+       1 0577  breakHere()
+       1 0578  startScript(201, [])   // 201: this room's local script
+       1 057B  print(1) center at(160, 152) text("A messenger nymph!")
+      26 0597  wait.forMessage()
+       1 0599  startScript(202, [])   // 202: this room's local script
+       1 059C  breakHere()
+       1 059D  print(1) center text("Never seen one so bright before.")
+      38 05C2  wait.forMessage()
+       1 05C4  breakHere()
+       1 05C5  print(1) center text("One of the Elders must've woven it.")
+      41 05ED  wait.forMessage()
+       1 05EF  breakHere()
+       1 05F0  print(1) center text("Better get down to the village.")
+      37 0614  wait.forMessage()
+       1 0616  breakHere()
+               L_0617:
+       1 0617  stopScript(113)
+       1 0619  stopScript(114)
+       1 061B  oldRoomEffect.3(-32512)
+       1 061F  setClass(1, [0])
+       1 0626  if (override) {
+       - 062B      drawBox(0, 152, 319, 199, 0)
+       - 0636      timer_next = 6
+       - 063B      putActorInRoom(3, 0)
+       - 063E      Var[124] = 0
+       - 0643      if (room != 2) {
+       - 064A          loadRoom(2)
+       - 064C          setCameraAt(800)
+                   } else {
+       - 0652          stopScript(200)   // 200: this room's local script
+       - 0654          stopScript(201)   // 201: this room's local script
+       - 0656          stopScript(201)   // 201: this room's local script
+       - 0658          stopScript(202)   // 202: this room's local script
+                   }
+       - 065A      startScript(17, [0])
+       - 0660      animateActor(1, 250)
+       - 0663      putActorInRoom(1, 2)
+       - 0666      putActor(1, 828, 61)
+       - 066C      breakHere()
+               }
+       1 066D  startScript(45, [])
+       1 0670  Var[179] = setVarRange[5](660, 626, 485, 541, 561)
+       1 067E  Var[187] = setVarRange[5](8, 17, 40, 13, 9)
+       1 0687  startScript[freezeRes](42, [5])
+       1 068D  lastRoom = 0
+       1 0692  print(1) center at(160, msgY) text("")
+       1 069C  breakHere()
+       1 069D  stopObjectCode()

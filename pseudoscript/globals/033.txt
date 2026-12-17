@@ -1,0 +1,9 @@
+// global 33  [0004..001D), 5 instructions
+// started by: global 46, global 78, global 91, room 15 local 200, room 23 local 200, room 41 exit, room 43 local 204, room 43 local 215, room 43 local 216, room 45 local 202, room 63 exit, room 63 local 200, room 65 local 200
+
+      12 0004  L1 = 0
+               do {
+     192 0009      actorOps(L0) SO_PALETTE(L1, L1)
+     192 0012      L1++
+     192 0015  } until (L1 > 15)
+      12 001C  stopObjectCode()

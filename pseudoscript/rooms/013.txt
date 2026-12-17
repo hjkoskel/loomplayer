@@ -1,0 +1,374 @@
+// room 13: waterspout
+// 12 local scripts, 3 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 13 entry  [7D22..7E49), 56 instructions
+// starts: global 16
+       1 7D22  if (videomode == 4) {
+       - 7D29      roomOps(8, 9) SO_ROOM_COLOR()
+       - 7D2F      roomOps(8, 14) SO_ROOM_COLOR()
+               }
+       1 7D35  startScript(16, [16])
+       1 7D3B  resourceRoutines.loadCostume(55)
+       1 7D3E  resourceRoutines.loadCostume(167)
+       1 7D41  resourceRoutines.loadCostume(4)
+       1 7D44  Bit[214.1] = 1
+       1 7D49  actorOps(1) SO_COSTUME(55) SO_STEP_DIST(2, 1) SO_ELEVATION(0) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3) SO_TALK_ANIMATION(4, 5) SO_TALK_COLOR(143)
+       1 7D5F  L0 = 4
+               do {
+       4 7D64      setClass(L0, [0, 150, 148])
+       4 7D71      actorOps(L0) SO_COSTUME(167) SO_ELEVATION(0) SO_STEP_DIST(2, 1) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       4 7D83      L0++
+       4 7D86  } until (L0 > 7)
+       1 7D8D  if (Bit[219.12]) {
+       - 7D92      putActorInRoom(4, 13)
+       - 7D95      putActor(4, 209, 64)
+       - 7D9B      putActorInRoom(5, 13)
+       - 7D9E      putActor(5, 245, 56)
+       - 7DA4      putActorInRoom(6, 13)
+       - 7DA7      putActor(6, 291, 64)
+       - 7DAD      putActorInRoom(7, 13)
+       - 7DB0      putActor(7, 267, 72)
+       - 7DB6      startScript[freezeRes](207, [])   // 207: this room's local script
+       - 7DB9      startScript[freezeRes](208, [])   // 208: this room's local script
+       - 7DBC      startScript[freezeRes](209, [])   // 209: this room's local script
+       - 7DBF      startScript[freezeRes](210, [])   // 210: this room's local script
+       1 7DC5  } else if (notesKnown > 3) {
+       1 7DCC      Bit[219.12] = 1
+       1 7DD1      startScript[freezeRes](203, [])   // 203: this room's local script
+       1 7DD4      startScript[freezeRes](204, [])   // 204: this room's local script
+       1 7DD7      startScript[freezeRes](205, [])   // 205: this room's local script
+       1 7DDA      startScript[freezeRes](206, [])   // 206: this room's local script
+               }
+       1 7DDD  if (ifClassOfIs(325, [24])) {   // 325 "waterspout"
+       1 7DE6      resourceRoutines.loadCostume(58)
+       1 7DE9      resourceRoutines.loadCostume(59)
+       1 7DEC      resourceRoutines.loadCostume(4)
+       1 7DEF      resourceRoutines.loadCostume(56)
+       1 7DF2      resourceRoutines.loadCostume(57)
+       1 7DF5      setClass(2, [0, 150, 148])
+       1 7E02      actorOps(2) SO_COSTUME(58) SO_ELEVATION(0)
+       1 7E0A      animateActor(2, 250)
+       1 7E0D      putActorInRoom(2, 13)
+       1 7E10      putActor(2, 105, 95)
+       1 7E16      animateActor(2, 6)
+       1 7E19      drawObject(327, 255, 255)
+       1 7E20      drawObject(330, 255, 255)
+       1 7E27      drawObject(334, 255, 255)
+       1 7E2E      drawObject(336, 255, 255)
+       1 7E35      startScript[freezeRes](200, [])   // 200: this room's local script
+       1 7E38      startScript[freezeRes](211, [])   // 211: this room's local script
+       1 7E3B      startScript(201, [])   // 201: this room's local script
+               } else {
+       - 7E41      drawObject(326, 255, 255)
+               }
+       1 7E48  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 13 exit  [7D21..7D22), 1 instructions
+       1 7D21  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 13 local 200  [7E49..7E7D), 14 instructions
+               loop {
+      81 7E49      drawObject(329, 255, 255)
+      81 7E50      breakHere()
+      81 7E51      drawObject(332, 255, 255)
+      81 7E58      breakHere()
+      81 7E59      drawObject(328, 255, 255)
+      81 7E60      breakHere()
+      81 7E61      drawObject(331, 255, 255)
+      81 7E68      breakHere()
+      80 7E69      drawObject(327, 255, 255)
+      80 7E70      breakHere()
+      80 7E71      drawObject(330, 255, 255)
+      80 7E78      breakHere()
+               }
+       - 7E7C  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 13 local 201  [7E7D..7EAA), 11 instructions
+// starts: global 53
+       1 7E7D  breakHere()
+       1 7E7E  L0 = getActorWalkBox(1)
+               loop {
+     387 7E82      breakHere()
+     386 7E83      L1 = getActorWalkBox(1)
+     386 7E87      if (L1 == L0) continue
+       - 7E8E      L0 = L1
+       - 7E93      if (L0 == 2 && ifClassOfIs(325, [24])) {   // 325 "waterspout"
+       - 7EA3          chainScript(53, [])
+                   }
+               }
+       - 7EA9  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 13 local 202  [7EAA..7F9D), 58 instructions
+// starts: global 8, global 34, global 40
+       1 7EAA  cutscene([0])
+       1 7EAF  setClass(325, [152])   // 325 "waterspout"
+       1 7EB6  draftHandled = 1
+       1 7EBB  wait until (!notePlaying)   // one check a tick
+       1 7EC1  draftReady = 0
+       5 7EC6  wait until (!spinning)   // one check a tick
+       1 7ECC  selectedObj = 0
+       1 7ED1  startScript(8, [0])   // 8: show object L0's icon (0: none)
+       1 7ED7  breakHere()
+       1 7ED8  stopScript(201)   // 201: this room's local script
+       1 7EDA  stopScript(211)   // 211: this room's local script
+       1 7EDC  stopScript(200)   // 200: this room's local script
+       1 7EDE  setClass(3, [0, 150, 148])
+       1 7EEB  actorOps(3) SO_COSTUME(4) SO_ELEVATION(0)
+       1 7EF3  animateActor(3, 250)
+       1 7EF6  putActorInRoom(3, 13)
+       1 7EF9  putActor(3, 108, 60)
+       1 7EFF  startScript[freezeRes](40, [23])   // 40: music L0 (unless off)
+       1 7F05  animateActor(3, 6)
+       1 7F08  L0 = 1
+               do {
+       6 7F0D      breakHere()
+       6 7F0E      L0++
+       6 7F11  } until (L0 > 6)
+       1 7F18  animateActor(3, 7)
+       1 7F1B  L0 = 1
+               do {
+      12 7F20      breakHere()
+      12 7F21      L0++
+      12 7F24  } until (L0 > 12)
+       1 7F2B  animateActor(3, 8)
+       1 7F2E  L0 = 1
+               do {
+       6 7F33      breakHere()
+       6 7F34      L0++
+       6 7F37  } until (L0 > 6)
+       1 7F3E  putActorInRoom(3, 0)
+       1 7F41  breakHere()
+       1 7F42  actorOps(3) SO_COSTUME(59) SO_PALETTE(14, 10) SO_PALETTE(12, 2)
+       1 7F4D  putActorInRoom(3, 13)
+       1 7F50  putActor(3, 96, 118)
+       1 7F56  animateActor(3, 6)
+       1 7F59  L0 = 1
+               do {
+       7 7F5E      breakHere()
+       7 7F5F      L0++
+       7 7F62  } until (L0 > 7)
+       1 7F69  putActorInRoom(2, 0)
+       1 7F6C  drawObject(326, 255, 255)
+       1 7F73  drawObject(334, 255, 255)
+       1 7F7A  drawObject(336, 255, 255)
+       1 7F81  L0 = 1
+               do {
+       8 7F86      breakHere()
+       8 7F87      L0++
+       8 7F8A  } until (L0 > 8)
+       1 7F91  putActorInRoom(3, 0)
+       1 7F94  startScript(34, [4])
+       1 7F9A  breakHere()
+       1 7F9B  endCutscene()
+       1 7F9C  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 13 local 203  [7F9D..7FB3), 6 instructions
+       1 7F9D  putActorInRoom(4, 13)
+       1 7FA0  putActor(4, 417, 64)
+       1 7FA6  walkActorTo(4, 209, 64)
+     106 7FAC  wait.forActor(4)
+       1 7FAF  chainScript(207, [])   // 207: this room's local script
+       - 7FB2  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 13 local 204  [7FB3..7FC9), 6 instructions
+       1 7FB3  putActorInRoom(5, 13)
+       1 7FB6  putActor(5, 453, 56)
+       1 7FBC  walkActorTo(5, 245, 56)
+     107 7FC2  wait.forActor(5)
+       1 7FC5  chainScript(208, [])   // 208: this room's local script
+       - 7FC8  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 13 local 205  [7FC9..7FDF), 6 instructions
+       1 7FC9  putActorInRoom(6, 13)
+       1 7FCC  putActor(6, 499, 64)
+       1 7FD2  walkActorTo(6, 291, 64)
+     106 7FD8  wait.forActor(6)
+       1 7FDB  chainScript(209, [])   // 209: this room's local script
+       - 7FDE  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 13 local 206  [7FDF..7FF5), 6 instructions
+       1 7FDF  putActorInRoom(7, 13)
+       1 7FE2  putActor(7, 475, 72)
+       1 7FE8  walkActorTo(7, 267, 72)
+     106 7FEE  wait.forActor(7)
+       1 7FF1  chainScript(210, [])   // 210: this room's local script
+       - 7FF4  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 13 local 207  [7FF5..801D), 10 instructions
+               loop {
+       9 7FF5      walkActorTo(4, 248, 56)
+     165 7FFB      wait.forActor(4)
+       8 7FFE      walkActorTo(4, 278, 64)
+     136 8004      wait.forActor(4)
+       8 8007      walkActorTo(4, 248, 72)
+     144 800D      wait.forActor(4)
+       8 8010      walkActorTo(4, 218, 64)
+     136 8016      wait.forActor(4)
+               }
+       - 801C  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 13 local 208  [801D..8045), 10 instructions
+               loop {
+       9 801D      walkActorTo(5, 278, 64)
+     156 8023      wait.forActor(5)
+       9 8026      walkActorTo(5, 248, 72)
+     145 802C      wait.forActor(5)
+       8 802F      walkActorTo(5, 218, 64)
+     136 8035      wait.forActor(5)
+       8 8038      walkActorTo(5, 248, 56)
+     144 803E      wait.forActor(5)
+               }
+       - 8044  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 13 local 209  [8045..806D), 10 instructions
+               loop {
+       9 8045      walkActorTo(6, 248, 72)
+     165 804B      wait.forActor(6)
+       8 804E      walkActorTo(6, 218, 64)
+     136 8054      wait.forActor(6)
+       8 8057      walkActorTo(6, 248, 56)
+     144 805D      wait.forActor(6)
+       8 8060      walkActorTo(6, 278, 64)
+     136 8066      wait.forActor(6)
+               }
+       - 806C  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 13 local 210  [806D..8095), 10 instructions
+               loop {
+       9 806D      walkActorTo(7, 218, 64)
+     157 8073      wait.forActor(7)
+       8 8076      walkActorTo(7, 248, 56)
+     144 807C      wait.forActor(7)
+       8 807F      walkActorTo(7, 278, 64)
+     136 8085      wait.forActor(7)
+       8 8088      walkActorTo(7, 248, 72)
+     144 808E      wait.forActor(7)
+               }
+       - 8094  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 13 local 211  [8095..8124), 33 instructions
+               loop {
+      16 8095      L0 = getRandomNr(88)
+      16 8099      L0 += 120
+      16 809E      delayVariable(L0)
+      15 80A1      L0 = getRandomNr(3)
+      15 80A5      if (L0 == 0) {
+       1 80AC          drawObject(333, 255, 255)
+       1 80B3          breakHere()
+       1 80B4          drawObject(334, 255, 255)
+      14 80BE      } else if (L0 == 1) {
+       6 80C5          drawObject(335, 255, 255)
+       6 80CC          breakHere()
+       6 80CD          drawObject(336, 255, 255)
+       8 80D7      } else if (L0 == 2) {
+       4 80DE          drawObject(333, 255, 255)
+       4 80E5          breakHere()
+       4 80E6          drawObject(334, 255, 255)
+       4 80ED          breakHere()
+       4 80EE          drawObject(335, 255, 255)
+       4 80F5          breakHere()
+       4 80F6          drawObject(336, 255, 255)
+                   } else {
+       4 8100          drawObject(335, 255, 255)
+       4 8107          breakHere()
+       4 8108          drawObject(336, 255, 255)
+       4 810F          breakHere()
+       4 8110          drawObject(333, 255, 255)
+       4 8117          breakHere()
+       4 8118          drawObject(334, 255, 255)
+                   }
+      15 811F      breakHere()
+               }
+       - 8123  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 13 object 323  [0019..0038), 8 instructions
+// at 0,56 size 48x32
+// starts: global 54
+
+             on verb 55 clicked (before walking there):
+       1 0019      if (ifClassOfIs(325, [24])) {   // 325 "waterspout"
+       - 0022          clickHandled = 1
+       - 0027          walkActorTo(1, 91, 107)
+       - 002D          wait.forActor(1)
+                   }
+       1 0030      stopObjectCode()
+
+             on verb 56 reached (after walking there):
+       1 0031      animateActor(1, 255)
+       1 0034      startScript(54, [])
+       - 0037      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 13 object 324  [0019..001D), 2 instructions
+// at 304,0 size 16x144
+// starts: global 107
+
+             on verb 54 examine (double-click, or the icon), 56 reached (after walking there):
+       - 0019      startScript(107, [])
+       - 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 13 object 325 "waterspout"  [003B..01C2), 31 instructions
+// at 80,16 size 56x104
+// starts: global 23, global 25, global 28, global 30, global 41
+
+             on verb 57 icon (sets iconImage):
+       1 003B      iconImage = 337
+       1 0040      stopObjectCode()
+
+             on verb 56 reached (after walking there):
+       3 0041      print(1) center text("Don't want to get any closer.")
+       3 0063      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       2 0064      cutscene([0])
+       2 0069      startScript(28, [])   // 28: forget the notes spun
+       2 006C      startScript(23, [4])   // 23: unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+       2 0072      breakHere()
+       2 0073      L1 = 0
+                   do {
+       8 0078          L0 = draftNotes[L1]
+       8 007F          startScript(30, [L0])
+      85 0085          wait until (!notePlaying)   // one check a tick
+       8 008B          L1++
+       8 008E      } until (L1 > 3)
+       2 0095      startScript(25, [4])
+       2 009B      print(1) center text("Whew! Listen to that twisty wind!")
+       2 00C1      breakHere()
+       2 00C2      endCutscene()
+       2 00C3      stopObjectCode()
+
+             on verb 66 draft twisting reversed (untwisting):
+       1 00C4      startScript(202, [])   // 202: this room's local script
+       1 00C7      stopObjectCode()
+
+             on verb 58 draft opening, 59 draft opening reversed (closing), 69 draft emptying, 70 draft emptying reversed (filling):
+       - 00C8      startScript(41, [3, 108, 60, 0])   // 41: a draft that does nothing here: the puff over the object
+       - 00D7      print(1) center text("That didn't work. It's twisting too fast.\xFF<1>Must be SOME way to untwist it ...")
+       - 0129      stopObjectCode()
+
+             on verb 65 draft twisting:
+       - 012A      startScript(41, [3, 108, 60, 0])   // 41: a draft that does nothing here: the puff over the object
+       - 0139      print(1) center text("It's twisting hard enough already!\xFF<1>Must be SOME way to untwist it ...")
+       - 0184      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 0185      startScript(41, [3, 108, 60, 0])   // 41: a draft that does nothing here: the puff over the object
+       - 0194      print(1) center text("That draft won't work on the waterspout.")
+       - 01C1      stopObjectCode()
+

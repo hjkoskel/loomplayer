@@ -1,0 +1,9 @@
+// room 55
+// 0 local scripts, 0 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 55 entry  [120D..121C), 3 instructions
+       1 120D  drawObject(774, 255, 255)
+       1 1214  drawObject(777, 255, 255)
+       1 121B  stopObjectCode()
+

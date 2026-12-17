@@ -1,0 +1,28 @@
+# Loom island, part 3: the forest, thorns, grave and owls (Night Vision)
+dobj 204            # out of the tent
+room 5
+idle
+dobj 200            # back to the village
+room 3
+idle
+dobj 162            # the forest
+room 4
+idle
+checkpoint forest
+dobj 176            # the thorns: Ouch! frees the little creature caught in them
+idle 30
+dobj 177            # read the gravestone: "The day the sky is opened."
+room 64
+idle
+click 160 72        # back to the woods
+room 4
+idle 40
+dobj 171            # the owl holes: three owls and their notes give Night Vision
+idle 30
+dobj 172
+idle 30
+dobj 173
+idle 30
+dobj 174
+idle 30
+checkpoint nightvision

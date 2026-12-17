@@ -1,0 +1,7 @@
+# objects can hold data from the game (display.o: the music); builds go to ../build/loom64
+*.o
+*.prg
+*.sid
+*.bin
+*.vsf
+*.log

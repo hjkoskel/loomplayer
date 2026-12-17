@@ -1,0 +1,37 @@
+// global 23  [0004..00A7), 33 instructions
+// unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+// started by: global 22, global 29, global 46, global 49, global 65, global 95, global 101, room 4 local 200, room 6 local 200, room 6 local 201, room 6 local 215, room 8 local 217, room 9 local 200, room 9 local 207, room 9 local 212, room 9 local 223, room 9 local 224, room 9 object 270 "egg", room 10 local 205, room 10 local 212, room 13 object 325 "waterspout", room 19 local 201, room 20 local 202, room 23 local 202, room 23 local 214, room 24 local 204, room 25 local 204, room 25 local 205, room 25 local 206, room 31 local 200, room 62 local 200, room 62 local 205, room 86 local 201
+
+     264 0004  L0 *= 2
+     264 0009  L2 = drafts[L0]
+     264 0010  L0++
+     264 0013  spunVerbs = drafts[L0]
+     264 001A  L1 = L2
+     264 001F  L1 &= 8192
+     264 0024  draftKnown = L1
+     264 0029  L1 = L2
+     264 002E  L1 &= 4096
+     264 0033  draftReversible = L1
+     264 0038  L1 = L2
+     264 003D  L1 &= 16384
+     264 0042  Bit[214.10] = L1
+     264 0047  L1 = L2
+     264 004C  L1 &= 7
+     264 0051  L1++
+     264 0054  draftNotes[0] = L1
+     264 005B  L1 = L2
+     264 0060  L1 &= 56
+     264 0065  L1 /= 8
+     264 006A  L1++
+     264 006D  draftNotes[1] = L1
+     264 0074  L1 = L2
+     264 0079  L1 &= 448
+     264 007E  L1 /= 64
+     264 0083  L1++
+     264 0086  draftNotes[2] = L1
+     264 008D  L1 = L2
+     264 0092  L1 &= 3584
+     264 0097  L1 /= 512
+     264 009C  L1++
+     264 009F  draftNotes[3] = L1
+     264 00A6  stopObjectCode()

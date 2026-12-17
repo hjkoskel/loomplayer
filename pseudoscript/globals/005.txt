@@ -1,0 +1,139 @@
+// global 5  [0004..037E), 152 instructions
+// verb script: every click and key (VAR_VERB_SCRIPT)
+// starts: global 4, global 6, global 7, global 8, global 9, global 10, global 21, global 28, global 43
+
+     404 0004  L2 = 0
+     404 0009  if (L0 == 2) {
+     280 0010      chainScript(6, [1])   // 6: clicks in the room: runs for ever, one pass a tick; select, walk to, double-click
+     124 0019  } else if (L0 == 1) {
+     124 0020      if (!L1) {
+       - 0025          stopScript(0)
+                   }
+     124 0027      if (L1 == 54) {
+       - 002E          wait.forActor(ego)
+       - 0032          startScript(7, [iconObj, 54])   // 7: run object L0's verb L1 (if near enough)
+     124 003E      } else if (L1 == 53) {
+       - 0045          startScript(9, [])   // 9: spin the last draft again (Practice's button, verb 53)
+     124 004B      } else if (L1 == 49) {
+       - 0052          L2 = mouse_x
+       - 0057          L2 -= 48
+       - 005C          L2 /= 24
+       - 0061          L2 += 2
+       - 0066          startScript(10, [L2])   // 10: a note clicked on the distaff
+     124 006F      } else if (L1 == 50) {
+       - 0076          startScript(10, [1])   // 10: a note clicked on the distaff
+     124 007F      } else if (L1 == 51) {
+       - 0086          startScript(10, [1])   // 10: a note clicked on the distaff
+                   } else {
+     124 008F          L2 = L1
+     124 0094          if (L2 >= 9) {
+     121 009B              L2 -= 9
+     121 00A0              L2 /= 5
+     121 00A5              L2++
+                       }
+     124 00A8          startScript(10, [L2])   // 10: a note clicked on the distaff
+                   }
+       - 00B1  } else if (L0 == 4) {
+       - 00B8      if (L1 == 113) {
+       - 00BF          L2 = 1
+       - 00C7      } else if (L1 == 119) {
+       - 00CE          L2 = 2
+       - 00D6      } else if (L1 == 101) {
+       - 00DD          L2 = 3
+       - 00E5      } else if (L1 == 114) {
+       - 00EC          L2 = 4
+       - 00F4      } else if (L1 == 116) {
+       - 00FB          L2 = 5
+       - 0103      } else if (L1 == 121) {
+       - 010A          L2 = 6
+       - 0112      } else if (L1 == 117) {
+       - 0119          L2 = 7
+       - 0121      } else if (L1 == 105) {
+       - 0128          L2 = 8
+       - 0130      } else if (L1 == 99) {
+       - 0137          L2 = 1
+       - 013F      } else if (L1 == 100) {
+       - 0146          L2 = 2
+       - 014E      } else if (L1 == 101) {
+       - 0155          L2 = 3
+       - 015D      } else if (L1 == 102) {
+       - 0164          L2 = 4
+       - 016C      } else if (L1 == 103) {
+       - 0173          L2 = 5
+       - 017B      } else if (L1 == 97) {
+       - 0182          L2 = 6
+       - 018A      } else if (L1 == 98) {
+       - 0191          L2 = 7
+       - 0199      } else if (L1 == 67) {
+       - 01A0          L2 = 8
+       - 01A8      } else if (L1 == 27) {
+       - 01AF          if (!inCutscene) {
+       - 01B4              selectedObj = 0
+       - 01B9              startScript(8, [0])   // 8: show object L0's icon (0: none)
+       - 01BF              if (spinning) {
+       - 01C4                  cutscene([0])
+       - 01C9                  wait until (!notePlaying)   // one check a tick
+       - 01CF                  startScript(28, [])   // 28: forget the notes spun
+       - 01D2                  startScript(21, [])   // 21: spinning ends
+                               do {
+       - 01D5                      breakHere()
+       - 01D6                      result = isScriptRunning(21)   // 21: spinning ends
+       - 01DA                  } until (!result)
+       - 01DF                  endCutscene()
+                           }
+                       }
+       - 01E3      } else if (L1 == 60) {
+       - 01EA          if (textSpeed > 0) {
+       - 01F1              textSpeed--
+                       }
+       - 01F4          goto L_020B
+       - 01FA      } else if (L1 == 62) {
+       - 0201          if (textSpeed < 9) {
+       - 0208              textSpeed++
+                       }
+               L_020B:
+       - 020B          charinc = 9
+       - 0210          charinc -= textSpeed
+       - 0215          print(255) center at(160, msgY) color(143) text("(Text speed \xFF<4:165>.)")
+       - 0236      } else if (L1 == 319) {
+       - 023D          if (Bit[214.14]) {
+       - 0242              startScript(43, [])
+                       } else {
+       - 0248              startScript(4, [])
+                       }
+       - 024E      } else if (L1 == 320) {
+       - 0255          if (soundMode == 0) {
+       - 025C              soundMode = 1
+       - 0261              if (music) {
+       - 0266                  stopSound(music)
+       - 0269                  music = 0
+                           }
+       - 026E              print(255) center at(160, msgY) color(143) text("(Music off. Sound effects on.)")
+       - 029B          } else if (soundMode == 1) {
+       - 02A2              soundMode = 2
+       - 02A7              if (music) {
+       - 02AC                  stopSound(music)
+       - 02AF                  music = 0
+                           }
+       - 02B4              print(255) center at(160, msgY) color(143) text("(Music and sound effects off.)")
+       - 02E1          } else if (soundMode == 2) {
+       - 02E8              soundMode = 0
+       - 02ED              print(255) center at(160, msgY) color(143) text("(Music and sound effects on.)")
+                       }
+       - 0319          breakHere()
+       - 031D      } else if (L1 == 322) {
+       - 0324          systemOps(1)
+       - 0329      } else if (L1 == 22) {
+       - 0330          print(255) center at(160, msgY) color(143) text("LOOM]^ 1.0 (\xFF<4:41>) 8 Mar 90")
+       - 0356          wait.forMessage()
+       - 0358          if (Var[168] == 104) {
+       - 035F              Var[168] = 22
+                       } else {
+       - 0367              Var[168] = 0
+                       }
+                   }
+       - 036F      if (L2) {
+       - 0374          startScript(10, [L2])   // 10: a note clicked on the distaff
+                   }
+               }
+     124 037D  stopObjectCode()

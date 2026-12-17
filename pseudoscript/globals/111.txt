@@ -1,0 +1,69 @@
+// global 111  [0004..0100), 62 instructions
+// started by: room 31 object 525 "sphere"
+// starts: global 8, global 40, global 200, global 201, global 202
+
+       3 0004  cutscene([0])
+       3 0009  selectedObj = 0
+       3 000E  startScript(8, [0])   // 8: show object L0's icon (0: none)
+       3 0014  oldRoomEffect.3(128)
+       3 0018  breakHere()
+       3 0019  loadRoom(86)
+       3 001B  setCameraAt(160)
+       3 001E  delay(60)
+       3 0022  setClass(2, [0, 150, 148])
+       3 002F  actorOps(2) SO_COSTUME(4) SO_ELEVATION(100)
+       3 0037  animateActor(2, 250)
+       3 003A  putActorInRoom(2, 86)
+       3 003D  putActor(2, 160, 182)
+       3 0043  startScript[freezeRes](40, [23])   // 40: music L0 (unless off)
+       3 0049  animateActor(2, 12)
+       3 004C  L0 = 1
+               do {
+      18 0051      breakHere()
+      18 0052      L0++
+      18 0055  } until (L0 > 6)
+       3 005C  animateActor(2, 13)
+       3 005F  L0 = 1
+               do {
+      36 0064      breakHere()
+      36 0065      L0++
+      36 0068  } until (L0 > 12)
+       3 006F  startScript(200, [])   // 200: this room's local script
+       3 0072  if (Var[198] == 0) {
+       1 0079      Var[198]++
+       1 007C      drawObject(926, 255, 255)
+       1 0083      startScript(202, [])   // 202: this room's local script
+                   do {
+      20 0086          breakHere()
+      20 0087          result = isScriptRunning(200)   // 200: this room's local script
+      20 008B      } until (!result)
+       1 0090      delay(180)
+       2 0097  } else if (Var[198] == 1) {
+       1 009E      Var[198]++
+       1 00A1      startScript(201, [])   // 201: this room's local script
+                   do {
+      84 00A4          breakHere()
+      84 00A5          result = isScriptRunning(201)   // 201: this room's local script
+      84 00A9      } until (!result)
+       1 00B1  } else if (Var[198] == 2) {
+       1 00B8      Var[198] = 0
+       1 00BD      drawObject(919, 255, 255)
+                   do {
+      20 00C4          breakHere()
+      20 00C5          result = isScriptRunning(200)   // 200: this room's local script
+      20 00C9      } until (!result)
+       1 00CE      delay(60)
+       1 00D2      drawObject(920, 255, 255)
+       1 00D9      breakHere()
+       1 00DA      drawObject(921, 255, 255)
+       1 00E1      delay(120)
+               }
+       3 00E8  loadRoom(31)
+       3 00EA  setCameraAt(160)
+       3 00ED  breakHere()
+       3 00EE  oldRoomEffect.3(-32512)
+       3 00F2  breakHere()
+       3 00F3  print(1) center at(160, msgY) text("")
+       3 00FD  breakHere()
+       3 00FE  endCutscene()
+       3 00FF  stopObjectCode()

@@ -1,0 +1,20 @@
+// global 11  [0004..0074), 13 instructions
+// "That thread is too high for me!"
+// started by: global 10, global 31
+// starts: global 21, global 28, global 40
+
+       - 0004  cutscene([0])
+       - 0009  if (!noSpinningHere) {
+       - 000E      startScript[freezeRes](40, [10])   // 40: music L0 (unless off)
+               }
+       - 0014  startScript(28, [])   // 28: forget the notes spun
+       - 0017  startScript(21, [])   // 21: spinning ends
+               do {
+       - 001A      breakHere()
+       - 001B      result = isScriptRunning(21)   // 21: spinning ends
+       - 001F  } until (!result)
+       - 0024  Bit[214.12] = 1
+       - 0029  print(1) center at(160, msgY) text("That thread is too high for me!\xFF<1>Guess I need more experience.")
+       - 0071  breakHere()
+       - 0072  endCutscene()
+       - 0073  stopObjectCode()

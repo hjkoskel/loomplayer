@@ -1,0 +1,66 @@
+// global 22  [0004..0179), 54 instructions
+// which draft was spun: then cast it (26)
+// started by: global 20
+// starts: global 23, global 26, global 28
+
+      31 0004  if (noSpinningHere) {
+       - 0009      cutscene([0])
+       - 000E      startScript(28, [])   // 28: forget the notes spun
+       - 0011      wait until (!notePlaying)   // one check a tick
+       - 0017      draftReady = 0
+       - 001C      wait until (!spinning)   // one check a tick
+       - 0022      endCutscene()
+       - 0023      print(1) center at(160, msgY) text("Can't spin any drafts in here.\xFF<1>Too much noise!")
+       - 005C      breakHere()
+       - 005D      stopScript(0)
+               }
+      31 005F  L0 = 0
+               do {
+     222 0064      startScript(23, [L0])   // 23: unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+     222 006A      L1 = spun[0]
+     222 0071      L2 = draftNotes[0]
+     222 0078      if (L1 == L2) {
+      53 007F          L1 = spun[1]
+      53 0086          L2 = draftNotes[1]
+      53 008D          if (L1 == L2) {
+      29 0094              L1 = spun[2]
+      29 009B              L2 = draftNotes[2]
+      29 00A2              if (L1 == L2) {
+      28 00A9                  L1 = spun[3]
+      28 00B0                  L2 = draftNotes[3]
+      28 00B7                  if (L1 == L2) {
+      24 00BE                      chainScript(26, [L0, 0])   // 26: cast the spun draft on selectedObj: verbs 85, its own, 86
+                               }
+                           }
+                       }
+                   }
+     198 00C7      if (draftReversible) {
+     153 00CC          L1 = spun[0]
+     153 00D3          L2 = draftNotes[3]
+     153 00DA          if (L1 == L2) {
+      23 00E1              L1 = spun[1]
+      23 00E8              L2 = draftNotes[2]
+      23 00EF              if (L1 == L2) {
+      10 00F6                  L1 = spun[2]
+      10 00FD                  L2 = draftNotes[1]
+      10 0104                  if (L1 == L2) {
+       7 010B                      L1 = spun[3]
+       7 0112                      L2 = draftNotes[0]
+       7 0119                      if (L1 == L2) {
+       7 0120                          chainScript(26, [L0, 1])   // 26: cast the spun draft on selectedObj: verbs 85, its own, 86
+                                   }
+                               }
+                           }
+                       }
+                   }
+     191 0129      L0++
+     191 012C  } until (L0 > 15)
+       - 0133  cutscene([0])
+       - 0138  startScript(28, [])   // 28: forget the notes spun
+       - 013B  wait until (!notePlaying)   // one check a tick
+       - 0141  draftReady = 0
+       - 0146  wait until (!spinning)   // one check a tick
+       - 014C  endCutscene()
+       - 014D  print(1) center at(160, msgY) text("Hmm. I guess that isn't a draft.")
+       - 0177  breakHere()
+       - 0178  stopObjectCode()

@@ -1,0 +1,80 @@
+// room 54
+// 2 local scripts, 0 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 54 entry  [112F..1150), 7 instructions
+       1 112F  if (videomode == 4) {
+       - 1136      roomOps(2, 11) SO_ROOM_COLOR()
+               }
+       1 113C  Var[174] = 201
+       1 1141  drawObject(771, 255, 255)
+       1 1148  startScript(200, [])   // 200: this room's local script
+       1 114B  lights(11, 0, 0)
+       1 114F  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 54 exit  [1129..112F), 2 instructions
+       1 1129  Bit[215.9] = 0
+       1 112E  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 54 local 200  [1150..121A), 41 instructions
+       1 1150  Bit[215.9] = 0
+       1 1155  L4 = setVarRange[5](273, 264, 285, 277, 278)
+       1 1163  L9 = setVarRange[5](16, 30, 41, 45, 76)
+       1 116C  resourceRoutines.loadCostume(5)
+       1 116F  setClass(12, [0, 150, 148])
+       1 117C  actorOps(12) SO_COSTUME(5) SO_ELEVATION(0) SO_INIT_ANIMATION(1) SO_PALETTE(13, 1)
+       1 1189  animateActor(12, 250)
+               loop {
+       4 118C      L0 = 0
+                   do {
+      17 1191          breakHere()
+      16 1192          L1 = Local[4 + L0]
+      16 1199          L2 = Local[9 + L0]
+      16 11A0          putActorInRoom(12, 54)
+      16 11A3          putActor(12, L1, L2)
+      16 11A9          animateActor(12, 6)
+      16 11AC          Bit[215.9] = 1
+      16 11B1          L3 = 11
+                       do {
+     176 11B6              L3--
+     176 11B9              breakHere()
+     176 11BA          } until (!L3)
+      16 11BF          putActorInRoom(12, 0)
+      16 11C2          Bit[215.9] = 0
+      16 11C7          L0++
+      16 11CA      } until (L0 > 4)
+       3 11D1      L0 = 3
+                   do {
+       9 11D6          breakHere()
+       9 11D7          L1 = Local[4 + L0]
+       9 11DE          L2 = Local[9 + L0]
+       9 11E5          putActorInRoom(12, 54)
+       9 11E8          putActor(12, L1, L2)
+       9 11EE          animateActor(12, 6)
+       9 11F1          Bit[215.9] = 1
+       9 11F6          L3 = 11
+                       do {
+      99 11FB              L3--
+      99 11FE              breakHere()
+      99 11FF          } until (!L3)
+       9 1204          putActorInRoom(12, 0)
+       9 1207          Bit[215.9] = 0
+       9 120C          L0--
+       9 120F      } until (L0 < 1)
+               }
+       - 1219  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 54 local 201  [121A..123E), 9 instructions
+       - 121A  drawObject(772, 255, 255)
+       - 1221  breakHere()
+       - 1222  drawObject(773, 255, 255)
+       - 1229  delay(60)
+       - 122D  drawObject(772, 255, 255)
+       - 1234  breakHere()
+       - 1235  drawObject(771, 255, 255)
+       - 123C  breakHere()
+       - 123D  stopObjectCode()
+

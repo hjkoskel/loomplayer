@@ -1,0 +1,32 @@
+// global 72  [0004..007A), 28 instructions
+// started by: room 28 object 465
+
+       1 0004  cutscene([])
+       1 0006  setClass(1, [0, 150, 149, 146])
+       1 0016  walkActorTo(1, 336, 136)
+      29 001C  wait.forActor(1)
+       1 001F  if (ifClassOfIs(829, [24])) {   // 829 "darkness"
+       1 0028      loadRoom(65)
+       1 002A      setCameraAt(160)
+       1 002D      drawObject(831, 255, 255)
+       1 0034      breakHere()
+       1 0035      setClass(1, [0])
+       1 003C      putActorInRoom(1, 65)
+       1 003F      putActorAtObject(1, 828)
+       1 0043      walkActorTo(1, 228, 44)
+      18 0049      wait.forActor(1)
+               } else {
+       - 004F      loadRoom(30)
+       - 0051      setCameraAt(488)
+       - 0054      lights(12, 0, 0)
+       - 0058      breakHere()
+       - 0059      drawObject(519, 255, 255)
+       - 0060      setClass(1, [0])
+       - 0067      putActorInRoom(1, 30)
+       - 006A      putActorAtObject(1, 507)
+       - 006E      breakHere()
+       - 006F      walkActorTo(1, 548, 44)
+       - 0075      wait.forActor(1)
+               }
+       1 0078  endCutscene()
+       1 0079  stopObjectCode()

@@ -1,0 +1,199 @@
+// global 65  [0004..0313), 187 instructions
+// started by: room 18 object 370 "sphere"
+// starts: global 8, global 17, global 23, global 25, global 28, global 30, global 40, global 200, global 201
+
+       3 0004  cutscene([0])
+       3 0009  selectedObj = 0
+       3 000E  startScript(8, [0])   // 8: show object L0's icon (0: none)
+       3 0014  oldRoomEffect.3(128)
+       3 0018  breakHere()
+       3 0019  loadRoom(19)
+       3 001B  setCameraAt(160)
+       3 001E  delay(60)
+       3 0022  setClass(2, [0, 150, 148])
+       3 002F  actorOps(2) SO_COSTUME(4) SO_ELEVATION(100)
+       3 0037  animateActor(2, 250)
+       3 003A  putActorInRoom(2, 19)
+       3 003D  putActor(2, 160, 182)
+       3 0043  startScript[freezeRes](40, [23])   // 40: music L0 (unless off)
+       3 0049  animateActor(2, 12)
+       3 004C  L3 = 1
+               do {
+      18 0051      breakHere()
+      18 0052      L3++
+      18 0055  } until (L3 > 6)
+       3 005C  animateActor(2, 13)
+       3 005F  L3 = 1
+               do {
+      36 0064      breakHere()
+      36 0065      L3++
+      36 0068  } until (L3 > 12)
+       3 006F  startScript(200, [])   // 200: this room's local script
+       3 0072  if (Var[198] == 0) {
+       1 0079      Var[198]++
+       1 007C      drawObject(379, 255, 255)
+       1 0083      L2 = 4
+                   do {
+       4 0088          setClass(L2, [0, 150, 149])
+       4 0095          actorOps(L2) SO_COSTUME(154) SO_ELEVATION(0) SO_STEP_DIST(4, 1) SO_INIT_ANIMATION(1)
+       4 00A3          L2++
+       4 00A6      } until (L2 > 7)
+       1 00AD      actorOps(4) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       1 00B4      animateActor(4, 249)
+       1 00B7      putActorInRoom(4, 19)
+       1 00BA      putActor(4, 130, 96)
+       1 00C0      animateActor(4, 3)
+       1 00C3      actorOps(5) SO_WALK_ANIMATION(7) SO_STAND_ANIMATION(6)
+       1 00CA      animateActor(5, 250)
+       1 00CD      putActorInRoom(5, 19)
+       1 00D0      putActor(5, 142, 86)
+       1 00D6      animateActor(5, 6)
+       1 00D9      actorOps(6) SO_WALK_ANIMATION(9) SO_STAND_ANIMATION(8)
+       1 00E0      animateActor(6, 250)
+       1 00E3      putActorInRoom(6, 19)
+       1 00E6      putActor(6, 174, 89)
+       1 00EC      animateActor(6, 8)
+       1 00EF      actorOps(7) SO_WALK_ANIMATION(11) SO_STAND_ANIMATION(10)
+       1 00F6      animateActor(7, 248)
+       1 00F9      putActorInRoom(7, 19)
+       1 00FC      putActor(7, 190, 96)
+       1 0102      animateActor(7, 10)
+       1 0105      setClass(1, [0, 150, 149])
+       1 0112      animateActor(1, 248)
+       1 0115      L3 = 1
+                   do {
+       6 011A          breakHere()
+       6 011B          L3++
+       6 011E      } until (L3 > 6)
+       1 0125      putActorInRoom(1, 19)
+       1 0128      putActor(1, 214, 97)
+       1 012E      walkActorTo(1, 160, 97)
+      29 0134      wait.forActor(1)
+       1 0137      animateActor(1, 246)
+       1 013A      breakHere()
+       1 013B      animateActor(1, 6)
+       1 013E      breakHere()
+       1 013F      breakHere()
+       1 0140      breakHere()
+       1 0141      spinning = 1
+       1 0146      startScript(28, [])   // 28: forget the notes spun
+       1 0149      startScript(23, [8])   // 23: unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+       1 014F      L0 = 0
+                   do {
+       4 0154          L1 = draftNotes[L0]
+       4 015B          startScript(30, [L1])
+      40 0161          wait until (!notePlaying)   // one check a tick
+       4 0167          L0++
+       4 016A      } until (L0 > 3)
+       1 0171      spinning = 0
+       1 0176      actorOps(2) SO_ELEVATION(10)
+       1 017C      putActorInRoom(2, 19)
+       1 017F      putActor(2, 160, 98)
+       1 0185      animateActor(2, 6)
+       1 0188      L3 = 1
+                   do {
+       6 018D          breakHere()
+       6 018E          L3++
+       6 0191      } until (L3 > 6)
+       1 0198      animateActor(2, 7)
+       1 019B      L3 = 1
+                   do {
+      12 01A0          breakHere()
+      12 01A1          L3++
+      12 01A4      } until (L3 > 12)
+       1 01AB      animateActor(2, 8)
+       1 01AE      L3 = 1
+                   do {
+       6 01B3          breakHere()
+       6 01B4          L3++
+       6 01B7      } until (L3 > 6)
+       1 01BE      putActorInRoom(2, 0)
+       1 01C1      breakHere()
+       1 01C2      print(255) center at(160, msgY) color(138) text("Aieeeeaaah!")
+       1 01D9      walkActorTo(4, 104, 96)
+       1 01DF      breakHere()
+       1 01E0      breakHere()
+       1 01E1      walkActorTo(6, 214, 89)
+       1 01E7      breakHere()
+       1 01E8      breakHere()
+       1 01E9      breakHere()
+       1 01EA      walkActorTo(5, 104, 86)
+       1 01F0      breakHere()
+       1 01F1      breakHere()
+       1 01F2      walkActorTo(7, 214, 96)
+       9 01F8      wait.forActor(7)
+       1 01FB      putActorInRoom(4, 0)
+       1 01FE      putActorInRoom(5, 0)
+       1 0201      putActorInRoom(6, 0)
+       1 0204      putActorInRoom(7, 0)
+       1 0207      breakHere()
+       1 0208      animateActor(1, 7)
+       1 020B      breakHere()
+       1 020C      breakHere()
+       1 020D      breakHere()
+       1 020E      delay(30)
+       1 0212      walkActorTo(1, 104, 97)
+      30 0218      wait.forActor(1)
+       1 021B      startScript(25, [8])
+       2 0224  } else if (Var[198] == 1) {
+       1 022B      Var[198]++
+       1 022E      drawObject(380, 255, 255)
+       1 0235      L2 = 4
+                   do {
+       5 023A          setClass(L2, [0, 150, 149])
+       5 0247          actorOps(L2) SO_COSTUME(163) SO_ELEVATION(0) SO_INIT_ANIMATION(1)
+       5 0252          animateActor(L2, 250)
+       5 0256          L2++
+       5 0259      } until (L2 > 8)
+       1 0260      putActorInRoom(4, 19)
+       1 0263      putActor(4, 132, 106)
+       1 0269      animateActor(4, 6)
+       1 026C      putActorInRoom(5, 19)
+       1 026F      putActor(5, 146, 110)
+       1 0275      animateActor(5, 7)
+       1 0278      putActorInRoom(6, 19)
+       1 027B      putActor(6, 160, 113)
+       1 0281      animateActor(6, 8)
+       1 0284      putActorInRoom(7, 19)
+       1 0287      putActor(7, 174, 108)
+       1 028D      animateActor(7, 9)
+       1 0290      putActorInRoom(8, 19)
+       1 0293      putActor(8, 188, 110)
+       1 0299      animateActor(8, 7)
+                   do {
+      20 029C          breakHere()
+      20 029D          result = isScriptRunning(200)   // 200: this room's local script
+      20 02A1      } until (!result)
+       1 02A6      delay(120)
+       1 02AA      putActorInRoom(6, 0)
+       1 02AD      breakHere()
+       1 02AE      putActorInRoom(4, 0)
+       1 02B1      breakHere()
+       1 02B2      putActorInRoom(7, 0)
+       1 02B5      breakHere()
+       1 02B6      putActorInRoom(5, 0)
+       1 02B9      breakHere()
+       1 02BA      putActorInRoom(8, 0)
+       1 02BD      delay(120)
+       1 02C4  } else if (Var[198] == 2) {
+       1 02CB      Var[198] = 0
+       1 02D0      startScript(201, [])   // 201: this room's local script
+                   do {
+      84 02D3          breakHere()
+      84 02D4          result = isScriptRunning(201)   // 201: this room's local script
+      84 02D8      } until (!result)
+               }
+       3 02E0  Var[113] = 369
+       3 02E5  loadRoom(18)
+       3 02E7  setCameraAt(160)
+       3 02EA  setClass(1, [0])
+       3 02F1  startScript(17, [0])
+       3 02F7  animateActor(1, 248)
+       3 02FA  putActorInRoom(1, 18)
+       3 02FD  putActorAtObject(1, 370)   // 370 "sphere"
+       3 0301  breakHere()
+       3 0302  oldRoomEffect.3(-32512)
+       3 0306  endCutscene()
+       3 0307  print(1) center at(160, msgY) text("")
+       3 0311  breakHere()
+       3 0312  stopObjectCode()

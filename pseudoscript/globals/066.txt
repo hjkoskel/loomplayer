@@ -1,0 +1,81 @@
+// global 66  [0004..015A), 68 instructions
+// started by: room 17 local 200
+// starts: global 68, global 200
+
+       - 0004  cutscene([1])
+       - 0009  Bit[219.8] = 1
+       - 000E  animateActor(1, 255)
+       - 0011  Var[113] = 400
+       - 0016  breakHere()
+       - 0017  beginOverride()
+       - 0019  goto L_012A
+       - 001C  setClass(3, [0])
+       - 0023  actorOps(3) SO_COSTUME(73) SO_ELEVATION(0) SO_STEP_DIST(4, 2) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3) SO_TALK_ANIMATION(4, 5) SO_PALETTE(5, 1) SO_TALK_COLOR(139)
+       - 003C  if (videomode == 4) {
+       - 0043      actorOps(3) SO_PALETTE(5, 0)
+       - 0049      actorOps(3) SO_PALETTE(9, 0)
+       - 004F      actorOps(3) SO_PALETTE(12, 5)
+               }
+       - 0055  L1 = -16
+       - 005A  L2 = 134
+       - 005F  if (L0 == 11) {
+       - 0066      L1 = 336
+       - 006B      L2 = 141
+               }
+       - 0070  putActorInRoom(3, 17)
+       - 0073  putActor(3, L1, L2)
+       - 0079  walkActorTo(3, 138, 130)
+       - 007F  L3 = 1
+               do {
+       - 0084      breakHere()
+       - 0085      L3++
+       - 0088  } until (L3 > 12)
+       - 008F  print(3) center at(160, 152) text("Greetings, stranger.")
+       - 00AD  wait.forActor(3)
+       - 00B0  walkActorToActor(1, 3, 32)
+       - 00B4  wait.forMessage()
+       - 00B6  breakHere()
+       - 00B7  startScript(68, [17, 3])
+               do {
+       - 00C0      breakHere()
+       - 00C1      result = isScriptRunning(68)
+       - 00C5  } until (!result)
+       - 00CA  walkActorTo(3, 251, 141)
+               do {
+       - 00D0      breakHere()
+       - 00D1      faceActor(1, 3)
+       - 00D5      result = getActorMoving(3)
+       - 00D9  } until (!result)
+       - 00DE  animateActor(3, 244)
+       - 00E1  breakHere()
+       - 00E2  breakHere()
+       - 00E3  if (have_msg) {
+       - 00E8      animateActor(3, 4)
+               }
+       - 00EB  wait.forMessage()
+       - 00ED  breakHere()
+       - 00EE  print(3) center text("But remember: You break it, you buy it!")
+       - 011A  wait.forMessage()
+       - 011C  breakHere()
+       - 011D  walkActorTo(3, 336, 141)
+       - 0123  wait.forActor(3)
+       - 0126  putActorInRoom(3, 0)
+       - 0129  breakHere()
+               L_012A:
+       - 012A  if (override) {
+       - 012F      stopScript(68)
+       - 0131      animateActor(3, 255)
+       - 0134      animateActor(1, 255)
+       - 0137      animateActor(1, 249)
+       - 013A      putActorInRoom(3, 0)
+       - 013D      if (room != 17) {
+       - 0144          loadRoom(17)
+       - 0146          setCameraAt(160)
+                   }
+       - 0149      breakHere()
+               }
+       - 014A  print(1) center at(160, msgY) text("")
+       - 0154  breakHere()
+       - 0155  endCutscene()
+       - 0156  chainScript(200, [])   // 200: this room's local script
+       - 0159  stopObjectCode()

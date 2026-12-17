@@ -1,0 +1,11 @@
+// global 71  [0004..0034), 7 instructions
+// started by: global 57, room 22 local 204, room 22 local 205
+
+       1 0004  if (ifClassOfIs(371, [4])) {   // 371 "crystal"
+       1 000D      setClass(371, [132])   // 371 "crystal"
+       1 0014      animateActor(1, 246)
+       1 0017      breakHere()
+       1 0018      print(1) center text("My head is swimming.")
+      28 0031      wait.forMessage()
+               }
+       1 0033  stopObjectCode()

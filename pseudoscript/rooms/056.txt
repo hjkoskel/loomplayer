@@ -1,0 +1,14 @@
+// room 56
+// 0 local scripts, 0 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 56 entry  [15C2..15D0), 3 instructions
+       - 15C2  if (videomode == 4) {
+       - 15C9      roomOps(0, 8) SO_ROOM_COLOR()
+               }
+       - 15CF  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 56 exit  [15C1..15C2), 1 instructions
+       - 15C1  stopObjectCode()
+

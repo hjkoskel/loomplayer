@@ -1,0 +1,14 @@
+# Every build, test run, trace, VICE output and playthrough check goes here
+build/
+*.trace
+
+# Snapshot archives
+*.zip
+
+# Logs and profiles from test runs
+*.log
+*.prof
+
+# VICE output written next to the sources by hand runs
+*.vsf
+*.vic

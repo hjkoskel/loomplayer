@@ -1,0 +1,6 @@
+# Dumps of the game's files made by the tools
+tools/00_hexdump.txt
+tools/lfl_heads.txt
+tools/report_parse00.txt
+# Downloaded references (ScummVM sources, wiki pages), fetched again by solve_anubis.py
+tools/ref/

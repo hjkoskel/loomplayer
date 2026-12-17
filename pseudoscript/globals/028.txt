@@ -1,0 +1,14 @@
+// global 28  [0004..002E), 8 instructions
+// forget the notes spun
+// started by: global 4, global 5, global 11, global 12, global 13, global 15, global 20, global 22, global 26, global 27, global 65, global 91, global 95, global 101, room 4 local 200, room 6 local 201, room 6 local 215, room 9 local 200, room 9 local 207, room 9 local 209, room 9 local 212, room 9 local 223, room 9 local 224, room 10 local 205, room 13 object 325 "waterspout", room 19 local 201, room 20 local 202, room 23 local 202, room 23 local 214, room 24 local 204, room 24 local 207, room 25 local 204, room 25 local 205, room 25 local 206, room 31 local 200, room 35 local 204, room 62 local 200, room 86 local 201
+// starts: global 36
+
+     265 0004  if (Var[100] == 2 && difficulty != 2) {
+     151 0012      startScript(36, [])
+     151 0015      if (difficulty == 0) {
+     151 001C          verbOps(53) off
+                   }
+               }
+     265 0020  Var[99] = 0
+     265 0025  Var[90] = setVarRange[4](0, 0, 0, 0)
+     265 002D  stopObjectCode()

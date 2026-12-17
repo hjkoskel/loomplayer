@@ -1,0 +1,141 @@
+// room 49: Goodmold
+// 2 local scripts, 4 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 49 entry  [5996..5A5B), 31 instructions
+// starts: global 16, global 17, global 42
+       2 5996  if (videomode == 4) {
+       - 599D      roomOps(1, 2) SO_ROOM_COLOR()
+       - 59A3      roomOps(15, 14) SO_ROOM_COLOR()
+       - 59A9      roomOps(0, 7) SO_ROOM_COLOR()
+       - 59AF      roomOps(14, 10) SO_ROOM_COLOR()
+       - 59B5      roomOps(15, 11) SO_ROOM_COLOR()
+               }
+       2 59BB  Bit[215.10] = 1
+       2 59C0  startScript(16, [16])
+       2 59C6  startScript(17, [0])
+       2 59CC  actorOps(1) SO_TALK_COLOR(207)
+       2 59D1  drawObject(709, 255, 255)
+       2 59D8  drawObject(710, 255, 255)
+       2 59DF  drawObject(711, 255, 255)
+       2 59E6  drawObject(712, 255, 255)
+       2 59ED  resourceRoutines.loadCostume(124)
+       2 59F0  if (!Bit[220.1]) {
+       2 59F5      resourceRoutines.clearHeap()
+       2 59F7      resourceRoutines.loadCostume(128)
+       2 59FA      setClass(3, [0, 150, 148])
+       2 5A07      actorOps(3) SO_COSTUME(128) SO_ELEVATION(0) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3) SO_TALK_ANIMATION(4, 5) SO_TALK_COLOR(139) SO_PALETTE(5, 1)
+       2 5A1D      if (videomode == 4) {
+       - 5A24          actorOps(3) SO_PALETTE(5, 0) SO_PALETTE(9, 0) SO_PALETTE(12, 5)
+                   }
+       2 5A30      animateActor(3, 250)
+       2 5A33      putActorInRoom(3, 49)
+       2 5A36      putActor(3, 106, 129)
+       2 5A3C      animateActor(3, 3)
+               }
+       2 5A3F  Var[179] = setVarRange[5](143, 162, 166, 141, 165)
+       2 5A48  Var[187] = setVarRange[5](44, 29, 65, 79, 94)
+       2 5A51  startScript[freezeRes](42, [5])
+       2 5A57  startScript[freezeRes](200, [])   // 200: this room's local script
+       2 5A5A  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 49 exit  [5995..5996), 1 instructions
+       2 5995  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 49 local 200  [5A5B..5B13), 38 instructions
+               loop {
+      90 5A5B      drawObject(713, 255, 255)
+      90 5A62      drawObject(714, 255, 255)
+      90 5A69      breakHere()
+      90 5A6A      drawObject(715, 255, 255)
+      90 5A71      drawObject(716, 255, 255)
+      90 5A78      breakHere()
+      90 5A79      drawObject(717, 255, 255)
+      90 5A80      drawObject(718, 255, 255)
+      90 5A87      breakHere()
+      90 5A88      drawObject(719, 255, 255)
+      90 5A8F      drawObject(720, 255, 255)
+      90 5A96      breakHere()
+      90 5A97      drawObject(709, 255, 255)
+      90 5A9E      drawObject(710, 255, 255)
+      90 5AA5      breakHere()
+      90 5AA6      drawObject(711, 255, 255)
+      90 5AAD      drawObject(712, 255, 255)
+      90 5AB4      breakHere()
+      90 5AB5      drawObject(717, 255, 255)
+      90 5ABC      drawObject(718, 255, 255)
+      90 5AC3      breakHere()
+      90 5AC4      drawObject(719, 255, 255)
+      90 5ACB      drawObject(720, 255, 255)
+      90 5AD2      breakHere()
+      90 5AD3      drawObject(713, 255, 255)
+      90 5ADA      drawObject(714, 255, 255)
+      90 5AE1      breakHere()
+      89 5AE2      drawObject(715, 255, 255)
+      89 5AE9      drawObject(716, 255, 255)
+      89 5AF0      breakHere()
+      88 5AF1      drawObject(709, 255, 255)
+      88 5AF8      drawObject(710, 255, 255)
+      88 5AFF      breakHere()
+      88 5B00      drawObject(711, 255, 255)
+      88 5B07      drawObject(712, 255, 255)
+      88 5B0E      breakHere()
+               }
+       - 5B12  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 49 local 201  [5B13..5B41), 2 instructions
+       - 5B13  print(1) center text("I can't go this way. The exit's blocked!")
+       - 5B40  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 49 object 705  [0016..0047), 9 instructions
+// at 120,16 size 72x96
+
+             on verb 56 reached (after walking there):
+       1 0016      cutscene([0])
+       1 001B      setClass(1, [0, 150, 148])
+       1 0028      actorOps(1) SO_COSTUME(124)
+       1 002D      walkActorTo(1, 156, 99)
+      12 0033      wait.forActor(1)
+       1 0036      setClass(1, [0])
+       1 003D      endCutscene()
+       1 003E      loadRoomWithEgo(683, 46, 392, 110)   // 683 "hole"
+       - 0046      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 49 object 706  [0019..001D), 2 instructions
+// at 0,0 size 32x144
+
+             on verb 54 examine (double-click, or the icon), 56 reached (after walking there):
+       - 0019      startScript(201, [])   // 201: this room's local script
+       - 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 49 object 707  [0019..001D), 2 instructions
+// at 288,0 size 32x144
+
+             on verb 54 examine (double-click, or the icon), 56 reached (after walking there):
+       - 0019      startScript(201, [])   // 201: this room's local script
+       - 001C      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 49 object 708 "Goodmold"  [0024..003D), 7 instructions
+// at 64,120 size 56x16
+// starts: global 99
+
+             on verb 57 icon (sets iconImage):
+       1 0024      iconImage = 721
+       1 0029      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       1 002A      startScript(99, [0])
+       - 0030      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 0031      draftHandled = 1
+       - 0036      startScript(99, [1])
+       - 003C      stopObjectCode()
+

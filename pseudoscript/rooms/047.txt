@@ -1,0 +1,392 @@
+// room 47: swan
+// 8 local scripts, 4 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 47 entry  [49AF..4AC4), 51 instructions
+// starts: global 16, global 17
+       3 49AF  if (Bit[220.4]) {
+       3 49B4      roomOps(160, 488) SO_ROOM_SCROLL()
+       3 49BA      setBoxFlags(2, 0)
+       3 49BD      setClass(704, [152])
+               } else {
+       - 49C7      roomOps(480, 488) SO_ROOM_SCROLL()
+       - 49CD      setBoxFlags(2, 128)
+               }
+       3 49D0  Bit[215.10] = 1
+       3 49D5  Bit[214.1] = 1
+       3 49DA  startScript(16, [16])
+       3 49E0  startScript(17, [0, 124])
+       3 49E9  resourceRoutines.loadCostume(149)
+       3 49EC  resourceRoutines.loadCostume(161)
+       3 49EF  resourceRoutines.loadCostume(131)
+       3 49F2  L0 = 4
+               do {
+      12 49F7      setClass(L0, [0, 150, 148])
+      12 4A04      actorOps(L0) SO_COSTUME(149) SO_ELEVATION(0) SO_INIT_ANIMATION(1)
+      12 4A0F      animateActor(L0, 250)
+      12 4A13      putActorInRoom(L0, 0)
+      12 4A17      L0++
+      12 4A1A  } until (L0 > 7)
+       3 4A21  L0 = 9
+               do {
+       9 4A26      setClass(L0, [0, 150, 148])
+       9 4A33      actorOps(L0) SO_COSTUME(161) SO_ELEVATION(0) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       9 4A42      animateActor(L0, 250)
+       9 4A46      putActorInRoom(L0, 47)
+       9 4A4A      putActor(L0, 475, 80)
+       9 4A51      L0++
+       9 4A54  } until (L0 > 11)
+       3 4A5B  animateActor(9, 2)
+       3 4A5E  animateActor(10, 3)
+       3 4A61  animateActor(11, 4)
+       3 4A64  setClass(3, [0, 150, 148])
+       3 4A71  actorOps(3) SO_COSTUME(131) SO_ELEVATION(0) SO_STEP_DIST(2, 1) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3) SO_TALK_COLOR(139)
+       3 4A84  animateActor(3, 249)
+       3 4A87  L1 = 356
+       3 4A8C  L2 = 110
+       3 4A91  if (Var[211]) {
+       2 4A96      L1 = 516
+       2 4A9B      L2 = 120
+               }
+       3 4AA0  putActorInRoom(3, 47)
+       3 4AA3  putActor(3, L1, L2)
+       3 4AA9  animateActor(3, 3)
+       3 4AAC  startScript[freezeRes](201, [])   // 201: this room's local script
+       3 4AAF  startScript[freezeRes](202, [])   // 202: this room's local script
+       3 4AB2  startScript[freezeRes](203, [])   // 203: this room's local script
+       3 4AB5  startScript[freezeRes](204, [])   // 204: this room's local script
+       3 4AB8  if (Bit[220.4]) {
+       3 4ABD      startScript[freezeRes](200, [])   // 200: this room's local script
+               }
+       3 4AC0  startScript(205, [])   // 205: this room's local script
+       3 4AC3  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 47 exit  [49AE..49AF), 1 instructions
+       3 49AE  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 47 local 200  [4AC4..4AE8), 10 instructions
+               loop {
+     327 4AC4      drawObject(699, 255, 255)
+     327 4ACB      breakHere()
+     327 4ACC      drawObject(700, 255, 255)
+     327 4AD3      breakHere()
+     326 4AD4      drawObject(701, 255, 255)
+     326 4ADB      breakHere()
+     326 4ADC      drawObject(702, 255, 255)
+     326 4AE3      breakHere()
+               }
+       - 4AE7  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 47 local 201  [4AE8..4B62), 25 instructions
+       3 4AE8  L4 = setVarRange[6](250, 274, 266, 262, 281, 292)
+       3 4AF8  L10 = setVarRange[6](37, 15, 32, 56, 47, 60)
+       3 4B02  L0 = 6
+               loop {
+     194 4B07      L1 = getRandomNr(5)
+     194 4B0B      if (L1 == L0) continue
+     168 4B12      L0 = L1
+     168 4B17      L2 = Local[4 + L0]
+     168 4B1E      L3 = Local[10 + L0]
+     168 4B25      putActorInRoom(4, 47)
+     168 4B28      putActor(4, L2, L3)
+     168 4B2E      L2 = getRandomNr(5)
+     168 4B32      if (L2) {
+     135 4B37          animateActor(4, 6)
+     135 4B3A          L2 = 6
+                   } else {
+      33 4B42          animateActor(4, 7)
+      33 4B45          L2 = 10
+                   }
+     168 4B4A      L3 = 1
+                   do {
+    1139 4B4F          breakHere()
+    1138 4B50          L3++
+    1138 4B53      } until (L3 > L2)
+     167 4B5A      putActorInRoom(4, 0)
+     167 4B5D      breakHere()
+               }
+       - 4B61  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 47 local 202  [4B62..4BDD), 26 instructions
+       3 4B62  breakHere()
+       3 4B63  L4 = setVarRange[6](309, 318, 333, 338, 346, 364)
+       3 4B73  L10 = setVarRange[6](16, 54, 27, 46, 12, 39)
+       3 4B7D  L0 = 6
+               loop {
+     221 4B82      L1 = getRandomNr(5)
+     221 4B86      if (L1 == L0) continue
+     175 4B8D      L0 = L1
+     175 4B92      L2 = Local[4 + L0]
+     175 4B99      L3 = Local[10 + L0]
+     175 4BA0      putActorInRoom(5, 47)
+     175 4BA3      putActor(5, L2, L3)
+     175 4BA9      L2 = getRandomNr(5)
+     175 4BAD      if (L2) {
+     153 4BB2          animateActor(5, 6)
+     153 4BB5          L2 = 6
+                   } else {
+      22 4BBD          animateActor(5, 7)
+      22 4BC0          L2 = 10
+                   }
+     175 4BC5      L3 = 1
+                   do {
+    1130 4BCA          breakHere()
+    1128 4BCB          L3++
+    1128 4BCE      } until (L3 > L2)
+     173 4BD5      putActorInRoom(5, 0)
+     173 4BD8      breakHere()
+               }
+       - 4BDC  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 47 local 203  [4BDD..4C59), 27 instructions
+       3 4BDD  breakHere()
+       3 4BDE  breakHere()
+       3 4BDF  L4 = setVarRange[6](373, 388, 404, 410, 425, 442)
+       3 4BEF  L10 = setVarRange[6](12, 36, 30, 47, 37, 44)
+       3 4BF9  L0 = 6
+               loop {
+     200 4BFE      L1 = getRandomNr(5)
+     200 4C02      if (L1 == L0) continue
+     168 4C09      L0 = L1
+     168 4C0E      L2 = Local[4 + L0]
+     168 4C15      L3 = Local[10 + L0]
+     168 4C1C      putActorInRoom(6, 47)
+     168 4C1F      putActor(6, L2, L3)
+     168 4C25      L2 = getRandomNr(5)
+     168 4C29      if (L2) {
+     134 4C2E          animateActor(6, 6)
+     134 4C31          L2 = 6
+                   } else {
+      34 4C39          animateActor(6, 7)
+      34 4C3C          L2 = 10
+                   }
+     168 4C41      L3 = 1
+                   do {
+    1135 4C46          breakHere()
+    1132 4C47          L3++
+    1132 4C4A      } until (L3 > L2)
+     165 4C51      putActorInRoom(6, 0)
+     165 4C54      breakHere()
+               }
+       - 4C58  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 47 local 204  [4C59..4CD6), 28 instructions
+       3 4C59  breakHere()
+       3 4C5A  breakHere()
+       3 4C5B  breakHere()
+       3 4C5C  L4 = setVarRange[6](577, 581, 595, 617, 613, 632)
+       3 4C6C  L10 = setVarRange[6](51, 61, 45, 43, 65, 53)
+       3 4C76  L0 = 6
+               loop {
+     213 4C7B      L1 = getRandomNr(5)
+     213 4C7F      if (L1 == L0) continue
+     169 4C86      L0 = L1
+     169 4C8B      L2 = Local[4 + L0]
+     169 4C92      L3 = Local[10 + L0]
+     169 4C99      putActorInRoom(7, 47)
+     169 4C9C      putActor(7, L2, L3)
+     169 4CA2      L2 = getRandomNr(5)
+     169 4CA6      if (L2) {
+     138 4CAB          animateActor(7, 6)
+     138 4CAE          L2 = 6
+                   } else {
+      31 4CB6          animateActor(7, 7)
+      31 4CB9          L2 = 10
+                   }
+     169 4CBE      L3 = 1
+                   do {
+    1131 4CC3          breakHere()
+    1128 4CC4          L3++
+    1128 4CC7      } until (L3 > L2)
+     166 4CCE      putActorInRoom(7, 0)
+     166 4CD1      breakHere()
+               }
+       - 4CD5  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 47 local 205  [4CD6..5083), 86 instructions
+       3 4CD6  if (Var[211] == 0) {
+       1 4CDD      Var[211]++
+       1 4CE0      wait.forActor(1)
+       1 4CE3      breakHere()
+       1 4CE4      cutscene([1])
+       1 4CE9      breakHere()
+       1 4CEA      beginOverride()
+       - 4CEC      goto L_4E2B
+       1 4CEF      walkActorTo(3, 516, 120)
+       1 4CF5      breakHere()
+       1 4CF6      print(3) center at(160, 152) text("We've been expecting you, Bobbin.")
+      39 4D21      wait.forMessage()
+       1 4D23      breakHere()
+       1 4D24      print(3) center text("Welcome!")
+      18 4D31      wait.forMessage()
+       1 4D33      print(3) center text("Welcome!")
+      18 4D40      wait.forMessage()
+       1 4D42      breakHere()
+       1 4D43      print(1) center text("Where am I? What is this place?")
+      37 4D67      wait.forMessage()
+       1 4D69      breakHere()
+       1 4D6A      print(3) center text("Outside the Pattern.")
+      28 4D83      wait.forMessage()
+       1 4D85      breakHere()
+       1 4D86      print(3) center text("Home of the Dead, and of those Transcended.")
+      47 4DB6      wait.forMessage()
+       1 4DB8      breakHere()
+       1 4DB9      actorOps(1) SO_STEP_DIST(2, 2)
+       1 4DBF      walkActorToObject(1, 698)   // 698 "swan"
+       1 4DC3      print(1) center text("+The Shore of Wonder./")
+      30 4DDE      wait.forMessage()
+       1 4DE0      breakHere()
+       1 4DE1      print(3) center text("Yes, Bobbin! And you are the first\xFF<1>to behold it with mortal eyes.")
+      65 4E28      wait.forMessage()
+       1 4E2A      breakHere()
+               L_4E2B:
+       1 4E2B      actorOps(1) SO_STEP_DIST(4, 2)
+       1 4E31      setClass(698, [24])   // 698 "swan"
+       1 4E38      if (override) {
+       - 4E3D          animateActor(3, 255)
+       - 4E40          animateActor(1, 255)
+       - 4E43          putActor(3, 516, 120)
+       - 4E49          putActorAtObject(1, 698)   // 698 "swan"
+                   }
+       1 4E4D      print(1) center at(160, msgY) text("")
+       1 4E57      breakHere()
+       1 4E58      endCutscene()
+               } else {
+       2 4E5C      if (ifClassOfIs(704, [152])) {
+       2 4E65          stopScript(0)
+                   }
+       - 4E67      if (Bit[220.5]) {
+       - 4E6C          stopScript(0)
+                   }
+       - 4E6E      wait.forActor(1)
+       - 4E71      cutscene([1])
+       - 4E76      breakHere()
+       - 4E77      if (Bit[220.4]) {
+       - 4E7C          Bit[220.5] = 1
+       - 4E81          print(3) center at(160, 152) text("Good work, Bobbin! You've repaired\xFF<1>much of that Bishop's mischief.")
+       - 4ECE          wait.forMessage()
+       - 4ED0          breakHere()
+       - 4ED1          walkActorToObject(1, 698)   // 698 "swan"
+       - 4ED5          print(3) center text("Perhaps now you can approach the Loom\xFF<1>without being detected.")
+                   } else {
+       - 4F1B          L1 = 0
+       - 4F20          if (ifClassOfIs(684, [24])) {   // 684 "hole"
+       - 4F29              L1++
+                       }
+       - 4F2C          if (ifClassOfIs(683, [24])) {   // 683 "hole"
+       - 4F35              L1++
+                       }
+       - 4F38          if (ifClassOfIs(685, [24])) {   // 685 "hole"
+       - 4F41              L1++
+                       }
+       - 4F44          if (ifClassOfIs(686, [24])) {   // 686 "hole"
+       - 4F4D              L1++
+                       }
+       - 4F50          if (L1 == 1) {
+       - 4F57              print(3) center at(160, 152) text("Excellent, my son. Only one hole\xFF<1>awaits your attention!")
+       - 4F9C          } else if (L1 == 2) {
+       - 4FA3              print(3) center at(160, 152) text("Well done, son! Half the holes are sealed.\xFF<1>Soon you will be ready to continue.")
+                       } else {
+       - 4FFF              print(3) center at(160, 152) text("Do not fail to seal all of the holes\xFF<1>behind you, my son.")
+       - 5042              wait.forMessage()
+       - 5044              breakHere()
+       - 5045              print(3) center text("You dare not approach the Loom otherwise.")
+                       }
+                   }
+       - 5073      wait.forMessage()
+       - 5075      breakHere()
+       - 5076      print(1) center at(160, msgY) text("")
+       - 5080      breakHere()
+       - 5081      endCutscene()
+               }
+       1 5082  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 47 local 206  [5083..5095), 7 instructions
+       1 5083  walkActorTo(3, 516, 120)
+      56 5089  wait.forActor(3)
+       1 508C  animateActor(3, 250)
+       1 508F  breakHere()
+       1 5090  animateActor(3, 248)
+       1 5093  breakHere()
+       1 5094  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 47 local 207  [5095..51B0), 18 instructions
+       - 5095  L0 = 0
+       - 509A  if (ifClassOfIs(684, [24])) {   // 684 "hole"
+       - 50A3      L0++
+               }
+       - 50A6  if (ifClassOfIs(683, [24])) {   // 683 "hole"
+       - 50AF      L0++
+               }
+       - 50B2  if (ifClassOfIs(685, [24])) {   // 685 "hole"
+       - 50BB      L0++
+               }
+       - 50BE  if (ifClassOfIs(686, [24])) {   // 686 "hole"
+       - 50C7      L0++
+               }
+       - 50CA  if (L0 == 1) {
+       - 50D1      print(3) center at(160, msgY) text("Bobbin! There's still one hole\xFF<1>you have yet to seal.")
+       - 5113  } else if (L0 == 2) {
+       - 511A      print(3) center at(160, msgY) text("There are still a few holes you\xFF<1>haven't sealed, Bobbin.")
+               } else {
+       - 515F      print(3) center at(160, msgY) text("All of the holes should be sealed\xFF<1>before you dare approach the Loom.")
+               }
+       - 51AE  breakHere()
+       - 51AF  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 47 object 696  [0016..001F), 2 instructions
+// at 0,0 size 96x144
+
+             on verb 56 reached (after walking there):
+       1 0016      loadRoomWithEgo(723, 50, 153, 134)
+       - 001E      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 47 object 697  [0016..001F), 2 instructions
+// at 616,0 size 24x144
+
+             on verb 56 reached (after walking there):
+       - 0016      loadRoomWithEgo(682, 46, -1, -1)
+       - 001E      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 47 object 698 "swan"  [0020..0090), 11 instructions
+// at 504,104 size 24x16
+// starts: global 41, global 100
+
+             on verb 57 icon (sets iconImage):
+     108 0020      iconImage = 703
+     108 0025      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       1 0026      if (ifClassOfIs(698, [3])) {   // 698 "swan"
+       1 002F          setClass(698, [131])   // 698 "swan"
+       1 0036          startScript(100, [])
+                   } else {
+       - 003C          print(1) center text("Her eyes. Just like mine ...")
+                   }
+       - 005D      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 005E      startScript(41, [8, 516, 114, 8])   // 41: a draft that does nothing here: the puff over the object
+       - 006D      print(1) center text("That draft won't work on her.")
+       - 008F      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 47 object 704  [0016..001A), 2 instructions
+// at 312,0 size 40x144
+
+             on verb 56 reached (after walking there):
+       - 0016      startScript(207, [])   // 207: this room's local script
+       - 0019      stopObjectCode()
+

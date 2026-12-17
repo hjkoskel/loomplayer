@@ -1,0 +1,78 @@
+// room 50
+// 1 local scripts, 2 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 50 entry  [4586..459B), 5 instructions
+// starts: global 16, global 17
+       2 4586  Bit[215.10] = 1
+       2 458B  startScript(16, [16])
+       2 4591  startScript(17, [0])
+       2 4597  startScript[freezeRes](200, [])   // 200: this room's local script
+       2 459A  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 50 exit  [4585..4586), 1 instructions
+       2 4585  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 50 local 200  [459B..4664), 37 instructions
+       2 459B  drawObject(727, 255, 255)
+       2 45A2  drawObject(728, 255, 255)
+       2 45A9  drawObject(729, 255, 255)
+               loop {
+      56 45B0      drawObject(724, 255, 255)
+      56 45B7      drawObject(725, 255, 255)
+      56 45BE      drawObject(726, 255, 255)
+      56 45C5      breakHere()
+      55 45C6      drawObject(730, 255, 255)
+      55 45CD      drawObject(731, 255, 255)
+      55 45D4      drawObject(732, 255, 255)
+      55 45DB      breakHere()
+      55 45DC      drawObject(733, 255, 255)
+      55 45E3      drawObject(734, 255, 255)
+      55 45EA      drawObject(735, 255, 255)
+      55 45F1      breakHere()
+      55 45F2      drawObject(736, 255, 255)
+      55 45F9      drawObject(737, 255, 255)
+      55 4600      drawObject(738, 255, 255)
+      55 4607      breakHere()
+      55 4608      drawObject(739, 255, 255)
+      55 460F      drawObject(740, 255, 255)
+      55 4616      drawObject(741, 255, 255)
+      55 461D      breakHere()
+      54 461E      drawObject(730, 255, 255)
+      54 4625      drawObject(731, 255, 255)
+      54 462C      drawObject(732, 255, 255)
+      54 4633      breakHere()
+      54 4634      drawObject(733, 255, 255)
+      54 463B      drawObject(734, 255, 255)
+      54 4642      drawObject(735, 255, 255)
+      54 4649      breakHere()
+      54 464A      drawObject(727, 255, 255)
+      54 4651      drawObject(728, 255, 255)
+      54 4658      drawObject(729, 255, 255)
+      54 465F      breakHere()
+               }
+       - 4663  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 50 object 722  [0016..002A), 5 instructions
+// at 296,16 size 24x128
+// starts: global 89
+
+             on verb 56 reached (after walking there):
+       1 0016      if (!Bit[220.2]) {
+       1 001B          startScript(89, [])
+                   } else {
+       - 0021          loadRoomWithEgo(251, 7, 47, 109)
+                   }
+       - 0029      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 50 object 723  [0016..001F), 2 instructions
+// at 104,16 size 96x112
+
+             on verb 56 reached (after walking there):
+       - 0016      loadRoomWithEgo(696, 47, 63, 100)
+       - 001E      stopObjectCode()
+

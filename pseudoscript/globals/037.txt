@@ -1,0 +1,16 @@
+// global 37  [0004..0029), 11 instructions
+// started by: room 70 exit
+
+       - 0004  if (sfx) {
+       - 0009      breakHere()
+       - 000A      music = sfx
+       - 000F      startSound(sfx)
+       - 0012      breakHere()
+                   do {
+       - 0013          breakHere()
+       - 0014          result = isSoundRunning(sfx)
+       - 0019      } until (!result)
+       - 001E      music = 0
+       - 0023      sfx = 0
+               }
+       - 0028  stopObjectCode()

@@ -1,0 +1,23 @@
+# The shepherds' meadow: the lamb (Healing), the sheep (Dyeing), the dragon
+obj 419             # west
+room 24
+idle 100
+dobj 432            # the sheep: counting them teaches Sleep
+idle 100
+obj 430             # on west to the shepherds' house
+room 25
+idle 100
+dobj 447            # the lamb: the shepherd's story ...
+idle 60
+dobj 447            # ... and her Song of Healing
+idle 60
+checkpoint healing
+obj 446             # back out to the meadow
+room 24
+idle 100
+obj 433             # the flock
+idle
+draft dyeing        # green sheep: the dragon carries Bobbin off instead
+wait 300
+idle 100
+checkpoint lair

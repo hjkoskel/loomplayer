@@ -1,0 +1,273 @@
+// global 100  [0004..0A4B), 249 instructions
+// started by: room 47 object 698 "swan"
+// starts: global 206
+
+       1 0004  cutscene([1])
+       1 0009  breakHere()
+       1 000A  beginOverride()
+       - 000C  goto L_0A08
+       1 000F  print(3) center at(160, 152) text("You must have many questions, Bobbin.")
+      42 003E  wait.forMessage()
+       1 0040  breakHere()
+       1 0041  print(3) center text("Perhaps I can answer some of them.")
+      40 0068  wait.forMessage()
+       1 006A  breakHere()
+       1 006B  print(1) center text("You're the swan that came to visit me\xFF<1>on my birthdays, aren't you?")
+      66 00B3  wait.forMessage()
+       1 00B5  breakHere()
+       1 00B6  loadRoom(61)
+       1 00B8  setCameraAt(160)
+       1 00BB  resourceRoutines.loadCostume(148)
+       1 00BE  L0 = 4
+               do {
+       2 00C3      setClass(L0, [0, 150, 148])
+       2 00D0      actorOps(L0) SO_COSTUME(148) SO_ELEVATION(0) SO_PALETTE(2, 1)
+       2 00DC      if (videomode == 4) {
+       - 00E3          actorOps(L0) SO_PALETTE(4, 5) SO_PALETTE(8, 2) SO_PALETTE(9, 3) SO_PALETTE(12, 4)
+                   }
+       2 00F3      animateActor(L0, 248)
+       2 00F7      L0++
+       2 00FA  } until (L0 > 5)
+       1 0101  actorOps(4) SO_INIT_ANIMATION(2)
+       1 0106  putActorInRoom(4, 61)
+       1 0109  putActor(4, 80, 137)
+       1 010F  animateActor(4, 2)
+       1 0112  actorOps(5) SO_INIT_ANIMATION(2)
+       1 0117  putActorInRoom(5, 61)
+       1 011A  putActor(5, 17, 143)
+       1 0120  animateActor(5, 8)
+       1 0123  breakHere()
+       1 0124  breakHere()
+       1 0125  print(255) at(152, 40) color(139) text("You saw me clearly, then!\xFF<1>I was never quite sure.\xFF<1>\xFF<1>The Elders forbade me to\xFF<1>set foot on Loom island.\xFF<1>But they said nothing\xFF<1>about flying over it!")
+       1 01C6  L1 = 1
+               do {
+       8 01CB      breakHere()
+       8 01CC      L1++
+       8 01CF  } until (L1 > 8)
+       1 01D6  animateActor(4, 3)
+     118 01D9  wait.forMessage()
+       1 01DB  breakHere()
+       1 01DC  animateActor(4, 3)
+       1 01DF  L1 = 1
+               do {
+       5 01E4      breakHere()
+       5 01E5      L1++
+       5 01E8  } until (L1 > 5)
+       1 01EF  print(255) at(152, 40) text("Once a year, I managed\xFF<1>to gain enough strength\xFF<1>to pass Inside for a\xFF<1>few brief moments.\xFF<1>\xFF<1>Those are the times\xFF<1>that you saw me.")
+     110 027A  wait.forMessage()
+       1 027C  breakHere()
+       1 027D  print(255) at(152, 40) text("You are wondering why\xFF<1>I should bother to\xFF<1>visit at all ... and\xFF<1>only on YOUR birthdays.\xFF<1>\xFF<1>Call it a mother's\xFF<1>curiosity.")
+     103 0300  wait.forMessage()
+       1 0302  breakHere()
+       1 0303  animateActor(4, 5)
+       1 0306  animateActor(5, 9)
+       1 0309  breakHere()
+       1 030A  breakHere()
+       1 030B  breakHere()
+       1 030C  print(255) at(144, 56) text("For that is who I am.")
+      29 032A  wait.forMessage()
+       1 032C  breakHere()
+       1 032D  print(255) at(144, 32) text("In life, I was Lady\xFF<1>Cygna Threadbare.\xFF<1>\xFF<1>Banished by the Elders\xFF<1>for drawing an unforeseen\xFF<1>infant out of the Loom.\xFF<1>\xFF<1>Seventeen long years ago.")
+     121 03C7  wait.forMessage()
+       1 03C9  breakHere()
+       1 03CA  animateActor(4, 7)
+       1 03CD  animateActor(5, 11)
+       1 03D0  breakHere()
+       1 03D1  breakHere()
+       1 03D2  breakHere()
+       1 03D3  print(255) at(144, 56) text("I've missed you ... my son.")
+       1 03F7  L1 = 1
+               do {
+      12 03FC      breakHere()
+      12 03FD      L1++
+      12 0400  } until (L1 > 12)
+       1 0407  animateActor(4, 4)
+      22 040A  wait.forMessage()
+       1 040C  breakHere()
+       1 040D  loadRoom(47)
+       1 040F  setCameraAt(480)
+       1 0412  breakHere()
+       1 0413  breakHere()
+       1 0414  walkActorTo(1, 350, 135)
+       1 041A  breakHere()
+       1 041B  print(1) center at(160, 152) text("Liar!")
+       1 042A  breakHere()
+       1 042B  breakHere()
+       1 042C  breakHere()
+       1 042D  breakHere()
+       1 042E  breakHere()
+       1 042F  breakHere()
+       1 0430  animateActor(3, 250)
+       1 0433  breakHere()
+       1 0434  breakHere()
+       1 0435  breakHere()
+       1 0436  breakHere()
+       1 0437  animateActor(3, 248)
+       6 043A  wait.forMessage()
+       1 043C  breakHere()
+       1 043D  print(1) center text("My mother is buried in the cemetery.\xFF<1>I visit her gravestone every day!")
+      38 0489  wait.forActor(1)
+       1 048C  if (have_msg) {
+       1 0491      animateActor(1, 4)
+               }
+      32 0494  wait.forMessage()
+       1 0496  breakHere()
+       1 0497  walkActorTo(3, 410, 120)
+       1 049D  breakHere()
+       1 049E  print(3) center text("Hetchel's doing, no doubt.")
+      33 04BD  wait.forMessage()
+       1 04BF  breakHere()
+       1 04C0  print(3) center text("She and the Elders put that there so\xFF<1>you wouldn't ask too many questions.")
+      21 050F  wait.forActor(3)
+       1 0512  if (have_msg) {
+       1 0517      animateActor(3, 4)
+               }
+      51 051A  wait.forMessage()
+       1 051C  breakHere()
+       1 051D  print(3) center text("Hetchel vowed to protect you forever.\xFF<1>She loves you very much, Bobbin.")
+       1 0569  L1 = 1
+               do {
+      12 056E      breakHere()
+      12 056F      L1++
+      12 0572  } until (L1 > 12)
+       1 0579  animateActor(1, 250)
+       1 057C  breakHere()
+       1 057D  animateActor(1, 249)
+       1 0580  breakHere()
+      55 0581  wait.forMessage()
+       1 0583  breakHere()
+       1 0584  startScript(206, [])   // 206: this room's local script
+       1 0587  breakHere()
+       1 0588  breakHere()
+       1 0589  breakHere()
+       1 058A  print(3) center text("But I fear her love has driven her\xFF<1>to recklessness.")
+      53 05C3  wait.forMessage()
+       1 05C5  breakHere()
+       1 05C6  walkActorTo(1, 480, 135)
+       1 05CC  breakHere()
+       1 05CD  print(1) center text("What do you mean? Where is she?")
+      34 05F1  wait.forActor(1)
+       1 05F4  if (have_msg) {
+       1 05F9      animateActor(1, 4)
+               }
+       4 05FC  wait.forMessage()
+       1 05FE  breakHere()
+               do {
+       1 05FF      breakHere()
+       1 0600      result = isScriptRunning(206)   // 206: this room's local script
+       1 0604  } until (!result)
+       1 0609  loadRoom(61)
+       1 060B  setCameraAt(160)
+       1 060E  resourceRoutines.loadCostume(148)
+       1 0611  L0 = 4
+               do {
+       2 0616      setClass(L0, [0, 150, 148])
+       2 0623      actorOps(L0) SO_COSTUME(148) SO_ELEVATION(0) SO_PALETTE(2, 1)
+       2 062F      if (videomode == 4) {
+       - 0636          actorOps(L0) SO_PALETTE(4, 5) SO_PALETTE(8, 2) SO_PALETTE(9, 3) SO_PALETTE(12, 4)
+                   }
+       2 0646      animateActor(L0, 249)
+       2 064A      L0++
+       2 064D  } until (L0 > 5)
+       1 0654  actorOps(4) SO_INIT_ANIMATION(2)
+       1 0659  putActorInRoom(4, 61)
+       1 065C  putActor(4, 225, 137)
+       1 0662  animateActor(4, 2)
+       1 0665  actorOps(5) SO_INIT_ANIMATION(8)
+       1 066A  putActorInRoom(5, 61)
+       1 066D  putActor(5, 288, 143)
+       1 0673  animateActor(5, 8)
+       1 0676  breakHere()
+       1 0677  breakHere()
+       1 0678  print(255) at(24, 40) color(139) text("She has set off for\xFF<1>the island, and\xFF<1>the Loom Sanctuary.\xFF<1>\xFF<1>The Dead Ones are\xFF<1>right behind her!")
+       1 06E4  L1 = 1
+               do {
+       8 06E9      breakHere()
+       8 06EA      L1++
+       8 06ED  } until (L1 > 8)
+       1 06F4  animateActor(4, 3)
+      76 06F7  wait.forMessage()
+       1 06F9  print(255) at(24, 24) text("Their leader knows of\xFF<1>the Loom's power.\xFF<1>\xFF<1>If he learns its\xFF<1>secrets, the Pattern\xFF<1>itself will be his\xFF<1>to manipulate.\xFF<1>\xFF<1>Who knows what havoc\xFF<1>he might wreak?")
+     129 07A1  wait.forMessage()
+       1 07A3  breakHere()
+       1 07A4  animateActor(4, 3)
+       1 07A7  breakHere()
+       1 07A8  breakHere()
+       1 07A9  breakHere()
+       1 07AA  breakHere()
+       1 07AB  print(255) at(24, 40) text("Hetchel hopes to\xFF<1>reach the Loom\xFF<1>before him.\xFF<1>\xFF<1>She intends to\xFF<1>destroy it!")
+       1 0800  L1 = 1
+               do {
+       8 0805      breakHere()
+       8 0806      L1++
+       8 0809  } until (L1 > 8)
+       1 0810  animateActor(4, 3)
+      58 0813  wait.forMessage()
+       1 0815  breakHere()
+       1 0816  animateActor(4, 5)
+       1 0819  animateActor(5, 9)
+       1 081C  breakHere()
+       1 081D  breakHere()
+       1 081E  breakHere()
+       1 081F  print(255) at(24, 48) text("If Chaos doesn't\xFF<1>consume her first.")
+      40 084C  wait.forMessage()
+       1 084E  breakHere()
+       1 084F  loadRoom(47)
+       1 0851  setCameraAt(480)
+       1 0854  breakHere()
+       1 0855  breakHere()
+       1 0856  print(1) center at(160, 152) text("No! I have to get back there!")
+       1 087D  breakHere()
+       1 087E  walkActorToObject(1, 698)   // 698 "swan"
+       1 0882  breakHere()
+       1 0883  breakHere()
+       1 0884  breakHere()
+       1 0885  breakHere()
+       1 0886  animateActor(3, 250)
+       1 0889  breakHere()
+       1 088A  animateActor(3, 249)
+       1 088D  breakHere()
+      19 088E  wait.forActor(1)
+       1 0891  if (have_msg) {
+       1 0896      animateActor(1, 4)
+               }
+      11 0899  wait.forMessage()
+       1 089B  breakHere()
+       1 089C  print(3) center text("You won't get far in that direction.\xFF<1>The Loom lies beyond the lake.")
+      66 08E5  wait.forMessage()
+       1 08E7  breakHere()
+       1 08E8  if (!Bit[220.4]) {
+       - 08ED      print(3) center text("Besides, a more subtle strategy may\xFF<1>improve your chances of success.")
+       - 0937      wait.forMessage()
+       - 0939      breakHere()
+       - 093A      print(1) center text("What strategy? What should I do?")
+       - 095F      wait.forMessage()
+       - 0961      breakHere()
+       - 0962      print(3) center text("The Dead Ones move between the holes your\xFF<1>Bishop friend made in the Pattern.")
+       - 09B4      wait.forMessage()
+       - 09B6      print(3) center text("If you repair those holes, it will make\xFF<1>it harder for them to follow you.")
+       - 0A05      wait.forMessage()
+       - 0A07      breakHere()
+               }
+               L_0A08:
+       1 0A08  if (!Bit[220.4]) {
+       - 0A0D      setClass(704, [24])
+               }
+       1 0A14  if (override) {
+       - 0A19      stopScript(206)   // 206: this room's local script
+       - 0A1B      animateActor(3, 255)
+       - 0A1E      animateActor(1, 255)
+       - 0A21      if (room != 47) {
+       - 0A28          loadRoom(47)
+       - 0A2A          setCameraAt(480)
+                   }
+       - 0A2D      putActorAtObject(1, 698)   // 698 "swan"
+       - 0A31      animateActor(3, 249)
+       - 0A34      putActorInRoom(3, 47)
+       - 0A37      putActor(3, 516, 120)
+       - 0A3D      breakHere()
+               }
+       1 0A3E  print(1) center at(160, msgY) text("")
+       1 0A48  breakHere()
+       1 0A49  endCutscene()
+       1 0A4A  stopObjectCode()

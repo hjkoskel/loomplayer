@@ -1,0 +1,17 @@
+# Loom island, part 5: Opening the sky on the cliff top
+dobj 808            # out of the tent
+room 5
+idle
+dobj 200            # the village
+room 3
+idle
+dobj 160            # up to the cliff
+room 2
+idle
+obj 154             # to the cliff top
+idle 30
+dobj 156            # the sky
+idle
+draft opening       # a storm: the old tree is blasted
+idle 60
+checkpoint sky

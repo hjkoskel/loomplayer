@@ -1,0 +1,53 @@
+// global 54  [0004..00D6), 44 instructions
+// started by: room 13 object 323
+// starts: global 17, global 29, global 200
+
+       1 0004  cutscene([0])
+       1 0009  beginOverride()
+       - 000B  goto L_009A
+       1 000E  loadRoom(15)
+       1 0010  setCameraAt(160)
+       1 0013  breakHere()
+       1 0014  resourceRoutines.loadCostume(62)
+       1 0017  setClass(1, [0, 150, 149])
+       1 0024  actorOps(1) SO_COSTUME(62) SO_ELEVATION(0) SO_STEP_DIST(4, 2) SO_INIT_ANIMATION(6) SO_WALK_ANIMATION(7) SO_STAND_ANIMATION(8)
+       1 0035  if (videomode == 4) {
+       - 003C      actorOps(1) SO_PALETTE(8, 0) SO_PALETTE(7, 15)
+               }
+       1 0045  animateActor(1, 248)
+       1 0048  putActorInRoom(1, 15)
+       1 004B  putActor(1, 336, 118)
+       1 0051  walkActorTo(1, 294, 118)
+      13 0057  wait.forActor(1)
+       1 005A  actorOps(1) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       1 0067  walkActorTo(1, 262, 118)
+       1 006D  L0 = 1
+               do {
+       9 0072      breakHere()
+       9 0073      L0++
+       9 0076  } until (L0 > 9)
+       1 007D  animateActor(1, 255)
+       1 0080  setClass(1, [0])
+       1 0087  startScript(17, [0])
+       1 008D  walkActorTo(1, 224, 118)
+      11 0093  wait.forActor(1)
+       1 0096  animateActor(1, 250)
+       1 0099  breakHere()
+               L_009A:
+       1 009A  if (override) {
+       - 009F      animateActor(1, 255)
+       - 00A2      setClass(1, [0])
+       - 00A9      startScript(17, [0])
+       - 00AF      animateActor(1, 250)
+       - 00B2      putActorInRoom(1, 15)
+       - 00B5      putActor(1, 224, 118)
+       - 00BB      if (room != 15) {
+       - 00C2          loadRoom(15)
+       - 00C4          setCameraAt(160)
+                   }
+               }
+       1 00C7  breakHere()
+       1 00C8  endCutscene()
+       1 00C9  startScript(29, [5, 12])
+       1 00D2  chainScript(200, [])   // 200: this room's local script
+       - 00D5  stopObjectCode()

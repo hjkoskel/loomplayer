@@ -1,0 +1,12 @@
+# The sea: the waterspout (Twisting)
+dobj 325            # the waterspout: learn Twisting
+idle 30
+dobj 325
+idle
+draft twisting reverse  # untwist it
+idle 60
+checkpoint untwisted
+obj 323             # sail west: the shore (Bobbin learns the note g)
+room 15
+idle 60
+checkpoint shore

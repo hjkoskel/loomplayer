@@ -1,0 +1,14 @@
+// global 115  [0004..0031), 10 instructions
+// starts: global 4
+
+       - 0004  if (L0 == 4) {
+       - 000B      if (L1 == 319) {
+       - 0012          drawBox(0, 144, 319, 168, 0)
+       - 001D          ego = 7
+       - 0022          breakHere()
+       - 0023          verb_script = 5
+       - 0028          startScript(4, [])
+       - 002B          stopScript(0)
+                   }
+               }
+       - 0030  stopObjectCode()

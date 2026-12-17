@@ -1,0 +1,3 @@
+# Practice: the staff shows each note as it is played
+wait 150
+click 160 95        # PRACTICE

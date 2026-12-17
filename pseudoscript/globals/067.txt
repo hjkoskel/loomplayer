@@ -1,0 +1,73 @@
+// global 67  [0004..0106), 61 instructions
+// started by: room 22 local 200, room 22 local 204
+// starts: global 68, global 200, global 213
+
+       - 0004  cutscene([1])
+       - 0009  Bit[219.8] = 1
+       - 000E  wait.forActor(1)
+       - 0011  Var[113] = 353
+       - 0016  breakHere()
+       - 0017  beginOverride()
+       - 0019  goto L_00D6
+       - 001C  startScript(213, [])   // 213: this room's local script
+       - 001F  walkActorToActor(6, 1, 32)
+       - 0023  L0 = 1
+               do {
+       - 0028      breakHere()
+       - 0029      L0++
+       - 002C  } until (L0 > 12)
+       - 0033  print(6) center at(160, 152) text("Greetings, stranger.")
+       - 0051  breakHere()
+       - 0052  animateActor(1, 245)
+       - 0055  breakHere()
+       - 0056  breakHere()
+       - 0057  wait.forActor(6)
+       - 005A  if (have_msg) {
+       - 005F      animateActor(6, 4)
+               }
+       - 0062  wait.forMessage()
+       - 0064  breakHere()
+       - 0065  startScript(68, [22, 6])
+               do {
+       - 006E      breakHere()
+       - 006F      result = isScriptRunning(68)
+       - 0073  } until (!result)
+       - 0078  walkActorTo(6, 300, 128)
+               do {
+       - 007E      breakHere()
+       - 007F      faceActor(1, 6)
+       - 0083      result = getActorMoving(6)
+       - 0087  } until (!result)
+       - 008C  animateActor(6, 244)
+       - 008F  breakHere()
+       - 0090  breakHere()
+       - 0091  if (have_msg) {
+       - 0096      animateActor(6, 4)
+               }
+       - 0099  wait.forMessage()
+       - 009B  breakHere()
+       - 009C  print(6) center text("But remember: You break it, you buy it!")
+       - 00C8  wait.forMessage()
+       - 00CA  breakHere()
+       - 00CB  walkActorToObject(6, 400)
+       - 00CF  wait.forActor(6)
+       - 00D2  putActorInRoom(6, 0)
+       - 00D5  breakHere()
+               L_00D6:
+       - 00D6  if (override) {
+       - 00DB      stopScript(68)
+       - 00DD      animateActor(6, 255)
+       - 00E0      animateActor(1, 255)
+       - 00E3      animateActor(1, 249)
+       - 00E6      putActorInRoom(6, 0)
+       - 00E9      if (room != 22) {
+       - 00F0          loadRoom(22)
+       - 00F2          setCameraAt(160)
+                   }
+       - 00F5      breakHere()
+               }
+       - 00F6  print(1) center at(160, msgY) text("")
+       - 0100  breakHere()
+       - 0101  endCutscene()
+       - 0102  chainScript(200, [])   // 200: this room's local script
+       - 0105  stopObjectCode()

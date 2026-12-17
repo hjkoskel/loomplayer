@@ -1,0 +1,3 @@
+# Expert: the staff shows nothing
+wait 150
+click 160 120       # EXPERT

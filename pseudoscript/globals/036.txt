@@ -1,0 +1,30 @@
+// global 36  [0004..00E4), 32 instructions
+// started by: global 26, global 28
+
+     182 0004  L0 = 0
+               do {
+     728 0009      L1 = Var[90 + L0]
+     728 0010      L2 = 7
+     728 0015      if (L1 > notesKnown) {
+      10 001C          L2 = 8
+                   }
+     728 0021      if (L1 == 1) {
+      56 0028          print(254) at(27, 169) color(L2) text("\x10")
+     672 0038      } else if (L1 == 2) {
+      29 003F          print(254) at(51, 169) color(L2) text("\x11")
+     643 004F      } else if (L1 == 3) {
+      27 0056          print(254) at(75, 169) color(L2) text("\x12")
+     616 0066      } else if (L1 == 4) {
+      35 006D          print(254) at(99, 169) color(L2) text("\x13")
+     581 007D      } else if (L1 == 5) {
+      16 0084          print(254) at(123, 169) color(L2) text("\x14")
+     565 0094      } else if (L1 == 6) {
+      25 009B          print(254) at(147, 169) color(L2) text("\x15")
+     540 00AB      } else if (L1 == 7) {
+       - 00B2          print(254) at(171, 169) color(L2) text("\x16")
+     540 00C2      } else if (L1 == 8) {
+       2 00C9          print(254) at(195, 169) color(L2) text("\x17")
+                   }
+     728 00D9      L0++
+     728 00DC  } until (L0 > 3)
+     182 00E3  stopObjectCode()

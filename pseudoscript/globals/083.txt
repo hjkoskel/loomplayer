@@ -1,0 +1,21 @@
+// global 83  [0004..003D), 17 instructions
+// started by: room 31 object 521
+// starts: global 8, global 18, global 19
+
+       1 0004  cutscene([])
+       1 0006  panCameraTo(288)
+       1 0009  wait.forCamera()
+       1 000B  startScript(19, [])
+       1 000E  selectedObj = 0
+       1 0013  startScript(8, [0])   // 8: show object L0's icon (0: none)
+       1 0019  oldRoomEffect.3(128)
+       1 001D  loadRoom(30)
+       1 001F  setCameraAt(288)
+       1 0022  startScript(18, [2])
+       1 0028  breakHere()
+       1 0029  putActorInRoom(1, 30)
+       1 002C  putActor(1, 260, 108)
+       1 0032  walkActorTo(1, 282, 104)
+      15 0038  wait.forActor(1)
+       1 003B  endCutscene()
+       1 003C  stopObjectCode()

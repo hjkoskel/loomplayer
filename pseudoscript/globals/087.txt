@@ -1,0 +1,458 @@
+// global 87  [0004..098A), 428 instructions
+// started by: room 38 object 611 "straw"
+// starts: global 8, global 17, global 19, global 88
+
+       1 0004  cutscene([0])
+       1 0009  selectedObj = 0
+       1 000E  startScript(8, [0])   // 8: show object L0's icon (0: none)
+       1 0014  startScript(19, [])
+       1 0017  breakHere()
+       1 0018  beginOverride()
+       - 001A  goto L_08EC
+       1 001D  print(1) center at(160, 152) text("Looks kinda comfortable.")
+      31 003F  wait.forMessage()
+       1 0041  breakHere()
+       1 0042  setClass(1, [0, 150])
+       1 004C  walkActorTo(1, 176, 122)
+       6 0052  wait.forActor(1)
+       1 0055  animateActor(1, 246)
+       1 0058  breakHere()
+       1 0059  breakHere()
+       1 005A  print(1) center text("Yawn!")
+      16 0064  wait.forMessage()
+       1 0066  breakHere()
+       1 0067  print(1) center text("This straw must have a sleep draft\xFF<1>spun into it.")
+      51 009D  wait.forMessage()
+       1 009F  breakHere()
+       1 00A0  print(1) center text("Can't do much without my\xFF<1>distaff anyway ...")
+       1 00D1  breakHere()
+       1 00D2  breakHere()
+       1 00D3  breakHere()
+       1 00D4  breakHere()
+       1 00D5  actorOps(1) SO_COSTUME(112) SO_ELEVATION(0)
+       1 00DD  animateActor(1, 6)
+       1 00E0  L0 = 1
+               do {
+       6 00E5      breakHere()
+       6 00E6      L0++
+       6 00E9  } until (L0 > 6)
+      36 00F0  wait.forMessage()
+       1 00F2  breakHere()
+       1 00F3  Bit[217.13] = 1
+       1 00F8  delay(120)
+       1 00FC  loadRoom(34)
+       1 00FE  setCameraAt(480)
+       1 0101  setState(566, 1)
+       1 0105  setState(567, 1)
+       1 0109  resourceRoutines.loadCostume(67)
+       1 010C  setClass(11, [0, 150, 149])
+       1 0119  actorOps(11) SO_COSTUME(67) SO_STEP_DIST(8, 2) SO_ELEVATION(100) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(8) SO_STAND_ANIMATION(8)
+       1 012A  animateActor(11, 248)
+       1 012D  breakHere()
+       1 012E  delay(120)
+       1 0132  putActorInRoom(11, 34)
+       1 0135  putActor(11, 660, 172)
+       1 013B  walkActorTo(11, 480, 172)
+      25 0141  wait.forActor(11)
+       1 0144  animateActor(11, 8)
+       1 0147  L1 = 480
+       1 014C  L2 = 100
+               do {
+      40 0151      L1 -= 8
+      40 0156      L2++
+      40 0159      actorOps(11) SO_ELEVATION(L2)
+      40 015F      putActor(11, L1, 172)
+      40 0165      setCameraAt(L1)
+      40 0168      breakHere()
+      40 0169  } until (L1 <= 160)
+       1 0170  walkActorTo(11, 64, 172)
+      14 0176  wait.forActor(11)
+       1 0179  putActorInRoom(11, 0)
+       1 017C  breakHere()
+       1 017D  print(255) center at(160, 152) color(14) text("Zzzzzz ...")
+      20 0193  wait.forMessage()
+       1 0195  breakHere()
+       1 0196  loadRoom(68)
+       1 0198  setCameraAt(160)
+       1 019B  breakHere()
+       1 019C  print(255) center at(160, 152) color(142) text("Tsk, tsk, tsk.")
+      23 01B6  wait.forMessage()
+       1 01B8  breakHere()
+       1 01B9  print(255) center text("Imagine frightening a poor, defenseless\xFF<1>old thing like me! Honestly!")
+       1 0203  roomOps(7, 9) SO_ROOM_PALETTE()
+       1 0209  roomOps(8, 1) SO_ROOM_PALETTE()
+       1 020F  delay(20)
+       1 0213  roomOps(7, 10) SO_ROOM_PALETTE()
+       1 0219  roomOps(8, 2) SO_ROOM_PALETTE()
+       1 021F  delay(20)
+       1 0223  roomOps(7, 13) SO_ROOM_PALETTE()
+       1 0229  roomOps(8, 5) SO_ROOM_PALETTE()
+       1 022F  Bit[217.12] = 1
+       1 0234  delay(20)
+       1 0238  roomOps(7, 15) SO_ROOM_PALETTE()
+       1 023E  roomOps(8, 3) SO_ROOM_PALETTE()
+      55 0244  wait.forMessage()
+       1 0246  breakHere()
+       1 0247  print(255) center text("Well, I may not be much good\xFF<1>with fire, sweetie.")
+      51 027D  wait.forMessage()
+       1 027F  breakHere()
+       1 0280  print(255) center text("But young, firm MEAT is something\xFF<1>I can REALLY sink my teeth into!")
+      66 02C8  wait.forMessage()
+       1 02CA  breakHere()
+       1 02CB  loadRoom(38)
+       1 02CD  setCameraAt(160)
+       1 02D0  breakHere()
+       1 02D1  delay(60)
+       1 02D5  actorOps(6) SO_COSTUME(4)
+       1 02DA  putActorInRoom(6, 38)
+       1 02DD  putActor(6, 170, 120)
+       1 02E3  animateActor(6, 12)
+       1 02E6  L0 = 1
+               do {
+       6 02EB      breakHere()
+       6 02EC      L0++
+       6 02EF  } until (L0 > 6)
+       1 02F6  Bit[217.7] = 0
+       1 02FB  Var[119] = 1
+       1 0300  Var[120] = 2
+       1 0305  animateActor(1, 2)
+       1 0308  animateActor(6, 14)
+       1 030B  L0 = 1
+               do {
+       6 0310      breakHere()
+       6 0311      L0++
+       6 0314  } until (L0 > 6)
+       1 031B  putActorInRoom(6, 0)
+       1 031E  breakHere()
+       1 031F  delay(60)
+       1 0323  print(1) center at(160, 152) text("Huh?")
+       1 0331  breakHere()
+       1 0332  animateActor(1, 9)
+       1 0335  L0 = 1
+               do {
+       6 033A      breakHere()
+       6 033B      L0++
+       6 033E  } until (L0 > 6)
+       1 0345  startScript(17, [0])
+       1 034B  Bit[217.13] = 0
+       8 0350  wait.forMessage()
+       1 0352  breakHere()
+       1 0353  print(1) center text("My robe's not reflecting anymore.")
+       1 0379  breakHere()
+       1 037A  walkActorTo(1, 176, 130)
+       6 0380  wait.forActor(1)
+       1 0383  setClass(1, [0])
+       1 038A  putActor(1, 176, 130)
+       1 0390  breakHere()
+       1 0391  if (have_msg) {
+       1 0396      animateActor(1, 4)
+               }
+      32 0399  wait.forMessage()
+       1 039B  breakHere()
+       1 039C  animateActor(1, 244)
+       1 039F  breakHere()
+       1 03A0  print(1) center text("Something must've happened to Rusty.")
+      41 03C9  wait.forMessage()
+       1 03CB  breakHere()
+       1 03CC  walkActorToObject(1, 618)   // 618 "door"
+       1 03D0  breakHere()
+       1 03D1  print(1) center text("Hope he's okay.")
+      17 03E5  wait.forActor(1)
+       1 03E8  if (have_msg) {
+       1 03ED      animateActor(1, 4)
+               }
+       8 03F0  wait.forMessage()
+       1 03F2  breakHere()
+       1 03F3  delay(60)
+       1 03F7  Bit[217.4] = 1
+       1 03FC  Bit[217.10] = 1
+       1 0401  putActorInRoom(5, 0)
+       1 0404  loadRoom(37)
+       1 0406  setCameraAt(160)
+       1 0409  setState(609, 1)
+       1 040D  setClass(1, [0, 150, 149])
+       1 041A  animateActor(1, 250)
+       1 041D  putActorInRoom(1, 37)
+       1 0420  putActor(1, 125, 72)
+       1 0426  breakHere()
+       1 0427  breakHere()
+       1 0428  animateActor(4, 6)
+       1 042B  L0 = 1
+               do {
+      10 0430      breakHere()
+      10 0431      L0++
+      10 0434  } until (L0 > 10)
+       1 043B  putActorInRoom(5, 37)
+       1 043E  putActorAtObject(5, 604)
+       1 0442  walkActorToObject(5, 605)   // 605 "woodbin"
+       1 0446  L0 = 1
+               do {
+      12 044B      breakHere()
+      12 044C      L0++
+      12 044F  } until (L0 > 12)
+       1 0456  animateActor(4, 6)
+       1 0459  L0 = 1
+               do {
+      10 045E      breakHere()
+      10 045F      L0++
+      10 0462  } until (L0 > 10)
+               do {
+      15 0469      breakHere()
+      15 046A      L3 = getActorWalkBox(5)
+      15 046E  } until (L3 == 2)
+       1 0475  print(5) center at(160, 152) text("Look at this.")
+       1 048C  breakHere()
+       1 048D  animateActor(4, 6)
+       1 0490  L0 = 1
+               do {
+      10 0495      breakHere()
+      10 0496      L0++
+      10 0499  } until (L0 > 10)
+      20 04A0  wait.forActor(5)
+       1 04A3  wait.forMessage()
+       1 04A5  breakHere()
+       1 04A6  print(5) center text("One stick of wood left.\xFF<1>One!")
+       1 04C8  breakHere()
+       1 04C9  animateActor(4, 6)
+       1 04CC  L0 = 1
+               do {
+      10 04D1      breakHere()
+      10 04D2      L0++
+      10 04D5  } until (L0 > 10)
+      23 04DC  wait.forMessage()
+       1 04DE  breakHere()
+       1 04DF  walkActorTo(5, 260, 113)
+      15 04E5  wait.forActor(5)
+       1 04E8  animateActor(5, 249)
+       1 04EB  print(5) center text("Furnace won't keep much longer.")
+       1 050F  breakHere()
+       1 0510  animateActor(4, 6)
+       1 0513  L0 = 1
+               do {
+      10 0518      breakHere()
+      10 0519      L0++
+      10 051C  } until (L0 > 10)
+      26 0523  wait.forMessage()
+       1 0525  breakHere()
+       1 0526  setClass(5, [0, 148])
+       1 0530  putActor(5, 260, 113)
+       1 0536  breakHere()
+       1 0537  animateActor(5, 244)
+       1 053A  delay(60)
+       1 053E  animateActor(5, 250)
+       1 0541  animateActor(5, 11)
+       1 0544  breakHere()
+       1 0545  breakHere()
+       1 0546  putActorInRoom(4, 0)
+       1 0549  Bit[217.10] = 0
+       1 054E  L0 = 1
+               do {
+      14 0553      breakHere()
+      14 0554      L0++
+      14 0557  } until (L0 > 14)
+       1 055E  setClass(5, [0])
+       1 0565  putActor(5, 260, 113)
+       1 056B  breakHere()
+       1 056C  breakHere()
+       1 056D  animateActor(5, 249)
+       1 0570  animateActor(5, 3)
+       1 0573  breakHere()
+       1 0574  delay(60)
+       1 0578  loadRoom(40)
+       1 057A  setCameraAt(160)
+       1 057D  setClass(5, [0, 150, 149])
+       1 058A  animateActor(5, 250)
+       1 058D  putActorInRoom(5, 40)
+       1 0590  putActor(5, 138, 128)
+       1 0596  animateActor(5, 3)
+       1 0599  breakHere()
+       1 059A  breakHere()
+       1 059B  print(5) center at(160, 152) text("Ten thousand swords to forge,\xFF<1>and the furnace almost cold!")
+       1 05E0  breakHere()
+       1 05E1  animateActor(4, 7)
+       1 05E4  L0 = 1
+               do {
+      10 05E9      breakHere()
+      10 05EA      L0++
+      10 05ED  } until (L0 > 10)
+      48 05F4  wait.forMessage()
+       1 05F6  breakHere()
+       1 05F7  print(5) center text("Sigh.")
+       1 0601  breakHere()
+       1 0602  animateActor(4, 7)
+       1 0605  L0 = 1
+               do {
+      10 060A      breakHere()
+      10 060B      L0++
+      10 060E  } until (L0 > 10)
+       5 0615  wait.forMessage()
+       1 0617  breakHere()
+       1 0618  print(5) center text("Here goes my new office furniture.")
+       1 063F  breakHere()
+       1 0640  breakHere()
+       1 0641  breakHere()
+       1 0642  breakHere()
+       1 0643  walkActorTo(5, 190, 128)
+       1 0649  animateActor(4, 7)
+       1 064C  L0 = 1
+               do {
+      10 0651      breakHere()
+      10 0652      L0++
+      10 0655  } until (L0 > 10)
+       5 065C  wait.forActor(5)
+      22 065F  wait.forMessage()
+       1 0661  putActorInRoom(5, 0)
+       1 0664  breakHere()
+       1 0665  animateActor(4, 8)
+       1 0668  L0 = 1
+               do {
+      12 066D      breakHere()
+      12 066E      L0++
+      12 0671  } until (L0 > 12)
+       1 0678  animateActor(4, 9)
+       1 067B  L0 = 1
+               do {
+      16 0680      breakHere()
+      16 0681      L0++
+      16 0684  } until (L0 > 16)
+       1 068B  animateActor(4, 8)
+       1 068E  L0 = 1
+               do {
+      10 0693      breakHere()
+      10 0694      L0++
+      10 0697  } until (L0 > 10)
+       1 069E  resourceRoutines.clearHeap()
+       1 06A0  startScript(88, [])
+               do {
+     678 06A3      breakHere()
+     678 06A4      result = isScriptRunning(88)
+     678 06A8  } until (!result)
+       1 06AD  loadRoom(39)
+       1 06AF  setCameraAt(160)
+       1 06B2  setClass(12, [0, 150, 149])
+       1 06BF  actorOps(12) SO_COSTUME(52) SO_ELEVATION(0) SO_STEP_DIST(4, 1) SO_INIT_ANIMATION(13) SO_WALK_ANIMATION(13) SO_STAND_ANIMATION(13) SO_TALK_COLOR(140)
+       1 06D2  animateActor(12, 248)
+       1 06D5  delay(60)
+       1 06D9  putActorInRoom(12, 39)
+       1 06DC  putActor(12, 288, 60)
+       1 06E2  walkActorTo(12, 96, 60)
+      50 06E8  wait.forActor(12)
+       1 06EB  actorOps(12) SO_STEP_DIST(8, 4) SO_INIT_ANIMATION(6) SO_WALK_ANIMATION(6) SO_STAND_ANIMATION(6)
+       1 06F7  walkActorTo(12, 48, 60)
+       8 06FD  wait.forActor(12)
+       1 0700  setClass(12, [0, 150, 148])
+       1 070D  walkActorTo(12, 168, 60)
+       1 0713  breakHere()
+       1 0714  breakHere()
+       1 0715  print(12) center at(160, 152) text("The things I go through ...")
+      16 073A  wait.forActor(12)
+       1 073D  walkActorTo(12, 278, 115)
+       1 0743  L0 = 1
+               do {
+       8 0748      breakHere()
+       8 0749      L0++
+       8 074C  } until (L0 > 8)
+       1 0753  setClass(12, [0, 150, 149])
+       8 0760  wait.forActor(12)
+       4 0763  wait.forMessage()
+       1 0765  putActorInRoom(12, 0)
+       1 0768  breakHere()
+       1 0769  loadRoom(40)
+       1 076B  setCameraAt(160)
+       1 076E  setClass(12, [0, 150, 148])
+       1 077B  actorOps(12) SO_COSTUME(52) SO_ELEVATION(0) SO_STEP_DIST(8, 4) SO_INIT_ANIMATION(6) SO_WALK_ANIMATION(6) SO_STAND_ANIMATION(6)
+       1 078C  animateActor(12, 250)
+       1 078F  putActorInRoom(12, 40)
+       1 0792  putActor(12, 171, -16)
+       1 0798  delay(60)
+       1 079C  walkActorTo(12, 171, 15)
+      10 07A2  wait.forActor(12)
+       1 07A5  walkActorTo(12, 75, 63)
+       1 07AB  breakHere()
+       1 07AC  print(255) center at(160, 152) color(12) text("What would Elder Atropos say if\xFF<1>he saw his distaff treated so?")
+      13 07F7  wait.forActor(12)
+       1 07FA  walkActorTo(12, 121, 86)
+       8 0800  wait.forActor(12)
+       1 0803  walkActorTo(12, 228, 86)
+      16 0809  wait.forActor(12)
+       1 080C  walkActorTo(12, 172, 114)
+       9 0812  wait.forActor(12)
+       1 0815  actorOps(12) SO_INIT_ANIMATION(7) SO_WALK_ANIMATION(7) SO_STAND_ANIMATION(7)
+       1 081E  putActor(12, 164, 118)
+       1 0824  putActorInRoom(4, 0)
+       1 0827  walkActorTo(12, 132, 118)
+       1 082D  breakHere()
+       1 082E  print(255) center at(160, 152) color(12) text("Got it! Mustn't singe the feathers.")
+       5 085D  wait.forActor(12)
+       1 0860  walkActorTo(12, 93, 98)
+       7 0866  wait.forActor(12)
+       1 0869  walkActorTo(12, 186, 51)
+       1 086F  L0 = 1
+               do {
+       8 0874      breakHere()
+       8 0875      L0++
+       8 0878  } until (L0 > 8)
+       1 087F  setClass(12, [0, 150, 149])
+       6 088C  wait.forActor(12)
+       1 088F  putActorInRoom(12, 0)
+       1 0892  breakHere()
+       1 0893  loadRoom(38)
+       1 0895  setCameraAt(160)
+       1 0898  resourceRoutines.loadCostume(121)
+       1 089B  setClass(4, [0, 150, 149])
+       1 08A8  actorOps(4) SO_COSTUME(121) SO_ELEVATION(0) SO_STEP_DIST(2, 1) SO_INIT_ANIMATION(8) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(8)
+       1 08B9  putActorInRoom(4, 38)
+       1 08BC  putActor(4, 68, 114)
+       1 08C2  setClass(1, [0])
+       1 08C9  animateActor(1, 249)
+       1 08CC  putActorInRoom(1, 38)
+       1 08CF  putActor(1, 196, 132)
+       1 08D5  delay(60)
+       1 08D9  walkActorTo(4, 123, 127)
+      30 08DF  wait.forActor(4)
+       1 08E2  animateActor(4, 248)
+       1 08E5  breakHere()
+       1 08E6  breakHere()
+       1 08E7  breakHere()
+       1 08E8  breakHere()
+       1 08E9  animateActor(1, 244)
+               L_08EC:
+       1 08EC  setClass(612, [24])   // 612 "distaff"
+       1 08F3  breakHere()
+       1 08F4  breakHere()
+       1 08F5  if (override) {
+       - 08FA      wait until (!Bit[215.9])   // one check a tick
+       - 0900      stopScript(42)
+       - 0902      stopScript(88)
+       - 0904      animateActor(1, 255)
+       - 0907      animateActor(4, 255)
+       - 090A      animateActor(5, 255)
+       - 090D      putActorInRoom(5, 0)
+       - 0910      Bit[217.4] = 1
+       - 0915      Bit[217.10] = 0
+       - 091A      Bit[217.12] = 1
+       - 091F      Bit[217.7] = 0
+       - 0924      Bit[217.13] = 0
+       - 0929      Var[119] = 1
+       - 092E      Var[120] = 2
+       - 0933      startScript(17, [0])
+       - 0939      setClass(1, [0])
+       - 0940      animateActor(1, 248)
+       - 0943      putActorInRoom(1, 38)
+       - 0946      putActor(1, 196, 132)
+       - 094C      resourceRoutines.loadCostume(121)
+       - 094F      setClass(4, [0, 150, 148])
+       - 095C      actorOps(4) SO_COSTUME(121) SO_ELEVATION(0)
+       - 0964      animateActor(4, 248)
+       - 0967      putActorInRoom(4, 38)
+       - 096A      putActor(4, 123, 127)
+       - 0970      if (room != 38) {
+       - 0977          loadRoom(38)
+       - 0979          setCameraAt(160)
+                   }
+       - 097C      breakHere()
+               }
+       1 097D  print(1) center at(160, msgY) text("")
+       1 0987  breakHere()
+       1 0988  endCutscene()
+       1 0989  stopObjectCode()

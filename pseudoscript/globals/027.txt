@@ -1,0 +1,57 @@
+// global 27  [0004..01BA), 63 instructions
+// show a note spun (Practice)
+// started by: global 9, global 10, global 30
+// starts: global 28
+
+     207 0004  if (Var[99] < 4) {
+     205 000B      if (!Var[99]) {
+      55 0010          startScript(28, [])   // 28: forget the notes spun
+      55 0013          if (difficulty == 0) {
+      55 001A              verbOps(53) at(96, 184) image(151) on
+                       }
+                   }
+     205 0026      if (L0 <= notesKnown && difficulty != 2 && !Bit[214.11]) {
+     124 0039          if (L0 == 1) {
+      42 0040              print(254) at(27, 169) color(15) text("\x10")
+      82 004F          } else if (L0 == 2) {
+      16 0056              print(254) at(51, 169) color(15) text("\x11")
+      66 0065          } else if (L0 == 3) {
+      19 006C              print(254) at(75, 169) color(15) text("\x12")
+      47 007B          } else if (L0 == 4) {
+      16 0082              print(254) at(99, 169) color(15) text("\x13")
+      31 0091          } else if (L0 == 5) {
+       7 0098              print(254) at(123, 169) color(15) text("\x14")
+      24 00A7          } else if (L0 == 6) {
+      18 00AE              print(254) at(147, 169) color(15) text("\x15")
+       6 00BD          } else if (L0 == 7) {
+       5 00C4              print(254) at(171, 169) color(15) text("\x16")
+       1 00D3          } else if (L0 == 8) {
+       1 00DA              print(254) at(195, 169) color(15) text("\x17")
+                       }
+                   }
+     205 00E9      if (difficulty == 0) {
+     205 00F0          L1 = 8
+     205 00F5          L1 *= Var[99]
+     205 00FA          L1 += 104
+     205 00FF          if (L0 == 1) {
+      69 0106              print(254) at(L1, 188) color(4) text("\x10")
+     136 0115          } else if (L0 == 2) {
+      24 011C              print(254) at(L1, 188) color(12) text("\x11")
+     112 012B          } else if (L0 == 3) {
+      25 0132              print(254) at(L1, 188) color(14) text("\x12")
+      87 0141          } else if (L0 == 4) {
+      32 0148              print(254) at(L1, 188) color(10) text("\x13")
+      55 0157          } else if (L0 == 5) {
+      20 015E              print(254) at(L1, 188) color(11) text("\x14")
+      35 016D          } else if (L0 == 6) {
+      25 0174              print(254) at(L1, 188) color(3) text("\x15")
+      10 0183          } else if (L0 == 7) {
+       5 018A              print(254) at(L1, 188) color(9) text("\x16")
+       5 0199          } else if (L0 == 8) {
+       5 01A0              print(254) at(L1, 188) color(15) text("\x17")
+                       }
+                   }
+     205 01AF      Var[90 + Var[99]] = L0
+     205 01B6      Var[99]++
+               }
+     207 01B9  stopObjectCode()

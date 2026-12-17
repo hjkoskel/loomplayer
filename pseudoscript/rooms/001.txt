@@ -1,0 +1,351 @@
+// room 1
+// 12 local scripts, 0 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 1 entry  [46AA..46B3), 3 instructions
+       2 46AA  if (!Bit[214.0]) {
+       1 46AF      startScript(211, [])   // 211: this room's local script
+               }
+       2 46B2  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 1 exit  [46A9..46AA), 1 instructions
+       2 46A9  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 1 local 200  [46B3..46D4), 10 instructions
+       2 46B3  putActorInRoom(1, 1)
+       2 46B6  putActor(1, L0, L1)
+       2 46BC  animateActor(1, 6)
+       2 46BF  L2 = 1
+               do {
+      23 46C4      breakHere()
+      22 46C5      L2++
+      22 46C8  } until (L2 > 12)
+       1 46CF  putActorInRoom(1, 0)
+       1 46D2  breakHere()
+       1 46D3  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 1 local 201  [46D4..46F5), 10 instructions
+       2 46D4  putActorInRoom(2, 1)
+       2 46D7  putActor(2, L0, L1)
+       2 46DD  animateActor(2, 6)
+       2 46E0  L2 = 1
+               do {
+      23 46E5      breakHere()
+      22 46E6      L2++
+      22 46E9  } until (L2 > 12)
+       1 46F0  putActorInRoom(2, 0)
+       1 46F3  breakHere()
+       1 46F4  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 1 local 202  [46F5..4716), 10 instructions
+       2 46F5  putActorInRoom(3, 1)
+       2 46F8  putActor(3, L0, L1)
+       2 46FE  animateActor(3, 6)
+       2 4701  L2 = 1
+               do {
+      23 4706      breakHere()
+      22 4707      L2++
+      22 470A  } until (L2 > 12)
+       1 4711  putActorInRoom(3, 0)
+       1 4714  breakHere()
+       1 4715  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 1 local 203  [4716..4737), 10 instructions
+       2 4716  putActorInRoom(4, 1)
+       2 4719  putActor(4, L0, L1)
+       2 471F  animateActor(4, 6)
+       2 4722  L2 = 1
+               do {
+      23 4727      breakHere()
+      22 4728      L2++
+      22 472B  } until (L2 > 12)
+       1 4732  putActorInRoom(4, 0)
+       1 4735  breakHere()
+       1 4736  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 1 local 204  [4737..4758), 10 instructions
+       2 4737  putActorInRoom(5, 1)
+       2 473A  putActor(5, L0, L1)
+       2 4740  animateActor(5, 6)
+       2 4743  L2 = 1
+               do {
+      23 4748      breakHere()
+      22 4749      L2++
+      22 474C  } until (L2 > 12)
+       1 4753  putActorInRoom(5, 0)
+       1 4756  breakHere()
+       1 4757  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 1 local 205  [4758..4779), 10 instructions
+       2 4758  putActorInRoom(6, 1)
+       2 475B  putActor(6, L0, L1)
+       2 4761  animateActor(6, 6)
+       2 4764  L2 = 1
+               do {
+      23 4769      breakHere()
+      22 476A      L2++
+      22 476D  } until (L2 > 12)
+       1 4774  putActorInRoom(6, 0)
+       1 4777  breakHere()
+       1 4778  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 1 local 206  [4779..479A), 10 instructions
+       2 4779  putActorInRoom(7, 1)
+       2 477C  putActor(7, L0, L1)
+       2 4782  animateActor(7, 6)
+       2 4785  L2 = 1
+               do {
+      23 478A      breakHere()
+      22 478B      L2++
+      22 478E  } until (L2 > 12)
+       1 4795  putActorInRoom(7, 0)
+       1 4798  breakHere()
+       1 4799  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 1 local 207  [479A..47BB), 10 instructions
+       2 479A  putActorInRoom(8, 1)
+       2 479D  putActor(8, L0, L1)
+       2 47A3  animateActor(8, 6)
+       2 47A6  L2 = 1
+               do {
+      23 47AB      breakHere()
+      22 47AC      L2++
+      22 47AF  } until (L2 > 12)
+       1 47B6  putActorInRoom(8, 0)
+       1 47B9  breakHere()
+       1 47BA  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 1 local 208  [47BB..47DC), 10 instructions
+       2 47BB  putActorInRoom(9, 1)
+       2 47BE  putActor(9, L0, L1)
+       2 47C4  animateActor(9, 6)
+       2 47C7  L2 = 1
+               do {
+      23 47CC      breakHere()
+      22 47CD      L2++
+      22 47D0  } until (L2 > 12)
+       1 47D7  putActorInRoom(9, 0)
+       1 47DA  breakHere()
+       1 47DB  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 1 local 209  [47DC..47FD), 10 instructions
+       2 47DC  putActorInRoom(10, 1)
+       2 47DF  putActor(10, L0, L1)
+       2 47E5  animateActor(10, 6)
+       2 47E8  L2 = 1
+               do {
+      23 47ED      breakHere()
+      22 47EE      L2++
+      22 47F1  } until (L2 > 12)
+       1 47F8  putActorInRoom(10, 0)
+       1 47FB  breakHere()
+       1 47FC  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 1 local 210  [47FD..48C3), 53 instructions
+       1 47FD  L0 = 3
+               do {
+       7 4802      setClass(L0, [0, 150, 149])
+       7 480F      actorOps(L0) SO_COSTUME(164) SO_ELEVATION(0) SO_STEP_DIST(2, 1) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       7 4821      animateActor(L0, 248)
+       7 4825      L0++
+       7 4828  } until (L0 > 9)
+       1 482F  putActorInRoom(3, 1)
+       1 4832  putActor(3, 264, 72)
+       1 4838  walkActorTo(3, 60, 72)
+       1 483E  breakHere()
+       1 483F  breakHere()
+       1 4840  breakHere()
+       1 4841  breakHere()
+       1 4842  putActorInRoom(4, 1)
+       1 4845  putActor(4, 264, 73)
+       1 484B  walkActorTo(4, 60, 76)
+       1 4851  breakHere()
+       1 4852  breakHere()
+       1 4853  breakHere()
+       1 4854  putActorInRoom(5, 1)
+       1 4857  putActor(5, 264, 71)
+       1 485D  walkActorTo(5, 60, 68)
+       1 4863  breakHere()
+       1 4864  breakHere()
+       1 4865  breakHere()
+       1 4866  putActorInRoom(6, 1)
+       1 4869  putActor(6, 264, 74)
+       1 486F  walkActorTo(6, 60, 80)
+       1 4875  breakHere()
+       1 4876  breakHere()
+       1 4877  breakHere()
+       1 4878  putActorInRoom(7, 1)
+       1 487B  putActor(7, 264, 70)
+       1 4881  walkActorTo(7, 60, 64)
+       1 4887  breakHere()
+       1 4888  breakHere()
+       1 4889  breakHere()
+       1 488A  putActorInRoom(8, 1)
+       1 488D  putActor(8, 264, 75)
+       1 4893  walkActorTo(8, 60, 84)
+       1 4899  breakHere()
+       1 489A  breakHere()
+       1 489B  breakHere()
+       1 489C  putActorInRoom(9, 1)
+       1 489F  putActor(9, 264, 69)
+       1 48A5  walkActorTo(9, 60, 60)
+     104 48AB  wait.forActor(9)
+       1 48AE  L0 = 3
+               do {
+       7 48B3      putActorInRoom(L0, 0)
+       7 48B7      L0++
+       7 48BA  } until (L0 > 9)
+       1 48C1  breakHere()
+       1 48C2  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 1 local 211  [48C3..4D9A), 134 instructions
+// starts: global 34
+       1 48C3  Var[126] = setVarRange[8](16, 48, 72, 96, 120, 144, 168, 192)
+       1 48CF  verbOps(1) new at(16, 144) image(100) off
+       1 48DC  verbOps(2) new at(48, 144) image(106) off
+       1 48E9  verbOps(3) new at(72, 144) image(112) off
+       1 48F6  verbOps(4) new at(96, 144) image(118) off
+       1 4903  verbOps(5) new at(120, 144) image(124) off
+       1 4910  verbOps(6) new at(144, 144) image(130) off
+       1 491D  verbOps(7) new at(168, 144) image(136) off
+       1 492A  verbOps(8) new at(192, 144) image(142) off
+       1 4937  verbOps(9) new at(16, 144) image(101) off
+       1 4944  verbOps(10) new at(16, 144) image(102) off
+       1 4951  verbOps(11) new at(16, 144) image(103) off
+       1 495E  verbOps(12) new at(16, 144) image(104) off
+       1 496B  verbOps(13) new at(16, 144) image(105) off
+       1 4978  verbOps(14) new at(48, 144) image(107) off
+       1 4985  verbOps(15) new at(48, 144) image(108) off
+       1 4992  verbOps(16) new at(48, 144) image(109) off
+       1 499F  verbOps(17) new at(48, 144) image(110) off
+       1 49AC  verbOps(18) new at(48, 144) image(111) off
+       1 49B9  verbOps(19) new at(72, 144) image(113) off
+       1 49C6  verbOps(20) new at(72, 144) image(114) off
+       1 49D3  verbOps(21) new at(72, 144) image(115) off
+       1 49E0  verbOps(22) new at(72, 144) image(116) off
+       1 49ED  verbOps(23) new at(72, 144) image(117) off
+       1 49FA  verbOps(24) new at(96, 144) image(119) off
+       1 4A07  verbOps(25) new at(96, 144) image(120) off
+       1 4A14  verbOps(26) new at(96, 144) image(121) off
+       1 4A21  verbOps(27) new at(96, 144) image(122) off
+       1 4A2E  verbOps(28) new at(96, 144) image(123) off
+       1 4A3B  verbOps(29) new at(120, 144) image(125) off
+       1 4A48  verbOps(30) new at(120, 144) image(126) off
+       1 4A55  verbOps(31) new at(120, 144) image(127) off
+       1 4A62  verbOps(32) new at(120, 144) image(128) off
+       1 4A6F  verbOps(33) new at(120, 144) image(129) off
+       1 4A7C  verbOps(34) new at(144, 144) image(131) off
+       1 4A89  verbOps(35) new at(144, 144) image(132) off
+       1 4A96  verbOps(36) new at(144, 144) image(133) off
+       1 4AA3  verbOps(37) new at(144, 144) image(134) off
+       1 4AB0  verbOps(38) new at(144, 144) image(135) off
+       1 4ABD  verbOps(39) new at(168, 144) image(137) off
+       1 4ACA  verbOps(40) new at(168, 144) image(138) off
+       1 4AD7  verbOps(41) new at(168, 144) image(139) off
+       1 4AE4  verbOps(42) new at(168, 144) image(140) off
+       1 4AF1  verbOps(43) new at(168, 144) image(141) off
+       1 4AFE  verbOps(44) new at(192, 144) image(143) off
+       1 4B0B  verbOps(45) new at(192, 144) image(144) off
+       1 4B18  verbOps(46) new at(192, 144) image(145) off
+       1 4B25  verbOps(47) new at(192, 144) image(146) off
+       1 4B32  verbOps(48) new at(192, 144) image(147) off
+       1 4B3F  verbOps(49) new at(48, 168) image(148) off
+       1 4B4C  verbOps(50) new at(24, 168) image(149) off
+       1 4B59  verbOps(51) new at(24, 168) image(150) off
+       1 4B66  verbOps(53) new at(96, 184) image(151) off
+       1 4B73  verbOps(54) new
+       1 4B77  Bit[214.1] = 0
+       1 4B7C  notesSpun = 0
+       1 4B81  draftReady = 0
+       1 4B86  notesKnown = 3
+       1 4B8B  L2 = setVarRange[3](72, 513, 0)
+       1 4B95  L1 = getRandomNr(2)
+       1 4B99  L0 = Local[2 + L1]
+       1 4BA0  drafts[6] = L0
+       1 4BA7  drafts[7] = 64
+       1 4BAE  L2 = setVarRange[3](4616, 4608, 4617)
+       1 4BB8  L1 = getRandomNr(2)
+       1 4BBC  L0 = Local[2 + L1]
+       1 4BC3  drafts[4] = L0
+       1 4BCA  drafts[5] = 16190
+       1 4BD1  drafts[0] = setVarRange[2](12930, 15162)
+       1 4BDB  L2 = setVarRange[3](5193, 5120, 4177)
+       1 4BE5  L1 = getRandomNr(2)
+       1 4BE9  L0 = Local[2 + L1]
+       1 4BF0  drafts[2] = L0
+       1 4BF7  drafts[3] = 15676
+       1 4BFE  L2 = setVarRange[3](4120, 5195, 4305)
+       1 4C08  L1 = getRandomNr(2)
+       1 4C0C  L0 = Local[2 + L1]
+       1 4C13  drafts[8] = L0
+       1 4C1A  drafts[9] = 16961
+       1 4C21  L2 = setVarRange[3](1242, 729, 1539)
+       1 4C2B  L1 = getRandomNr(2)
+       1 4C2F  L0 = Local[2 + L1]
+       1 4C36  drafts[16] = L0
+       1 4C3D  drafts[17] = 73
+       1 4C44  L2 = setVarRange[3](5340, 4756, 5196)
+       1 4C4E  L1 = getRandomNr(2)
+       1 4C52  L0 = Local[2 + L1]
+       1 4C59  drafts[12] = L0
+       1 4C60  drafts[13] = 17989
+       1 4C67  L2 = setVarRange[3](5349, 4765, 4181)
+       1 4C71  L1 = getRandomNr(2)
+       1 4C75  L0 = Local[2 + L1]
+       1 4C7C  drafts[10] = L0
+       1 4C83  drafts[11] = 17475
+       1 4C8A  L2 = setVarRange[3](4612, 4356, 4244)
+       1 4C94  L1 = getRandomNr(2)
+       1 4C98  L0 = Local[2 + L1]
+       1 4C9F  drafts[14] = L0
+       1 4CA6  drafts[15] = 18503
+       1 4CAD  L2 = setVarRange[3](6509, 6728, 5977)
+       1 4CB7  L1 = getRandomNr(2)
+       1 4CBB  L0 = Local[2 + L1]
+       1 4CC2  drafts[18] = L0
+       1 4CC9  drafts[19] = 19274
+       1 4CD0  L2 = setVarRange[3](2637, 1899, 2781)
+       1 4CDA  L1 = getRandomNr(2)
+       1 4CDE  L0 = Local[2 + L1]
+       1 4CE5  drafts[20] = L0
+       1 4CEC  drafts[21] = 76
+       1 4CF3  L2 = setVarRange[3](2565, 360, 2853)
+       1 4CFD  L1 = getRandomNr(2)
+       1 4D01  L0 = Local[2 + L1]
+       1 4D08  drafts[22] = L0
+       1 4D0F  drafts[23] = 77
+       1 4D16  L2 = setVarRange[3](5934, 4318, 4102)
+       1 4D20  L1 = getRandomNr(2)
+       1 4D24  L0 = Local[2 + L1]
+       1 4D2B  drafts[24] = L0
+       1 4D32  drafts[25] = 20302
+       1 4D39  L2 = setVarRange[3](7174, 7534, 7093)
+       1 4D43  L1 = getRandomNr(2)
+       1 4D47  L0 = Local[2 + L1]
+       1 4D4E  drafts[28] = L0
+       1 4D55  drafts[29] = 21330
+       1 4D5C  L2 = setVarRange[3](6046, 7086, 4486)
+       1 4D66  L1 = getRandomNr(2)
+       1 4D6A  L0 = Local[2 + L1]
+       1 4D71  drafts[26] = L0
+       1 4D78  drafts[27] = 20816
+       1 4D7F  drafts[30] = setVarRange[2](8479, 84)
+       1 4D89  if (Bit[214.14]) {
+       - 4D8E      startScript(34, [15])
+               }
+       1 4D94  Bit[214.0] = 1
+       1 4D99  stopObjectCode()
+

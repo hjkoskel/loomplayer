@@ -1,0 +1,17 @@
+// room 27
+// 0 local scripts, 0 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 27 entry  [1EE3..1EFD), 5 instructions
+// starts: global 16
+       2 1EE3  if (videomode == 4) {
+       - 1EEA      roomOps(2, 1) SO_ROOM_COLOR()
+       - 1EF0      roomOps(0, 3) SO_ROOM_COLOR()
+               }
+       2 1EF6  startScript(16, [120])
+       2 1EFC  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 27 exit  [1EE2..1EE3), 1 instructions
+       2 1EE2  stopObjectCode()
+

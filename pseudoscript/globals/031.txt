@@ -1,0 +1,144 @@
+// global 31  [0004..0327), 120 instructions
+// play one note (notePlaying while it sounds)
+// started by: global 20, global 30
+// starts: global 11, global 40
+
+     247 0004  notePlaying = 1
+     247 0009  Bit[214.12] = 0
+     247 000E  if (!Bit[214.11] && L0 > notesKnown) {
+       - 001A      startScript(11, [])   // 11: "That thread is too high for me!"
+       - 001D      stopScript(0)
+               }
+     247 001F  if (!noSpinningHere) {
+     247 0024      startScript[freezeRes](40, [L0])   // 40: music L0 (unless off)
+               }
+     247 002A  if (L0 == 1) {
+      78 0031      L6 = setVarRange[3](13, 5, 4)
+      78 0038      if (Var[100] == 2) {
+      69 003F          Var[152] = setVarRange[10](9, 10, 11, 12, 13, 12, 11, 10, 9, 1)
+      69 004D          Var[142] = setVarRange[10](101, 102, 103, 104, 105, 104, 103, 102, 101, 100)
+                   }
+     169 005E  } else if (L0 == 2) {
+      25 0065      L6 = setVarRange[3](14, 12, 4)
+      25 006C      if (Var[100] == 2) {
+      24 0073          Var[152] = setVarRange[10](14, 15, 16, 17, 18, 17, 16, 15, 14, 2)
+      24 0081          Var[142] = setVarRange[10](107, 108, 109, 110, 111, 110, 109, 108, 107, 106)
+                   }
+     144 0092  } else if (L0 == 3) {
+      27 0099      L6 = setVarRange[3](14, 10, 2)
+      27 00A0      if (Var[100] == 2) {
+      25 00A7          Var[152] = setVarRange[10](19, 20, 21, 22, 23, 22, 21, 20, 19, 3)
+      25 00B5          Var[142] = setVarRange[10](113, 114, 115, 116, 117, 116, 115, 114, 113, 112)
+                   }
+     117 00C6  } else if (L0 == 4) {
+      39 00CD      L6 = setVarRange[3](11, 3, 2)
+      39 00D4      if (Var[100] == 2) {
+      32 00DB          Var[152] = setVarRange[10](24, 25, 26, 27, 28, 27, 26, 25, 24, 4)
+      32 00E9          Var[142] = setVarRange[10](119, 120, 121, 122, 123, 122, 121, 120, 119, 118)
+                   }
+      78 00FA  } else if (L0 == 5) {
+      25 0101      L6 = setVarRange[3](11, 3, 1)
+      25 0108      if (Var[100] == 2) {
+      20 010F          Var[152] = setVarRange[10](29, 30, 31, 32, 33, 32, 31, 30, 29, 5)
+      20 011D          Var[142] = setVarRange[10](125, 126, 127, 128, 129, 128, 127, 126, 125, 124)
+                   }
+      53 012E  } else if (L0 == 6) {
+      30 0135      L6 = setVarRange[3](11, 3, 9)
+      30 013C      if (Var[100] == 2) {
+      26 0143          Var[152] = setVarRange[10](34, 35, 36, 37, 38, 37, 36, 35, 34, 6)
+      26 0151          Var[142] = setVarRange[10](131, 132, 133, 134, 135, 134, 133, 132, 131, 130)
+                   }
+      23 0162  } else if (L0 == 7) {
+      13 0169      L6 = setVarRange[3](11, 9, 1)
+      13 0170      if (Var[100] == 2) {
+       6 0177          Var[152] = setVarRange[10](39, 40, 41, 42, 43, 42, 41, 40, 39, 7)
+       6 0185          Var[142] = setVarRange[10](137, 138, 139, 140, 141, 140, 139, 138, 137, 136)
+                   }
+      10 0196  } else if (L0 == 8) {
+      10 019D      L6 = setVarRange[3](11, 7, 8)
+      10 01A4      if (Var[100] == 2) {
+       5 01AB          Var[152] = setVarRange[10](44, 45, 46, 47, 48, 47, 46, 45, 44, 8)
+       5 01B9          Var[142] = setVarRange[10](143, 144, 145, 146, 147, 146, 145, 144, 143, 142)
+                   }
+               }
+     247 01CA  if (Bit[214.11]) {
+     123 01CF      if (room == 9) {
+      32 01D6          if (!Bit[215.0]) {
+      28 01DB              actorOps(12) SO_PALETTE(7, L6) SO_PALETTE(8, L7) SO_PALETTE(0, L8)
+      28 01EA              L1 = getRandomNr(80)
+      28 01EE              L1 += 120
+      28 01F3              L2 = getRandomNr(12)
+      28 01F7              L2 += 56
+      28 01FC              L2 += 100
+      28 0201              putActorInRoom(12, 9)
+      28 0204              putActor(12, L1, L2)
+      28 020A              animateActor(12, 6)
+                       }
+      32 020D          if (ifClassOfIs(271, [24])) {   // 271 "distaff"
+       - 0216              actorOps(11) SO_PALETTE(2, 15) SO_PALETTE(10, L6) SO_PALETTE(13, L7) SO_PALETTE(5, L8)
+       - 0228              animateActor(11, 7)
+                       }
+                   }
+     123 022B      Bit[214.11] = 0
+     123 0230      if (difficulty == 2) {
+       - 0237          L3 = 1
+                       do {
+       - 023C              breakHere()
+       - 023D              L3++
+       - 0240          } until (L3 > 10)
+       - 0247          notePlaying = 0
+       - 024C          music = 0
+       - 0251          stopScript(0)
+                   }
+               }
+     247 0253  if (Bit[214.1]) {
+     219 0258      actorOps(1) SO_PALETTE(2, 15) SO_PALETTE(10, L6) SO_PALETTE(13, L7) SO_PALETTE(5, L8)
+     219 026A      if (spinning) {
+     128 026F          animateActor(1, 11)
+                   } else {
+      91 0275          actorOps(1) SO_TALK_ANIMATION(16, 16)
+      91 027B          animateActor(1, 12)
+                   }
+               }
+     247 027E  if (Var[100] == 2) {
+     207 0285      L0 -= 1
+     207 028A      L1 = Var[126 + L0]
+     207 0291      L2 = 144
+     207 0296      if (difficulty == 2) {
+       - 029D          L2 += 8
+                   }
+     207 02A2      L3 = 0
+                   do {
+    2070 02A7          L4 = Var[152 + L3]
+    2070 02AE          L5 = Var[142 + L3]
+    2070 02B5          verbOps(L4) at(L1, L2) image(L5) on
+    2070 02C2          Var[134 + L0] = L4
+    2070 02C9          breakHere()
+    2070 02CA          L3++
+    2070 02CD      } until (L3 > 9)
+               } else {
+      40 02D7      L3 = 1
+                   do {
+     400 02DC          breakHere()
+     400 02DD          L3++
+     400 02E0      } until (L3 > 10)
+               }
+     247 02E7  if (Bit[214.1]) {
+     219 02EC      if (spinning) {
+     128 02F1          animateActor(1, 13)
+                   } else {
+      91 02F7          actorOps(1) SO_TALK_ANIMATION(4, 5)
+      91 02FD          animateActor(1, Var[116])
+                   }
+               }
+     247 0301  if (room == 9) {
+      48 0308      if (!Bit[215.0]) {
+      44 030D          putActorInRoom(12, 0)
+                   }
+      48 0310      if (ifClassOfIs(271, [24])) {   // 271 "distaff"
+       - 0319          animateActor(11, 3)
+                   }
+               }
+     247 031C  music = 0
+     247 0321  notePlaying = 0
+     247 0326  stopObjectCode()

@@ -1,0 +1,75 @@
+# The dragon's lair
+dobj 466            # the dragon talks about her lost glass ball
+idle 60
+obj 470             # the gold
+idle
+draft straw reverse # back into straw: "My! Aren't we clever today!" (Bobbin learns the note a)
+wait 200
+idle 100
+obj 466             # the dragon
+idle
+draft sleep         # she falls asleep on the straw, snores fire and flees
+wait 300
+idle 100
+checkpoint dragon-gone
+obj 465             # north into the caves (dark, room 65)
+wait 100
+idle 100
+dobj 829            # the darkness
+idle
+draft nightvision   # the caves light up (room 30)
+wait 100
+idle 100
+obj 514             # through the tunnel to the lower ledge ...
+wait 60
+idle 60
+obj 509             # ... and east out of the caves: the pool (room 32)
+wait 100
+idle 100
+checkpoint pool
+obj 538             # down the steps: back into the caves on the lower ledge
+wait 60
+idle 60
+obj 503             # through the tunnel to the long western ledge ...
+wait 40
+idle 40
+obj 508             # ... and west until Bobbin falls: the underground pool (room 31)
+wait 200
+idle 100
+checkpoint underground-pool
+dobj 523            # the pool: learn Reflection
+idle 60
+obj 523
+idle
+draft emptying      # empty it: the dragon's lost Sphere lies at the bottom
+wait 200
+idle 100
+dobj 525            # the Sphere, three times: visions
+idle 60
+dobj 525
+idle 60
+dobj 525
+idle 60
+obj 524             # the dry hole
+idle
+draft emptying reverse  # fill it: the pool is full again
+wait 200
+idle 100
+obj 521             # out past the rock, into the caves
+wait 100
+idle 60
+obj 504             # the tunnel up to the high ledge
+wait 60
+idle 60
+obj 506             # out onto the mountainside (room 33)
+wait 100
+idle 100
+checkpoint steps
+dobj 544            # the twisted steps
+idle 60
+obj 544
+idle
+draft twisting reverse  # untwisted: a bridge
+wait 200
+idle 100
+checkpoint steps-untwisted

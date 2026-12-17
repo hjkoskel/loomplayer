@@ -1,0 +1,90 @@
+# Bishop Mandible's castle and the graveyard
+dobj 641            # the Sphere
+wait 200
+idle 100
+obj 640             # through the door: the battlements (room 44)
+wait 200
+idle 100
+dobj 654            # Mandible: he rips open the graveyard and summons Chaos (room 45)
+wait 300
+idle 100
+checkpoint chaos
+dobj 657            # take the distaff back
+wait 200
+idle 100
+obj 656             # back inside: the beast's cage stands empty
+wait 200
+idle 100
+dobj 641            # the Sphere again ...
+wait 200
+idle 100
+obj 640             # ... and the door: the beast drives Bobbin into the void (room 46)
+wait 300
+idle 100
+checkpoint void
+dobj 685            # hole: the Blacksmiths' plateau (room 34)
+wait 300
+idle 100
+wait 1100           # Rusty's ghost: the dead are taking over the Forge
+idle 100
+obj 587             # Rusty won't let Bobbin leave: walk over to him (he tells his story again) ...
+wait 1300
+idle 100
+obj 587             # (the story stopped Bobbin and cleared the selection)
+idle 20
+draft healing       # ... and heal him
+wait 300
+idle 100
+obj 560             # back into the void
+wait 200
+idle 100
+checkpoint rusty-healed
+obj 685             # close the hole to the Forge
+idle 20
+draft healing
+wait 200
+idle 100
+dobj 684            # hole: the Shepherds' meadow (room 26)
+wait 300
+idle 100
+dobj 464            # the shepherds: Fleece asks Bobbin to end their misery
+wait 600
+idle 100
+obj 464
+idle 20
+draft healing       # healed instead
+wait 600
+idle 100
+checkpoint shepherds-healed
+obj 449             # back into the void
+wait 200
+idle 100
+obj 684             # close the hole to the meadow
+idle 20
+draft healing
+wait 200
+idle 100
+dobj 683            # hole: Crystalgard (room 49)
+wait 300
+idle 100
+dobj 708            # Goodmold: his last words
+wait 600
+idle 100
+obj 705             # back into the void
+wait 200
+idle 100
+obj 683             # close the hole to Crystalgard ...
+idle 20
+draft healing
+wait 200
+idle 100
+obj 686             # ... and the one to the castle
+idle 20
+draft healing
+wait 300
+idle 100
+checkpoint holes-closed
+obj 682             # west out of the void: the Shore of Wonder (room 47); note b
+wait 300
+idle 100
+checkpoint shore-of-wonder

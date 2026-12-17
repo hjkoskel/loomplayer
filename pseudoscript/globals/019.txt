@@ -1,0 +1,22 @@
+// global 19  [0004..0053), 16 instructions
+// started by: global 2, global 4, global 17, global 29, global 48, global 53, global 69, global 79, global 80, global 81, global 83, global 84, global 87, global 91, global 101, global 106, global 109, room 4 object 177 "grave", room 10 local 200, room 20 local 207, room 23 local 212, room 26 local 211, room 35 local 204, room 41 local 204
+
+      42 0004  L0 = 1
+               do {
+     336 0009      verbOps(L0) off
+     336 000E      L0++
+     336 0011  } until (L0 > 8)
+      42 0018  if (difficulty < 2) {
+      42 001F      verbOps(49) off
+      42 0023      verbOps(50) off
+      42 0027      verbOps(51) off
+      42 002B      if (difficulty == 0) {
+      42 0032          verbOps(53) off
+                   }
+               }
+      42 0036  notesSpun = 0
+      42 003B  Var[99] = 0
+      42 0040  Var[90] = setVarRange[4](0, 0, 0, 0)
+      42 0048  draftReady = 0
+      42 004D  Var[100] = 0
+      42 0052  stopObjectCode()

@@ -1,0 +1,104 @@
+// room 68
+// 2 local scripts, 0 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 68 entry  [222F..2274), 13 instructions
+       1 222F  roomOps(11, 9) SO_ROOM_PALETTE()
+       1 2235  roomOps(11, 10) SO_ROOM_PALETTE()
+       1 223B  roomOps(11, 13) SO_ROOM_PALETTE()
+       1 2241  roomOps(11, 15) SO_ROOM_PALETTE()
+       1 2247  roomOps(7, 1) SO_ROOM_PALETTE()
+       1 224D  roomOps(7, 2) SO_ROOM_PALETTE()
+       1 2253  roomOps(7, 5) SO_ROOM_PALETTE()
+       1 2259  roomOps(7, 3) SO_ROOM_PALETTE()
+       1 225F  drawObject(874, 255, 255)
+       1 2266  drawObject(871, 255, 255)
+       1 226D  startScript(200, [])   // 200: this room's local script
+       1 2270  startScript(201, [])   // 201: this room's local script
+       1 2273  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 68 exit  [21FE..222F), 9 instructions
+       1 21FE  roomOps(9, 9) SO_ROOM_PALETTE()
+       1 2204  roomOps(10, 10) SO_ROOM_PALETTE()
+       1 220A  roomOps(13, 13) SO_ROOM_PALETTE()
+       1 2210  roomOps(15, 15) SO_ROOM_PALETTE()
+       1 2216  roomOps(1, 1) SO_ROOM_PALETTE()
+       1 221C  roomOps(2, 2) SO_ROOM_PALETTE()
+       1 2222  roomOps(5, 5) SO_ROOM_PALETTE()
+       1 2228  roomOps(3, 3) SO_ROOM_PALETTE()
+       1 222E  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 68 local 200  [2274..22A4), 10 instructions
+               loop {
+      10 2274      delay(20)
+       9 2278      drawObject(871, 255, 255)
+       9 227F      delay(60)
+       9 2283      drawObject(872, 255, 255)
+       9 228A      delay(20)
+       9 228E      drawObject(873, 255, 255)
+       9 2295      delay(20)
+       9 2299      drawObject(872, 255, 255)
+               }
+       - 22A3  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 68 local 201  [22A4..2384), 50 instructions
+       1 22A4  resourceRoutines.loadCostume(117)
+       1 22A7  setClass(2, [0, 150, 148])
+       1 22B4  actorOps(2) SO_COSTUME(117) SO_ELEVATION(0) SO_INIT_ANIMATION(1)
+       1 22BE  animateActor(2, 250)
+      32 22C1  wait until (Bit[217.12])   // one check a tick
+       1 22C7  L0 = 346
+       1 22CC  L1 = 0
+       1 22D1  putActorInRoom(2, 68)
+       1 22D4  putActor(2, L0, L1)
+       1 22DA  animateActor(2, 3)
+       1 22DD  breakHere()
+               do {
+      12 22DE      L0 -= 4
+      12 22E3      L1 += 2
+      12 22E8      putActor(2, L0, L1)
+      12 22EE      breakHere()
+      12 22EF  } until (L1 >= 24)
+               do {
+       8 22F6      L0 -= 3
+       8 22FB      L1 += 2
+       8 2300      if (L1 == 28) {
+       1 2307          animateActor(2, 7)
+                   }
+       8 230A      putActor(2, L0, L1)
+       8 2310      breakHere()
+       8 2311  } until (L1 >= 40)
+               do {
+       8 2318      L0++
+       8 231B      L1 += 2
+       8 2320      if (L1 == 48) {
+       1 2327          animateActor(2, 8)
+                   }
+       8 232A      putActor(2, L0, L1)
+       8 2330      breakHere()
+       8 2331  } until (L1 >= 56)
+       1 2338  animateActor(2, 6)
+       1 233B  L2 = 1
+               do {
+       7 2340      breakHere()
+       7 2341      L2++
+       7 2344  } until (L2 > 7)
+               do {
+       3 234B      L0 += 1
+       3 2350      L1 -= 3
+       3 2355      putActor(2, L0, L1)
+       3 235B      breakHere()
+       3 235C  } until (L1 <= 47)
+       1 2363  drawObject(875, 255, 255)
+       1 236A  breakHere()
+       1 236B  drawObject(874, 255, 255)
+       1 2372  breakHere()
+       1 2373  drawObject(875, 255, 255)
+       1 237A  breakHere()
+       1 237B  drawObject(876, 255, 255)
+       1 2382  breakHere()
+       1 2383  stopObjectCode()
+

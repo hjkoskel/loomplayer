@@ -1,0 +1,18 @@
+// global 92  [0004..003F), 14 instructions
+// started by: room 44 object 653, room 45 object 656
+// starts: global 32
+
+       1 0004  cutscene([0])
+       1 0009  loadRoom(43)
+       1 000B  setCameraAt(160)
+       1 000E  setClass(1, [0, 151])
+       1 0018  animateActor(1, 249)
+       1 001B  putActorInRoom(1, 43)
+       1 001E  putActor(1, 142, 93)
+       1 0024  startScript(32, [1, 8])
+       1 002D  actorOps(1) SO_PALETTE(9, 9)
+       1 0033  breakHere()
+       1 0034  walkActorTo(1, 170, 108)
+      17 003A  wait.forActor(1)
+       1 003D  endCutscene()
+       1 003E  stopObjectCode()

@@ -1,0 +1,22 @@
+# Loom island, part 4: the dark tent (Straw into Gold)
+exit 312 - 3        # back to the village
+room 3
+idle
+dobj 161            # the tents
+room 5
+idle
+dobj 203            # the dark tent
+room 63
+idle
+dobj 822            # the darkness
+idle
+draft nightvision   # the tent lights up (room 62)
+room 62
+idle 60
+dobj 811            # the spinning wheel: learn Straw into Gold
+idle 30
+obj 810             # the straw
+idle
+draft straw         # with Opening, Dyeing and Straw into Gold used, Bobbin learns the note f
+idle 60
+checkpoint straw

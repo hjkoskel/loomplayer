@@ -1,0 +1,48 @@
+// global 107  [0004..00DF), 41 instructions
+// started by: room 13 object 324
+// starts: global 17, global 200
+
+       - 0004  cutscene([1])
+       - 0009  loadRoom(10)
+       - 000B  setCameraAt(160)
+       - 000E  setClass(284, [24])
+       - 0015  setClass(285, [24])
+       - 001C  setClass(286, [24])
+       - 0023  setClass(294, [152])
+       - 002A  setClass(295, [152])
+       - 0031  setClass(1, [0])
+       - 0038  setClass(296, [24])   // 296 "clam"
+       - 003F  if (!Bit[219.12]) {
+       - 0044      setClass(297, [24])   // 297 "gull"
+       - 004B      setClass(298, [24])   // 298 "gull"
+       - 0052      setClass(299, [24])   // 299 "gull"
+       - 0059      setClass(300, [24])   // 300 "gull"
+               } else {
+       - 0063      setClass(297, [152])   // 297 "gull"
+       - 006A      setClass(298, [152])   // 298 "gull"
+       - 0071      setClass(299, [152])   // 299 "gull"
+       - 0078      setClass(300, [152])   // 300 "gull"
+               }
+       - 007F  animateActor(1, 251)
+       - 0082  putActorInRoom(1, 10)
+       - 0085  putActor(1, 280, 120)
+       - 008B  actorOps(1) SO_COSTUME(18) SO_ELEVATION(0) SO_STEP_DIST(4, 2) SO_INIT_ANIMATION(1) SO_WALK_ANIMATION(2) SO_STAND_ANIMATION(3)
+       - 009C  if (videomode == 4) {
+       - 00A3      actorOps(1) SO_PALETTE(8, 0) SO_PALETTE(7, 15)
+               }
+       - 00AC  breakHere()
+       - 00AD  walkActorTo(1, 280, 100)
+       - 00B3  L0 = 1
+               do {
+       - 00B8      breakHere()
+       - 00B9      L0++
+       - 00BC  } until (L0 > 10)
+       - 00C3  startScript(17, [0, 1])
+       - 00CC  walkActorTo(1, 280, 90)
+       - 00D2  wait.forActor(1)
+       - 00D5  animateActor(1, 246)
+       - 00D8  breakHere()
+       - 00D9  breakHere()
+       - 00DA  endCutscene()
+       - 00DB  chainScript(200, [])   // 200: this room's local script
+       - 00DE  stopObjectCode()

@@ -1,0 +1,23 @@
+# The shore and the shepherds' woods (Invisibility)
+obj 338             # north into the woods
+room 23
+idle 60
+click 40 120        # west: the shepherds stop Bobbin; Invisibility as they appear
+idle 40
+click 20 120
+idle 40
+click 10 110
+wait 200
+idle 100
+checkpoint shepherds
+click 300 120       # walk away: "Not much of a wizard, eh?"
+wait 100
+idle 60
+click 230 124       # back along the lower trail to the shore
+idle 30
+click 300 132
+idle 30
+obj 418
+room 15
+idle 40
+checkpoint shepherds-done

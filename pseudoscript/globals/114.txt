@@ -1,0 +1,31 @@
+// global 114  [0004..008A), 25 instructions
+// started by: global 44, global 106, room 2 entry
+
+       2 0004  resourceRoutines.loadCostume(5)
+       2 0007  setClass(11, [0, 148, 150])
+       2 0014  actorOps(11) SO_COSTUME(5) SO_ELEVATION(0)
+       2 001C  animateActor(11, 250)
+       2 001F  L5 = setVarRange[5](121, 280, 309, 35, 170)
+       2 002D  L10 = setVarRange[5](61, 63, 28, 60, 22)
+       2 0036  L0 = 5
+       2 003B  L4 = 1
+               do {
+      12 0040      breakHere()
+      12 0041      L4++
+      12 0044  } until (L4 > 6)
+               loop {
+     247 004B      L1 = getRandomNr(4)
+     247 004F      if (L0 == L1) continue
+     199 0056      L0 = L1
+     199 005B      L2 = Local[5 + L0]
+     199 0062      L3 = Local[10 + L0]
+     199 0069      putActorInRoom(11, room)
+     199 006D      putActor(11, L2, L3)
+     199 0073      animateActor(11, 6)
+     199 0076      L4 = 1
+                   do {
+    2371 007B          breakHere()
+    2369 007C          L4++
+    2369 007F      } until (L4 > 12)
+               }
+       - 0089  stopObjectCode()

@@ -1,0 +1,13 @@
+// global 3  [0004..0025), 9 instructions
+// cutscene end (VAR_CUTSCENE_END_SCRIPT)
+// starts: global 18
+
+     142 0004  if (L0 == 1 && Bit[214.1]) {
+      19 0010      startScript(18, [2])
+               }
+     142 0016  cursorCommand.cursorSoftOn()
+     142 0018  cursorCommand.userputSoftOn()
+     142 001A  freezeScripts(0)
+     142 001C  actorFollowCamera(ego)
+     142 001F  inCutscene = 0
+     142 0024  stopObjectCode()

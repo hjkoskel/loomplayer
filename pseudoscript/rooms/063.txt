@@ -1,0 +1,117 @@
+// room 63: gold, darkness, darkness
+// 2 local scripts, 4 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 63 entry  [0D6D..0DDE), 16 instructions
+// starts: global 16, global 17, global 32
+       1 0D6D  startScript(16, [16])
+       1 0D73  startScript(17, [0])
+       1 0D79  if (Var[171]) {
+       - 0D7E      startScript(32, [1, 0])
+       - 0D87      actorOps(1) SO_PALETTE(9, 9)
+               }
+       1 0D8D  if (Bit[214.1]) {
+       1 0D92      resourceRoutines.loadRoom(62)
+       1 0D95      resourceRoutines.loadScript(48)
+       1 0D98      setClass(2, [0, 150, 148])
+       1 0DA5      actorOps(2) SO_COSTUME(4) SO_ELEVATION(0) SO_PALETTE(11, 14) SO_PALETTE(3, 12) SO_PALETTE(9, 6)
+       1 0DB6      animateActor(2, 250)
+       1 0DB9      setClass(3, [0, 150, 148])
+       1 0DC6      actorOps(3) SO_COSTUME(4) SO_ELEVATION(0) SO_PALETTE(11, 14) SO_PALETTE(3, 12) SO_PALETTE(9, 6)
+       1 0DD7      animateActor(3, 250)
+               }
+       1 0DDA  startScript(200, [])   // 200: this room's local script
+       1 0DDD  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 63 exit  [0D66..0D6D), 2 instructions
+// starts: global 33
+       1 0D66  startScript(33, [1])
+       1 0D6C  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 63 local 200  [0DDE..0E20), 14 instructions
+// starts: global 32, global 33
+       1 0DDE  breakHere()
+       1 0DDF  L0 = getActorWalkBox(ego)
+               loop {
+     150 0DE4      breakHere()
+     149 0DE5      L1 = getActorWalkBox(ego)
+     149 0DEA      if (L1 == L0) continue
+       2 0DF1      L0 = L1
+       2 0DF6      if (ego == 1) {
+       2 0DFD          if (L0 == 0) {
+       - 0E04              startScript(33, [1])
+                       } else {
+       2 0E0D              startScript(32, [1, 0])
+       2 0E16              actorOps(1) SO_PALETTE(9, 9)
+                       }
+                   }
+               }
+       - 0E1F  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 63 local 201  [0E20..0E3A), 2 instructions
+       1 0E20  print(1) center text("I can't see a thing.")
+       1 0E39  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 63 object 820  [0016..001F), 2 instructions
+// at 64,16 size 56x72
+
+             on verb 56 reached (after walking there):
+       - 0016      loadRoomWithEgo(203, 5, 402, 89)
+       - 001E      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 63 object 821 "gold"  [0020..008E), 7 instructions
+// at 128,88 size 40x24
+// starts: global 41
+
+             on verb 57 icon (sets iconImage):
+       - 0020      iconImage = 825
+       - 0025      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       - 0026      print(1) center text("People ought to clean up\xFF<1>after themselves.")
+       - 0056      stopObjectCode()
+
+             on verb 86 any other draft (tried last):
+       - 0057      startScript(41, [4, 156, 100, 100])   // 41: a draft that does nothing here: the puff over the object
+       - 0066      print(1) center text("That draft won't work on the gold.")
+       - 008D      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 63 object 822 "darkness"  [0024..0032), 6 instructions
+// at 0,0 size 56x144
+// starts: global 48
+
+             on verb 57 icon (sets iconImage):
+       1 0024      iconImage = 824
+       1 0029      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       1 002A      startScript(201, [])   // 201: this room's local script
+       1 002D      stopObjectCode()
+
+             on verb 64 draft nightvision:
+       1 002E      startScript(48, [])
+       - 0031      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 63 object 823 "darkness"  [0024..0032), 6 instructions
+// at 216,0 size 104x144
+// starts: global 48
+
+             on verb 57 icon (sets iconImage):
+      29 0024      iconImage = 824
+      29 0029      stopObjectCode()
+
+             on verb 54 examine (double-click, or the icon):
+       - 002A      startScript(201, [])   // 201: this room's local script
+       - 002D      stopObjectCode()
+
+             on verb 64 draft nightvision:
+       - 002E      startScript(48, [])
+       - 0031      stopObjectCode()
+

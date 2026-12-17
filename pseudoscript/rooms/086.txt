@@ -1,0 +1,113 @@
+// room 86
+// 3 local scripts, 0 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 86 entry  [5422..5452), 13 instructions
+       3 5422  resourceRoutines.loadCostume(4)
+       3 5425  setState(919, 0)
+       3 5429  setState(920, 0)
+       3 542D  setState(921, 0)
+       3 5431  setState(922, 0)
+       3 5435  setState(923, 0)
+       3 5439  setState(924, 0)
+       3 543D  setState(925, 0)
+       3 5441  setState(926, 0)
+       3 5445  setState(927, 0)
+       3 5449  setState(928, 0)
+       3 544D  setState(929, 0)
+       3 5451  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 86 exit  [5421..5422), 1 instructions
+       3 5421  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 86 local 200  [5452..547A), 12 instructions
+       3 5452  L0 = 1
+               do {
+      36 5457      breakHere()
+      36 5458      L0++
+      36 545B  } until (L0 > 12)
+       3 5462  animateActor(2, 14)
+       3 5465  L0 = 1
+               do {
+      18 546A      breakHere()
+      18 546B      L0++
+      18 546E  } until (L0 > 6)
+       3 5475  putActorInRoom(2, 0)
+       3 5478  breakHere()
+       3 5479  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 86 local 201  [547A..557E), 56 instructions
+// starts: global 23, global 28, global 30
+       1 547A  drawObject(922, 255, 255)
+       1 5481  drawObject(923, 255, 255)
+       1 5488  breakHere()
+               do {
+      18 5489      breakHere()
+      18 548A      result = isScriptRunning(200)   // 200: this room's local script
+      18 548E  } until (!result)
+               do {
+      15 5493      breakHere()
+      15 5494      result = isScriptRunning(40)   // 40: music L0 (unless off)
+      15 5498  } until (!result)
+       1 549D  drawObject(924, 255, 255)
+       1 54A4  breakHere()
+       1 54A5  drawObject(925, 255, 255)
+       1 54AC  breakHere()
+       1 54AD  drawObject(924, 255, 255)
+       1 54B4  breakHere()
+       1 54B5  drawObject(923, 255, 255)
+       1 54BC  breakHere()
+       1 54BD  startScript(28, [])   // 28: forget the notes spun
+       1 54C0  startScript(23, [15])   // 23: unpack draft L0: draftNotes[0..3] (1..8), spunVerbs, draftKnown, draftReversible
+       1 54C6  actorOps(2) SO_COSTUME(155) SO_ELEVATION(0)
+       1 54CE  putActorInRoom(2, 86)
+       1 54D1  putActor(2, 160, 72)
+       1 54D7  animateActor(2, 6)
+       1 54DA  L1 = draftNotes[0]
+       1 54E1  startScript(30, [L1])
+      10 54E7  wait until (!notePlaying)   // one check a tick
+       1 54ED  actorOps(2) SO_PALETTE(15, 11) SO_PALETTE(11, 10) SO_PALETTE(3, 2) SO_PALETTE(9, 2)
+       1 54FC  animateActor(2, 6)
+       1 54FF  L1 = draftNotes[1]
+       1 5506  startScript(30, [L1])
+      10 550C  wait until (!notePlaying)   // one check a tick
+       1 5512  actorOps(2) SO_PALETTE(11, 9) SO_PALETTE(3, 1) SO_PALETTE(9, 1)
+       1 551E  animateActor(2, 6)
+       1 5521  L1 = draftNotes[2]
+       1 5528  startScript(30, [L1])
+      10 552E  wait until (!notePlaying)   // one check a tick
+       1 5534  actorOps(2) SO_PALETTE(15, 14) SO_PALETTE(11, 12) SO_PALETTE(3, 4) SO_PALETTE(9, 4)
+       1 5543  animateActor(2, 6)
+       1 5546  L1 = draftNotes[3]
+       1 554D  startScript(30, [L1])
+      10 5553  wait until (!notePlaying)   // one check a tick
+       1 5559  putActorInRoom(2, 0)
+       1 555C  breakHere()
+       1 555D  drawObject(924, 255, 255)
+       1 5564  breakHere()
+       1 5565  drawObject(925, 255, 255)
+       1 556C  breakHere()
+       1 556D  drawObject(924, 255, 255)
+       1 5574  breakHere()
+       1 5575  drawObject(923, 255, 255)
+       1 557C  breakHere()
+       1 557D  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 86 local 202  [557E..559D), 11 instructions
+               loop {
+       9 557E      drawObject(927, 255, 255)
+       9 5585      breakHere()
+       9 5586      breakHere()
+       9 5587      drawObject(928, 255, 255)
+       9 558E      breakHere()
+       8 558F      breakHere()
+       8 5590      drawObject(929, 255, 255)
+       8 5597      breakHere()
+       8 5598      breakHere()
+               }
+       - 559C  stopObjectCode()
+

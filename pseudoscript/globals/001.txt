@@ -1,0 +1,87 @@
+// global 1  [0004..024C), 79 instructions
+// boot: messages, keys, costumes, sounds; then the title room
+// starts: global 6, global 44
+
+       1 0004  roomOps(0, 144) SO_ROOM_SCREEN()
+       1 000A  cursorCommand.cursorImage(1, 1)
+       1 000E  cursorCommand.cursorHotspot(1, 0, 0)
+       1 0013  cursorCommand.cursorSet(1)
+       1 0016  charinc = 5
+       1 001B  timer_next = 6
+       1 0020  cursorCommand.charsetSet(0)
+       1 0023  stringOps.load(4, "Game paused. Press SPACEBAR to continue.")
+       1 004F  stringOps.load(1, "Insert disk %c and press ENTER to continue.")
+       1 007E  stringOps.load(2, "Unable to find %02d.LFL, (%c%d). Press ENTER.")
+       1 00AF  stringOps.load(3, "ERROR: Insert disk %c, (%c%d). Press ENTER.")
+       1 00DE  stringOps.load(5, "Are you sure you want to restart? (Y or N)Y")
+       1 010D  stringOps.load(6, "Are you sure you want to quit? (Y or N)Y")
+       1 0139  cutsceneexit_key = 27
+       1 013E  restart_key = 322
+       1 0143  pause_key = 32
+       1 0148  num_actor = 99
+       1 014D  Var[170] = 1
+       1 0152  difficulty = 1
+       1 0157  soundMode = 0
+       1 015C  loadRoom(69)
+       1 015E  setCameraAt(160)
+     158 0161  wait until (Bit[214.10])   // one check a tick
+       1 0167  verb_script = 5
+       1 016C  entry_script2 = 14
+       1 0171  exit_script = 15
+       1 0176  cutscene_start_script = 2
+       1 017B  cutscene_end_script = 3
+       1 0180  ego = 1
+       1 0185  Var[119] = 1
+       1 018A  Var[120] = 2
+       1 018F  Var[121] = 3
+       1 0194  Var[213] = 307
+       1 0199  Var[197] = 444
+       1 019E  Bit[216.5] = 1
+       1 01A3  Bit[216.8] = 1
+       1 01A8  Bit[216.9] = 1
+       1 01AD  Bit[216.2] = 1
+       1 01B2  resourceRoutines.lockCostume(1)
+       1 01B5  resourceRoutines.loadCostume(1)
+       1 01B8  resourceRoutines.lockCostume(2)
+       1 01BB  resourceRoutines.loadCostume(2)
+       1 01BE  resourceRoutines.lockCostume(3)
+       1 01C1  resourceRoutines.loadCostume(3)
+       1 01C4  resourceRoutines.lockCostume(4)
+       1 01C7  resourceRoutines.loadCostume(4)
+       1 01CA  if (soundcard == 4) {
+       - 01D1      L1 = 33
+                   do {
+       - 01D6          resourceRoutines.lockSound(L1)
+       - 01DA          resourceRoutines.loadSound(L1)
+       - 01DE          L1++
+       - 01E1      } until (L1 > 40)
+               } else {
+       1 01EB      L1 = 1
+                   do {
+       8 01F0          resourceRoutines.lockSound(L1)
+       8 01F4          resourceRoutines.loadSound(L1)
+       8 01F8          L1++
+       8 01FB      } until (L1 > 8)
+               }
+       1 0202  L1 = 2
+               do {
+      41 0207      resourceRoutines.lockScript(L1)
+      41 020B      resourceRoutines.loadScript(L1)
+      41 020F      L1++
+      41 0212  } until (L1 > 42)
+       1 0219  inCutscene = 1
+       1 021E  startScript(44, [])
+               do {
+     764 0221      breakHere()
+     764 0222      result = isScriptRunning(44)
+     764 0226  } until (!result)
+       1 022B  endOverride()
+       1 022D  freezeScripts(0)
+       1 022F  actorFollowCamera(ego)
+       1 0232  spinning = 0
+       1 0237  clickCount = 0
+       1 023C  inCutscene = 0
+       1 0241  cursorCommand.cursorOn()
+       1 0243  cursorCommand.userputOn()
+       1 0245  chainScript(6, [0])   // 6: clicks in the room: runs for ever, one pass a tick; select, walk to, double-click
+       - 024B  stopObjectCode()

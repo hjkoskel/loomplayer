@@ -1,0 +1,38 @@
+// global 26  [0004..00E1), 31 instructions
+// cast the spun draft on selectedObj: verbs 85, its own, 86
+// started by: global 22
+// starts: global 7, global 28, global 36
+
+      31 0004  if (!draftKnown) {
+       - 0009      startScript(28, [])   // 28: forget the notes spun
+       - 000C      wait until (!notePlaying)   // one check a tick
+       - 0012      draftReady = 0
+       - 0017      wait until (!spinning)   // one check a tick
+       - 001D      print(ego) center at(160, msgY) text("I don't think I spun that quite right.")
+       - 004E      stopScript(0)
+               }
+      31 0050  L3 = spunVerbs
+      31 0055  if (L1) {
+       7 005A      L3 &= -256
+       7 005F      L3 /= 256
+               } else {
+      24 0067      L3 &= 255
+               }
+      31 006C  draftHandled = 0
+      31 0071  startScript(7, [selectedObj, 85])   // 7: run object L0's verb L1 (if near enough)
+      31 007A  if (!draftHandled) {
+      31 007F      startScript(7, [selectedObj, L3])   // 7: run object L0's verb L1 (if near enough)
+      31 0088      if (!draftHandled) {
+       - 008D          startScript(7, [selectedObj, 86])   // 7: run object L0's verb L1 (if near enough)
+                   }
+               }
+      31 0096  if (difficulty < 2) {
+      31 009D      startScript(36, [])
+               }
+      31 00A0  if (!draftHandled) {
+       - 00A5      wait until (!notePlaying)   // one check a tick
+       - 00AB      draftReady = 0
+       - 00B0      wait until (!spinning)   // one check a tick
+       - 00B6      print(ego) center at(160, msgY) text("That didn't do anything useful.")
+               }
+      31 00E0  stopObjectCode()

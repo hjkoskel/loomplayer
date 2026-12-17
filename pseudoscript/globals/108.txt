@@ -1,0 +1,108 @@
+// global 108  [0004..04BA), 98 instructions
+// started by: room 22 object 405 "chalice"
+// starts: global 213
+
+       - 0004  cutscene([1])
+       - 0009  Bit[219.9] = 1
+       - 000E  beginOverride()
+       - 0010  goto L_0495
+       - 0013  print(1) center at(160, msgY) text("Nice! Never seen glass sparkle like this.")
+       - 0046  wait.forMessage()
+       - 0048  breakHere()
+       - 0049  startScript(213, [])   // 213: this room's local script
+       - 004C  walkActorTo(6, 300, 128)
+       - 0052  L0 = 1
+               do {
+       - 0057      breakHere()
+       - 0058      L0++
+       - 005B  } until (L0 > 8)
+       - 0062  print(6) center at(160, 152) text("It is not glass, Weaver Threadbare.")
+       - 008F  wait.forActor(6)
+       - 0092  if (have_msg) {
+       - 0097      animateActor(6, 4)
+               }
+       - 009A  wait.forMessage()
+       - 009C  breakHere()
+       - 009D  if (Bit[219.4]) {
+       - 00A2      print(6) center text("The chalice you've so irreverently filled\xFF<1>was carved from a diamond crystal.")
+               } else {
+       - 00F7      print(6) center text("This chalice was carved from a\xFF<1>single crystal of diamond.")
+               }
+       - 0136  wait.forMessage()
+       - 0138  breakHere()
+       - 0139  print(1) center text("Impressive!")
+       - 0149  wait.forMessage()
+       - 014B  breakHere()
+       - 014C  print(1) center text("But I thought you were Glassmakers.")
+       - 0174  wait.forMessage()
+       - 0176  breakHere()
+       - 0177  loadRoom(56)
+       - 0179  setCameraAt(160)
+       - 017C  drawObject(780, 255, 255)
+       - 0183  drawObject(783, 255, 255)
+       - 018A  breakHere()
+       - 018B  print(255) at(160, 32) color(139) text("Indeed. Behold the\xFF<1>Chromax Conundrum!\xFF<1>\xFF<1>It was wrought by\xFF<1>the hand of our\xFF<1>founding member,\xFF<1>Luscent Bottleblow,\xFF<1>whose works once\xFF<1>filled a museum.")
+       - 022D  wait.forMessage()
+       - 022F  breakHere()
+       - 0230  drawObject(784, 255, 255)
+       - 0237  breakHere()
+       - 0238  drawObject(785, 255, 255)
+       - 023F  breakHere()
+       - 0240  drawObject(784, 255, 255)
+       - 0247  breakHere()
+       - 0248  drawObject(783, 255, 255)
+       - 024F  breakHere()
+       - 0250  print(255) at(152, 24) text("Three centuries ago,\xFF<1>our fair city was\xFF<1>plundered by a dragon.\xFF<1>\xFF<1>The greedy beast emptied\xFF<1>our museum and treasury.\xFF<1>\xFF<1>Even Bottleblow's great\xFF<1>masterpiece, the First\xFF<1>Scrying Sphere, was lost.")
+       - 031C  wait.forMessage()
+       - 031E  breakHere()
+       - 031F  drawObject(784, 255, 255)
+       - 0326  breakHere()
+       - 0327  drawObject(785, 255, 255)
+       - 032E  breakHere()
+       - 032F  drawObject(784, 255, 255)
+       - 0336  breakHere()
+       - 0337  drawObject(783, 255, 255)
+       - 033E  breakHere()
+       - 033F  drawObject(781, 255, 255)
+       - 0346  breakHere()
+       - 0347  drawObject(782, 255, 255)
+       - 034E  breakHere()
+       - 034F  print(255) at(160, 24) text("Fortunately, the\xFF<1>Conundrum was on\xFF<1>loan to the Guild of\xFF<1>Vintners at the time.\xFF<1>\xFF<1>It is our only\xFF<1>remaining example\xFF<1>of Bottleblow's\xFF<1>transcendent genius.")
+       - 03F3  drawObject(784, 255, 255)
+       - 03FA  breakHere()
+       - 03FB  drawObject(785, 255, 255)
+       - 0402  breakHere()
+       - 0403  drawObject(784, 255, 255)
+       - 040A  breakHere()
+       - 040B  drawObject(783, 255, 255)
+       - 0412  breakHere()
+       - 0413  wait.forMessage()
+       - 0415  breakHere()
+       - 0416  loadRoom(22)
+       - 0418  setCameraAt(160)
+       - 041B  breakHere()
+       - 041C  print(1) center at(160, 152) text("But why is it made of diamond\xFF<1>instead of glass?")
+       - 0456  wait.forMessage()
+       - 0458  breakHere()
+       - 0459  print(6) center text("We don't know.")
+       - 046C  wait.forMessage()
+       - 046E  breakHere()
+       - 046F  walkActorTo(6, 332, 128)
+       - 0475  breakHere()
+       - 0476  print(6) center text("That's the Conundrum.")
+       - 0490  wait.forActor(6)
+       - 0493  wait.forMessage()
+               L_0495:
+       - 0495  putActorInRoom(6, 0)
+       - 0498  if (override) {
+       - 049D      animateActor(1, 249)
+       - 04A0      if (room != 22) {
+       - 04A7          loadRoom(22)
+       - 04A9          setCameraAt(160)
+                   }
+       - 04AC      breakHere()
+               }
+       - 04AD  print(1) center at(160, msgY) text("")
+       - 04B7  breakHere()
+       - 04B8  endCutscene()
+       - 04B9  stopObjectCode()

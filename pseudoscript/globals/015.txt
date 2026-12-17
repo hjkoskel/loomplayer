@@ -1,0 +1,12 @@
+// global 15  [0004..0024), 8 instructions
+// room exit, after the room's own (VAR_EXIT_SCRIPT2)
+// starts: global 8, global 28
+
+     178 0004  Var[174] = 0
+     178 0009  Bit[215.9] = 0
+     178 000E  stopScript(42)
+     178 0010  selectedObj = 0
+     178 0015  startScript(8, [0])   // 8: show object L0's icon (0: none)
+     178 001B  startScript(28, [])   // 28: forget the notes spun
+     178 001E  lastRoom = room
+     178 0023  stopObjectCode()

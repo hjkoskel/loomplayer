@@ -1,0 +1,398 @@
+// room 30
+// 1 local scripts, 16 objects with code
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 entry  [5D37..5DD1), 29 instructions
+// starts: global 16, global 17, global 39
+       3 5D37  if (lastRoom == 33) {
+       - 5D3E      lights(8, 0, 0)
+       3 5D45  } else if (ifClassOfIs(829, [24])) {   // 829 "darkness"
+       - 5D4E      lights(8, 0, 0)
+               } else {
+       3 5D55      lights(12, 0, 0)
+               }
+       3 5D59  startScript(16, [120])
+       3 5D5F  startScript(17, [1])
+       3 5D65  drawObject(520, 255, 255)
+       3 5D6C  resourceRoutines.loadCostume(100)
+       3 5D6F  resourceRoutines.loadCostume(98)
+       3 5D72  setClass(3, [0, 150, 148])
+       3 5D7F  actorOps(3) SO_COSTUME(98) SO_ELEVATION(0) SO_PALETTE(5, 1)
+       3 5D8A  animateActor(3, 250)
+       3 5D8D  putActorInRoom(3, 30)
+       3 5D90  putActor(3, 404, 22)
+       3 5D96  animateActor(3, 6)
+       3 5D99  setClass(4, [0, 150, 148])
+       3 5DA6  actorOps(4) SO_COSTUME(98) SO_ELEVATION(0)
+       3 5DAE  animateActor(4, 250)
+       3 5DB1  putActorInRoom(4, 30)
+       3 5DB4  putActor(4, 549, 30)
+       3 5DBA  animateActor(4, 7)
+       3 5DBD  startScript(200, [])   // 200: this room's local script
+       3 5DC0  if (!Bit[220.14]) {
+       1 5DC5      startScript[freezeRes](39, [28])
+       1 5DCB      Bit[220.14] = 1
+               }
+       3 5DD0  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 exit  [5D32..5D37), 2 instructions
+       3 5D32  lights(11, 0, 0)
+       3 5D36  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 local 200  [5DD1..60DA), 123 instructions
+       3 5DD1  breakHere()
+       3 5DD2  L0 = getActorWalkBox(1)
+               loop {
+    1175 5DD6      breakHere()
+    1172 5DD7      L1 = getActorWalkBox(1)
+    1172 5DDB      if ((!(L1 != 41 && L1 != 42 && L1 != 29)) || L1 == 30) {
+     226 5E00          if (talk_actor == 1) {
+       - 5E07              animateActor(1, 255)
+                       }
+                   } else {
+     946 5E0D          if (!(L1 > 13 && L1 < 20)) goto L_5E31
+                   }
+     226 5E1B      msgY = 120
+     226 5E20      result = getActorY(1)
+     226 5E25      if (result >= 104) {
+     192 5E2C          msgY = 48
+                   }
+               L_5E31:
+    1172 5E31      if (L1 == L0) continue
+      29 5E38      L0 = L1
+      29 5E3D      if (L0 == 0) {
+       - 5E44          drawObject(519, 255, 255)
+      29 5E4E      } else if (L0 == 1) {
+       - 5E55          drawObject(520, 255, 255)
+      29 5E5F      } else if (L0 == 45) {
+       1 5E66          if (ifClassOfIs(829, [152])) {   // 829 "darkness"
+       1 5E6F              lights(12, 0, 0)
+                       }
+      28 5E76      } else if (L0 == 51) {
+       1 5E7D          lights(8, 0, 0)
+                   }
+      29 5E84      if (L0 >= 0 && L0 <= 13) {
+       5 5E92          setClass(507, [24])
+       5 5E99          setClass(513, [152])
+       5 5EA0          setClass(515, [152])
+       5 5EA7          setClass(503, [152])
+       5 5EAE          setClass(511, [24])
+       5 5EB5          setClass(512, [24])
+       5 5EBC          setClass(514, [24])
+       5 5EC3          setClass(510, [152])
+       5 5ECA          setClass(517, [152])
+       5 5ED1          setClass(518, [152])
+                   }
+      29 5ED8      if (L0 >= 14 && L0 <= 19) {
+       - 5EE6          setClass(507, [152])
+       - 5EED          setClass(511, [152])
+       - 5EF4          setClass(512, [152])
+       - 5EFB          setClass(514, [152])
+       - 5F02          setClass(516, [152])
+       - 5F09          setClass(504, [152])
+       - 5F10          setClass(505, [152])
+       - 5F17          setClass(503, [152])
+       - 5F1E          setClass(513, [24])
+       - 5F25          setClass(515, [24])
+       - 5F2C          setClass(510, [152])
+       - 5F33          setClass(517, [152])
+       - 5F3A          setClass(518, [152])
+                   }
+      29 5F41      if (L0 >= 20 && L0 <= 25) {
+       6 5F4F          setClass(507, [152])
+       6 5F56          setClass(511, [152])
+       6 5F5D          setClass(512, [152])
+       6 5F64          setClass(513, [152])
+       6 5F6B          setClass(514, [152])
+       6 5F72          setClass(515, [24])
+       6 5F79          setClass(510, [152])
+       6 5F80          setClass(517, [152])
+       6 5F87          setClass(518, [152])
+                   }
+      29 5F8E      if (L0 >= 29 && L0 <= 37) {
+       6 5F9C          setBoxFlags(49, 6)
+       6 5F9F          setClass(507, [152])
+       6 5FA6          setClass(514, [152])
+       6 5FAD          setClass(515, [152])
+       6 5FB4          setClass(511, [152])
+       6 5FBB          setClass(513, [152])
+       6 5FC2          setClass(516, [152])
+       6 5FC9          setClass(505, [152])
+       6 5FD0          setClass(503, [24])
+       6 5FD7          setClass(510, [24])
+       6 5FDE          setClass(517, [152])
+       6 5FE5          setClass(518, [152])
+                   }
+      29 5FEC      if (L0 >= 38 && L0 <= 40) {
+       3 5FFA          setBoxFlags(49, 5)
+       3 5FFD          setClass(507, [152])
+       3 6004          setClass(503, [152])
+       3 600B          setClass(504, [152])
+       3 6012          setClass(505, [152])
+       3 6019          setClass(516, [24])
+       3 6020          setClass(510, [152])
+       3 6027          setClass(517, [152])
+       3 602E          setClass(518, [152])
+                   }
+      29 6035      if (L0 >= 41 && L0 <= 43) {
+       2 6043          setClass(507, [152])
+       2 604A          setClass(516, [152])
+       2 6051          setClass(503, [152])
+       2 6058          setClass(505, [152])
+       2 605F          setClass(504, [24])
+       2 6066          setClass(510, [152])
+       2 606D          setClass(517, [24])
+       2 6074          setClass(518, [24])
+                   }
+      29 607B      if (L0 >= 44 && L0 <= 45) {
+       2 6089          setClass(507, [152])
+       2 6090          setClass(516, [152])
+       2 6097          setClass(503, [152])
+       2 609E          setClass(504, [152])
+       2 60A5          setClass(514, [152])
+       2 60AC          setClass(511, [152])
+       2 60B3          setClass(513, [152])
+       2 60BA          setClass(505, [24])
+       2 60C1          setClass(510, [152])
+       2 60C8          setClass(517, [152])
+       2 60CF          setClass(518, [152])
+                   }
+               }
+       - 60D9  stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 object 503  [0016..0036), 10 instructions
+// at 344,40 size 24x24
+
+             on verb 56 reached (after walking there):
+       1 0016      cutscene([])
+       1 0018      lights(8, 0, 0)
+       1 001C      putActorAtObject(1, 516)
+       1 0020      animateActor(1, 250)
+       1 0023      delay(60)
+       1 0027      lights(12, 0, 0)
+       1 002B      walkActorTo(1, 312, 48)
+      26 0031      wait.forActor(1)
+       1 0034      endCutscene()
+       1 0035      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 object 504  [0016..0036), 10 instructions
+// at 288,72 size 32x24
+
+             on verb 56 reached (after walking there):
+       1 0016      cutscene([])
+       1 0018      lights(8, 0, 0)
+       1 001C      putActorAtObject(1, 505)
+       1 0020      animateActor(1, 250)
+       1 0023      delay(60)
+       1 0027      lights(12, 0, 0)
+       1 002B      walkActorTo(1, 326, 31)
+      12 0031      wait.forActor(1)
+       1 0034      endCutscene()
+       1 0035      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 object 505  [0016..0033), 9 instructions
+// at 304,8 size 24x24
+
+             on verb 56 reached (after walking there):
+       - 0016      cutscene([])
+       - 0018      lights(8, 0, 0)
+       - 001C      putActorAtObject(1, 504)
+       - 0020      delay(60)
+       - 0024      lights(12, 0, 0)
+       - 0028      walkActorTo(1, 292, 101)
+       - 002E      wait.forActor(1)
+       - 0031      endCutscene()
+       - 0032      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 object 506  [0019..0065), 9 instructions
+// at 416,8 size 24x24
+
+             on verb 55 clicked (before walking there):
+       1 0019      L0 = getActorWalkBox(1)
+       1 001D      if (L0 != 44 && L0 != 45 && L0 != 51) {
+       - 0032          clickHandled = 1
+       - 0037          print(1) center at(160, msgY) text("Can't get there from here.")
+                   }
+       1 005B      stopObjectCode()
+
+             on verb 56 reached (after walking there):
+       1 005C      loadRoomWithEgo(542, 33, 34, 46)   // 542 "cave"
+       - 0064      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 object 507  [0016..001A), 2 instructions
+// at 544,8 size 24x32
+// starts: global 77
+
+             on verb 56 reached (after walking there):
+       - 0016      startScript(77, [])
+       - 0019      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 object 508  [0016..001A), 2 instructions
+// at 0,0 size 88x144
+// starts: global 82
+
+             on verb 56 reached (after walking there):
+       1 0016      startScript(82, [])
+       - 0019      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 object 509  [0016..001A), 2 instructions
+// at 936,0 size 24x144
+// starts: global 79
+
+             on verb 56 reached (after walking there):
+       1 0016      startScript(79, [])
+       - 0019      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 object 510  [0016..001A), 2 instructions
+// at 456,128 size 72x16
+// starts: global 80
+
+             on verb 56 reached (after walking there):
+       - 0016      startScript(80, [])
+       - 0019      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 object 511  [0016..0058), 19 instructions
+// at 488,40 size 16x32
+
+             on verb 56 reached (after walking there):
+       - 0016      cutscene([])
+       - 0018      lights(8, 0, 0)
+       - 001C      L0 = getRandomNr(1)
+       - 0020      if (!L0) {
+       - 0025          putActorAtObject(1, 512)
+       - 0029          delay(60)
+       - 002D          lights(12, 0, 0)
+       - 0031          walkActorTo(1, 678, 38)
+       - 0037          wait.forActor(1)
+       - 003A          animateActor(1, 250)
+       - 003D          breakHere()
+                   } else {
+       - 0041          putActorAtObject(1, 513)
+       - 0045          delay(60)
+       - 0049          lights(12, 0, 0)
+       - 004D          walkActorTo(1, 549, 121)
+       - 0053          wait.forActor(1)
+                   }
+       - 0056      endCutscene()
+       - 0057      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 object 512  [0016..0051), 16 instructions
+// at 664,16 size 24x24
+
+             on verb 56 reached (after walking there):
+       - 0016      cutscene([])
+       - 0018      lights(8, 0, 0)
+       - 001C      L0 = getRandomNr(1)
+       - 0020      if (!L0) {
+       - 0025          putActorAtObject(1, 511)
+       - 0029          delay(60)
+       - 002D          lights(12, 0, 0)
+       - 0031          walkActorTo(1, 496, 70)
+                   } else {
+       - 003A          putActorAtObject(1, 513)
+       - 003E          delay(60)
+       - 0042          lights(12, 0, 0)
+       - 0046          walkActorTo(1, 549, 121)
+                   }
+       - 004C      wait.forActor(1)
+       - 004F      endCutscene()
+       - 0050      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 object 513  [0016..0051), 16 instructions
+// at 536,96 size 24x24
+
+             on verb 56 reached (after walking there):
+       - 0016      cutscene([])
+       - 0018      lights(8, 0, 0)
+       - 001C      L0 = getRandomNr(1)
+       - 0020      if (!L0) {
+       - 0025          putActorAtObject(1, 511)
+       - 0029          delay(60)
+       - 002D          lights(12, 0, 0)
+       - 0031          walkActorTo(1, 496, 70)
+                   } else {
+       - 003A          putActorAtObject(1, 512)
+       - 003E          delay(60)
+       - 0042          lights(12, 0, 0)
+       - 0046          walkActorTo(1, 678, 38)
+                   }
+       - 004C      wait.forActor(1)
+       - 004F      endCutscene()
+       - 0050      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 object 514  [0016..0033), 9 instructions
+// at 536,48 size 24x24
+
+             on verb 56 reached (after walking there):
+       1 0016      cutscene([])
+       1 0018      lights(8, 0, 0)
+       1 001C      putActorAtObject(1, 515)
+       1 0020      delay(60)
+       1 0024      lights(12, 0, 0)
+       1 0028      walkActorTo(1, 628, 93)
+      12 002E      wait.forActor(1)
+       1 0031      endCutscene()
+       1 0032      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 object 515  [0016..0033), 9 instructions
+// at 616,72 size 16x24
+
+             on verb 56 reached (after walking there):
+       - 0016      cutscene([])
+       - 0018      lights(8, 0, 0)
+       - 001C      putActorAtObject(1, 514)
+       - 0020      delay(60)
+       - 0024      lights(12, 0, 0)
+       - 0028      walkActorTo(1, 541, 75)
+       - 002E      wait.forActor(1)
+       - 0031      endCutscene()
+       - 0032      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 object 516  [0016..0033), 9 instructions
+// at 304,32 size 24x16
+
+             on verb 56 reached (after walking there):
+       - 0016      cutscene([])
+       - 0018      lights(8, 0, 0)
+       - 001C      putActorAtObject(1, 503)
+       - 0020      delay(60)
+       - 0024      lights(12, 0, 0)
+       - 0028      walkActorTo(1, 357, 71)
+       - 002E      wait.forActor(1)
+       - 0031      endCutscene()
+       - 0032      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 object 517  [0016..001A), 2 instructions
+// at 0,0 size 280x144
+// starts: global 84
+
+             on verb 56 reached (after walking there):
+       - 0016      startScript(84, [])
+       - 0019      stopObjectCode()
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// room 30 object 518  [0016..001A), 2 instructions
+// at 280,112 size 72x32
+// starts: global 84
+
+             on verb 56 reached (after walking there):
+       - 0016      startScript(84, [])
+       - 0019      stopObjectCode()
+

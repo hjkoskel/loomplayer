@@ -1,0 +1,51 @@
+// global 78  [0004..00C3), 47 instructions
+// started by: room 65 object 829 "darkness"
+// starts: global 33, global 40
+
+       1 0004  cutscene([1])
+       1 0009  draftHandled = 1
+       1 000E  wait until (!notePlaying)   // one check a tick
+       1 0014  draftReady = 0
+       4 0019  wait until (!spinning)   // one check a tick
+       1 001F  setClass(2, [0, 150, 148])
+       1 002C  actorOps(2) SO_COSTUME(4) SO_ELEVATION(12)
+       1 0034  animateActor(2, 250)
+       1 0037  L0 = getActorX(1)
+       1 003C  L0 -= 2
+       1 0041  L1 = getActorY(1)
+       1 0046  L1++
+       1 0049  putActorInRoom(2, 65)
+       1 004C  putActor(2, L0, L1)
+       1 0052  startScript[freezeRes](40, [23])   // 40: music L0 (unless off)
+       1 0058  animateActor(2, 6)
+       1 005B  L2 = 1
+               do {
+       6 0060      breakHere()
+       6 0061      L2++
+       6 0064  } until (L2 > 6)
+       1 006B  animateActor(2, 7)
+       1 006E  L2 = 1
+               do {
+      24 0073      breakHere()
+      24 0074      L2++
+      24 0077  } until (L2 > 24)
+       1 007E  animateActor(2, 8)
+       1 0081  L2 = 1
+               do {
+       6 0086      breakHere()
+       6 0087      L2++
+       6 008A  } until (L2 > 6)
+       1 0091  putActorInRoom(2, 0)
+       1 0094  breakHere()
+      15 0095  wait until (!music)   // one check a tick
+       1 009B  setClass(829, [152])   // 829 "darkness"
+       1 00A2  putActorInRoom(1, 30)
+       1 00A5  putActor(1, 620, 46)
+       1 00AB  animateActor(1, 250)
+       1 00AE  startScript(33, [1])
+       1 00B4  oldRoomEffect.3(128)
+       1 00B8  loadRoom(30)
+       1 00BA  setCameraAt(480)
+       1 00BD  lights(12, 0, 0)
+       1 00C1  endCutscene()
+       1 00C2  stopObjectCode()

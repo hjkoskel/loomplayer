@@ -1,0 +1,11 @@
+// global 14  [0004..003B), 11 instructions
+// room entry, after the room's own (VAR_ENTRY_SCRIPT2)
+// starts: global 18
+
+     178 0004  if (!inCutscene && Bit[214.1] && room != 70 && room != 64 && Var[100] == 0) {
+       1 0029      startScript(18, [2])
+               }
+     178 002F  if (room != 30) {
+     175 0036      lights(11, 0, 0)
+               }
+     178 003A  stopObjectCode()
