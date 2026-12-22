@@ -395,7 +395,7 @@ void scummLoop(int delta) {
 	CE(1)
 	if (G.fatal) return;
 	if (G.userPut > 0 && G.mouseAndKeyboardStat != 0) checkExecVerbs();
-	checkAndRunSentenceScript();
+	if (G.sentenceNum) checkAndRunSentenceScript(); /* (it does nothing without one: no bank copied in for it) */
 	CE(2)
 	if (G.fatal) return;
 

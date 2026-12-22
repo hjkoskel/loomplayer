@@ -9,7 +9,11 @@
 ; the bank of the innermost stub call still active, if it was replaced (none active: only resident
 ; code is on the stack). A, X and Y pass through both ways (cc65 passes the last argument in A/X and
 ; returns in A/X/sreg; sreg is left alone), and on return the flags are A's, as the function left them:
-; cc65 may branch on a char result straight after the jsr. Not for interrupt code. GPLv2+.
+; cc65 may branch on a char result straight after the jsr. Not for interrupt code.
+; Every bank starts at the window's start, so a call spoils only the caller's bank's first bytes, as many as the
+; longest bank copied in since: on return only those are copied again (ovl_ext, in 16 bytes, since the innermost
+; call; the callers' are in ovl_exts: not on the 6502 stack, of which the deepest scripts, 33 calls, leave 58 bytes).
+; GPLv2+.
         .export ovl_call, ovl_call0, _ovl_load, _ovl_cur, _ovl_loads
 .ifdef OVL_WHY
 ; (a test build's log of each load's cause, engine-only runs: 8 bytes a load into the REU from $200000, where
@@ -21,8 +25,9 @@
 .ifdef OVL_COUNT
         .export _ovl_count      ; (the phase 4 test build: loads per bank, 24 bits: lo, mid, hi arrays of 96, banks 1-96)
 .endif
-        .import ovl_reu_lo, ovl_reu_mid, ovl_reu_hi, ovl_len_lo, ovl_len_hi
+        .import ovl_reu_mid, ovl_reu_hi, ovl_len_lo, ovl_len_hi, ovl_len_16 ; (a bank's address: its low byte 0)
         .import __OVL_WINDOW_START__
+        .assert <__OVL_WINDOW_START__ = 0, lderror, "the overlay window: not at a page's start"
 
 REU = $df00
 
@@ -36,6 +41,8 @@ _ovl_cur: .res 1        ; the bank in the window (0: none). (tools/vice/p3.py --
 ovl_sp: .res 1          ; active stub calls
 ovl_stk: .res 64        ; their banks
 _ovl_loads: .res 2      ; banks copied in (a count, for the tests)
+ovl_exts: .res 64       ; (the calls' own counts, as ovl_stk)
+ovl_ext: .res 1         ; the longest bank copied in since the innermost stub call (ovl_len_16; 0: none)
 .ifdef OVL_WHY
 why_rec: .res 8
 _ovl_why_at:
@@ -57,19 +64,25 @@ ovl_call:
         sta ovl_p
         pla
         sta ovl_p+1
+        ldx ovl_sp
+        lda ovl_ext     ; (the caller's own count so far)
+        sta ovl_exts,x
         ldy #1
         lda (ovl_p),y   ; the bank
-        ldx ovl_sp
         sta ovl_stk,x
         inc ovl_sp
+        ldx #0
         cmp _ovl_cur
         beq :+
 .ifdef OVL_WHY
         ldy #1
         jsr why
 .endif
-        jsr load
-:       ldy #2
+        jsr load        ; (X the bank)
+        lda ovl_len_16,x
+        tax
+:       stx ovl_ext
+        ldy #2
         lda (ovl_p),y   ; the entry's offset
         tay
         lda __OVL_WINDOW_START__,y
@@ -94,8 +107,13 @@ go:     lda ovl_a
         ldy #2
         jsr why
 .endif
-        jsr load
-@done:  ldy ovl_y
+        jsr again
+@done:  ldx ovl_sp      ; the caller's count: at least this call's
+        lda ovl_exts,x
+        cmp ovl_ext
+        bcc :+
+        sta ovl_ext
+:       ldy ovl_y
         ldx ovl_x
         lda ovl_a       ; (last: cc65 tests the flags of a function's result in A right after the jsr)
         rts             ; to the stub's caller
@@ -175,33 +193,54 @@ ovl_call0:
         lda (ovl_p),y
         sta jump+2
         ldx ovl_sp
+        lda ovl_ext
+        sta ovl_exts,x
         lda #0
+        sta ovl_ext
         sta ovl_stk,x
         inc ovl_sp
         jmp go
 
+; bank A into the window again, after a call from it: the bytes that were copied over it (ovl_ext is not 0 here:
+; another bank is in the window)
+again:  tax
+        lda ovl_ext
+        cmp ovl_len_16,x
+        bcs all         ; (all of it, or as good as)
+        lsr a
+        lsr a
+        lsr a
+        lsr a
+        tay
+        lda ovl_ext
+        asl a
+        asl a
+        asl a
+        asl a
+        jmp copy
+
 ; void __fastcall__ ovl_load(unsigned char bank): bank A into the window
 _ovl_load:
-load:   sta _ovl_cur
-        tax
+        ldx #$ff                ; (nothing of the callers' is counted on after it)
+        stx ovl_ext
+load:   tax
+all:    ldy ovl_len_hi,x
+        lda ovl_len_lo,x
+copy:   stx _ovl_cur            ; (the first A + 256 Y bytes of bank X)
         php                     ; (the interrupt off from the first register to the command: it makes
         sei                     ; transfers of its own, src/lib/reu.c)
-        lda #<__OVL_WINDOW_START__
+        sta REU+7
+        sty REU+8
+        lda #0                  ; (the window and the banks start at a page's start)
         sta REU+2
+        sta REU+4
+        sta REU+10
         lda #>__OVL_WINDOW_START__
         sta REU+3
-        lda ovl_reu_lo,x
-        sta REU+4
         lda ovl_reu_mid,x
         sta REU+5
         lda ovl_reu_hi,x
         sta REU+6
-        lda ovl_len_lo,x
-        sta REU+7
-        lda ovl_len_hi,x
-        sta REU+8
-        lda #0
-        sta REU+10
         lda #$91        ; execute now, REU to C64
         sta REU+1
         plp

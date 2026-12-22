@@ -62,15 +62,11 @@ static void getResultPos(void) {
 	}
 }
 
-/* (a plain variable's case here: in a bank of its own on the C64, a smaller one than vm_write_var's;
- * as vm.c var_store) */
-static void setResult(vint value) {
-	u16 var = G.resultVarNumber;
-	if (var < NUM_VARS && (var < VAR_TMR_1 || var > VAR_TMR_3) && var != VAR_TIMER_TOTAL && (vint)(s16)value == value)
-		G.vars[var] = (s16)value;
-	else
-		vm_write_var(var, value);
-}
+#ifdef __CC65__
+void setResult(vint value); /* src/engine/vars.s: a plain variable's and a local's case, the others vm_write_var */
+#else
+static void setResult(vint value) { vm_write_var(G.resultVarNumber, value); }
+#endif
 
 static void jumpRelative(u8 cond) {
 	int offset = fetchScriptWordSigned();

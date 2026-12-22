@@ -34,12 +34,14 @@ Actor *derefActorSafe(int id) {
 	return &G.actors[id];
 }
 
+#ifndef __CC65__ /* (src/engine/vars.s) */
 u8 newDirToOldDir(int dir) {
 	if (dir >= 71 && dir <= 109) return 1;
 	if (dir >= 109 && dir <= 251) return 2;
 	if (dir >= 251 && dir <= 289) return 0;
 	return 3;
 }
+#endif
 
 int oldDirToNewDir(u8 dir) {
 	static const int conv[4] = { 270, 90, 180, 0 };
@@ -1191,11 +1193,20 @@ void walkActorToActor(u8 actor, u8 toActor, u8 d) {
 	startWalkActor(a, x, y, -1);
 }
 
-void walkActors(void) {
-	u8 i;
-	Actor *a;
-	for (i = 1, a = &G.actors[1]; i < NUM_ACTORS; i++, a++) /* (stepped: no multiply) */
+/* from the first actor that moves: the rest (walkActor's own test, here first: on the C64 a tick in which nobody
+ * walks leaves the walk's bank out, and one in which some do copies it in once) */
+static void walkActors_from(Actor *a) {
+	for (; a < &G.actors[NUM_ACTORS]; a++) /* (stepped: no multiply) */
 		if (isInCurrentRoom(a)) walkActor(a);
+}
+
+void walkActors(void) {
+	Actor *a;
+	for (a = &G.actors[1]; a < &G.actors[NUM_ACTORS]; a++)
+		if (a->moving && isInCurrentRoom(a)) {
+			walkActors_from(a);
+			return;
+		}
 }
 
 /* ---- processActors: drawing (render.c) and animation ---- */
@@ -1336,18 +1347,13 @@ so_done:
 #endif
 
 /* the actors in the room in drawing order (sorted): how many */
-static u8 actors_sort(void) {
+static u8 actors_sort_all(void) {
 	static long key[NUM_ACTORS], tk;
 	static s16 kj, ti;
 	static u8 i, j, wide;
 #define k16 asK
 #define n asN
 #define t asT
-#ifdef __CC65__
-	t = &G.actors[1];
-	as_sort();
-	if (asOk) return n;
-#endif
 	n = 0, wide = 0;
 	for (i = 1, t = &G.actors[1]; i < NUM_ACTORS; i++, t++) /* (stepped: no multiply) */
 		if (isInCurrentRoom(t)) {
@@ -1408,6 +1414,16 @@ void __fastcall__ ce(u8 i);
 #else
 #define CE(i)
 #endif
+/* (as_sort does all but the rare cases: the C above is in a bank of its own on the C64) */
+static u8 actors_sort(void) {
+#ifdef __CC65__
+	asT = &G.actors[1];
+	as_sort();
+	if (asOk) return asN;
+#endif
+	return actors_sort_all();
+}
+
 void processActors(void) {
 #if defined(CTIME) && defined(__CC65__)
 	u8 n;

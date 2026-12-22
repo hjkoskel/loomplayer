@@ -105,6 +105,7 @@ static void stage_fetch(unsigned char *p, unsigned off, unsigned n) { reu_fetch(
 extern u8 fontN, fw[];                              /* (src/gfx/compose.c) */
 void __fastcall__ font_rows(u8 chr, u8 *dst);       /* (src/gfx/iofont.s) */
 static u8 covered, barCells, barStart;
+static unsigned barNext;                            /* res_load_done at the bar's next cell */
 u8 ui_bars; /* loads the bar showed for (a harness reads it) */
 
 /* rows 0-1 into the REU and blank: white text (%01) and a light grey bar (%10) on the background */
@@ -148,26 +149,28 @@ static void ui_say(u8 n) {
 	while ((c = ui_msgc(i++)) != 0) ui_chr(c);
 }
 
-/* res.c: a sector was read, or a chain's copy into the REU starts or ends (res_load_total, 0 at the end) */
-void ui_progress(void) {
+/* the bar's cells so far (1-38 of row 0, lines 3 and 4) */
+static void ui_bar(void) {
 	u8 n;
-	unsigned per;
-	if (!res_load_total) {
-		ui_uncover();
-		return;
-	}
-	if (!res_load_done) {
-		barStart = irq_frames, barCells = 0;
-		return;
-	}
+	unsigned per = res_load_total / 38 + 1;
 	if (!covered) {
-		if ((u8)(irq_frames - barStart) < BAR_AFTER) return;
 		ui_cover();
 		++ui_bars;
 	}
-	per = res_load_total / 38 + 1;
-	for (n = (u8)(res_load_done / per); barCells < n; ++barCells) /* (cells 1-38 of row 0, lines 3 and 4) */
+	for (n = (u8)(res_load_done / per); barCells < n; ++barCells)
 		BITMAP[8 + barCells * 8 + 3] = BITMAP[8 + barCells * 8 + 4] = 0xaa;
+	barNext = per * (barCells + 1);
+}
+
+/* res.c: a sector was read, or a chain's copy into the REU starts or ends (res_load_total, 0 at the end)
+ * (after every sector, so in the disk's bank, src/game/overlays.extra; ui_bar's only when the bar changes) */
+void ui_progress(void) {
+	if (!res_load_total) {
+		if (covered) ui_uncover();
+	} else if (!res_load_done)
+		barStart = irq_frames, barCells = 0, barNext = 0;
+	else if (covered ? res_load_done >= barNext : (u8)(irq_frames - barStart) >= BAR_AFTER)
+		ui_bar();
 }
 
 void ui_ask(unsigned char want, unsigned char found) {

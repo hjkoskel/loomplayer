@@ -163,7 +163,8 @@ interp _executeOpcode
 interp _getScriptBaseAddress
 interp _local_get
 interp _resetScriptPointer
-interp _runAllScripts
+interp _script_open
+interp _script_run
 interp _sound_is_running
 interp _inQueue
 # (a local script not in the heap, loaded: rare, so not in the interpreter's bank, which holds vmcore.s's
@@ -172,14 +173,14 @@ rareops _local_load
 # the random generator's steps (src/engine/rng.s): a bank of its own, loaded at a dissolve or getRandomNr
 rng _rng_steps
 # the walk (actor.c walkActor and its step each tick of a leg): one bank, no copies between them
-walkstep _walkActors
+walkstep _walkActors_from
 walkstep _walkActor
 walkstep _actorWalkStep
-walkstep _updateActorDirection
-walkstep _remapDirection
-walkstep _walk_box_flags
+walkleg _updateActorDirection
+walkleg _remapDirection
+walkleg _walk_box_flags
 walkleg _walkActor_leg
-walkstep _actorIsPlayer
+isplayer _actorIsPlayer
 walkstep _ws_dir
 walkstep _ws_snap
 walkstep _ws_end
@@ -187,13 +188,82 @@ walkstep _ws_pos
 walkstep _ws_old
 walkstep _ws_snax
 walkstep _ws_enax
+# hot opcodes with what they call, in small banks: a bank's whole length is copied in for each, and as much of the
+# interpreter's back after it
+opsmall _o_findObject
+opsmall _o_add
+opsmall _o_move
+opsmall _o_setVarRange
+opsxy _o_getActorX
+opsxy _o_getActorY
+opsxy _o_getActorMoving
+opsxy _getObjX
+opsxy _getObjY
+opput _o_putActorInRoom
+opput _derefActor
+opput _isValidActor
+opput _derefActorSafe
+opput _stopObjectCode
+opput _o_stopObjectCode
+startscr _runScript
+startscr _startSlot
+startscr _getScriptSlot
+startscr _getWordVararg
+startscr _o_startScript
+startscr _o_breakHere
+startscr _run_room_code
+startscr _initializeLocals
+startscr _stop_matching
+startscr _stopScript
+startscr _stopObjectScript
+startscr _isScrWhere
+startscr _isObjWhere
+startscr _o_stopScript
+# (a costume's command, with the loader's copy for it)
+decode _costumeDecodeData
+decode _startAnimActor
+decode _costume_load_decode
+# the script's bytes and variables (src/engine/vars.s) resident: each operand was a call into another bank and
+# back. What it leaves to C (rare) in one bank, with two
+# rare opcodes the copies left no room for; setResult and the operand helpers copied
+0 _vm_read_var
+0 _getVar
+0 _getVar16
+varslow _vm_read_slow
+varslow _vm_write_var
+varslow _var_store
+varslow _timer_slot
+varslow _local_value
+varslow _o_loadRoomWithEgo
+varslow _o_systemOps
+varslow _setResult
+varslow _getResultPos
+varslow _getVarOrDirectByte
+varslow _getVarOrDirectWord
+copy _setResult
+copy _getResultPos
+copy _getVarOrDirectByte
+copy _getVarOrDirectWord
+# scummLoop's small calls each tick, in two banks: before walkActors' actors (with the test for one that
+# moves), and from there to the drawing or the animation. The sort's C (rarely wanted) stays in asort
+interp _runAllScripts
+tourwalk _walkActors
+tourdraw _moveCamera
+tourdraw _cameraMoved
+tourdraw _updateObjectStates
+tourdraw _render_handle_drawing
+tourdraw _render_begin_actors
+tourdraw _gfx_actors_begin
+tourdraw _actors_sort
+tourdraw _as_sort
 # the walk boxes (src/engine/boxes.c, their arithmetic src/engine/boxgeo.s): the search for the nearest point
 # (adjustXYToBeInBox) in one bank with all it calls, the corridor between two boxes (getGates) in another: each
-# box of a search was about 14 bank copies, each corner of a corridor 2
+# box of a search was about 14 bank copies, each corner of a corridor 2. checkXYInBoxBounds alone (each step of a
+# walk between boxes) has a small one
 boxfind _adjustXYToBeInBox
-boxfind _checkXYInBoxBounds
-boxfind _boxTest
-boxfind _bg_out
+boxin _checkXYInBoxBounds
+boxin _boxTest
+boxin _bg_out
 boxgate _getGates
 boxgate _isqrt
 boxgate _closestPtOnLine
@@ -234,8 +304,7 @@ asprites _mc_choose
 asprites _sprites_end
 glyphclr _glyphs_clear
 glyphclr _as_gclear
-asort _actors_sort
-asort _as_sort
+asort _actors_sort_all
 layout _layout_text
 layout _glyph_lt
 layout _glyph_lt_w
@@ -268,6 +337,8 @@ copy _getBoxCoordinates
 copy _getBoxBaseAddr
 copy _getNumBoxes
 copy _closestPtsOnBox
+copy _boxTest
+copy _bg_out
 copy _compareSlope
 copy _bg_mul
 copy _bg_div

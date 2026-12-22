@@ -26,12 +26,9 @@ void vm_fatal(u16 code) {
  * a slot's, a cutscene's) count in the room as they did (0 for others) */
 static u16 scriptBias;
 
+#ifndef __CC65__ /* (on the C64 src/engine/vars.s, without the test below scriptBias) */
 u8 fetchScriptByte(void) {
-#ifdef __CC65__
-	if (G.fatal || !G.scriptOrg || G.pc >= G.scriptOrgSize) {
-#else
 	if (G.fatal || !G.scriptOrg || G.pc >= G.scriptOrgSize || G.pc < scriptBias) { /* (the PC build: below it too) */
-#endif
 		vm_fatal(F_SCRIPT_BOUNDS);
 		return 0xFF;
 	}
@@ -42,6 +39,7 @@ u16 fetchScriptWord(void) {
 	u16 a = fetchScriptByte();
 	return a | ((u16)fetchScriptByte() << 8);
 }
+#endif
 
 int fetchScriptWordSigned(void) {
 	return (int)(s16)fetchScriptWord();
@@ -62,11 +60,13 @@ static s8 timer_slot(u8 var) {
 	return -1;
 }
 
+#ifndef __CC65__ /* (src/engine/vars.s) */
 vint var_value(u8 var) {
 	s8 t = timer_slot(var);
 	if (t < 0) return G.vars[var];
 	return G.timers[t];
 }
+#endif
 
 static void var_store(u8 var, vint value) {
 	s8 t = timer_slot(var);
@@ -92,7 +92,12 @@ static s16 local_value(vint value) {
 	return (s16)value;
 }
 
+#ifdef __CC65__
+/* (vm_read_var is src/engine/vars.s; what it leaves: an indexed variable, the errors) */
+vint vm_read_slow(u16 var) {
+#else
 vint vm_read_var(u16 var) {
+#endif
 	u16 a;
 	if (var & 0x2000) {
 		a = fetchScriptWord();
@@ -269,6 +274,16 @@ static void resetScriptPointer(void) {
 #pragma codesize(pop)
 #endif
 
+/* (these two in the interpreter's bank: a script starts and goes on with one copy of it, not one a call) */
+static void script_open(void) {
+	getScriptBaseAddress();
+	resetScriptPointer();
+}
+static void script_run(void) {
+	script_open();
+	executeScript();
+}
+
 void updateScriptPtr(void) {
 	if (G.currentScript == 0xFF) return;
 	CUR_SLOT->offs = G.pc;
@@ -304,7 +319,8 @@ typedef char vmcore_offsets[offsetof(Engine, slot) == 0 && sizeof(ScriptSlot) ==
                            offsetof(Engine, actorClass) == 0xDD8 && offsetof(Engine, numGlobalObjects) == 0xDE5 &&
                            sizeof(G.numGlobalObjects) == 2 && offsetof(Actor, walkbox) == 21 &&
                            kObjectClassYFlip == 29 && kObjectClassXFlip == 30 && kObjectClassPlayer == 31 &&
-                           kObjectClassUntouchable == 32 ? 1 : -1];
+                           kObjectClassUntouchable == 32 && offsetof(Engine, timers) == 0x58C && sizeof(vint) == 4 &&
+                           F_SCRIPT_BOUNDS == 1 ? 1 : -1]; /* (and vars.s) */
 #else
 void executeScript(void) {
 	u8 cur = 0xFF;
@@ -361,9 +377,7 @@ void runScriptNested(u8 script) {
 	G.numNestedScripts++;
 
 	G.currentScript = script;
-	getScriptBaseAddress();
-	resetScriptPointer();
-	executeScript();
+	script_run();
 
 	if (G.numNestedScripts != 0) G.numNestedScripts--;
 
@@ -371,8 +385,7 @@ void runScriptNested(u8 script) {
 		s = &G.slot[nest->slot];
 		if (s->number == nest->number && s->where == nest->where && s->status != ssDead && s->freezeCount == 0) {
 			G.currentScript = nest->slot;
-			getScriptBaseAddress();
-			resetScriptPointer();
+			script_open();
 			return;
 		}
 	}
@@ -524,9 +537,7 @@ void runAllScripts(void) {
 	for (i = 0, s = G.slot; i < NUM_SCRIPT_SLOT && !G.fatal; i++, s++) {
 		if (s->cycle == 1 && s->status == ssRunning && !s->didexec) {
 			G.currentScript = i;
-			getScriptBaseAddress();
-			resetScriptPointer();
-			executeScript();
+			script_run();
 		}
 	}
 }

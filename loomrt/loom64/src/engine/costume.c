@@ -21,7 +21,7 @@ typedef struct {
 	const u8 *palette, *frameOffsets, *dataOffsets, *animCmds;
 } Costume;
 
-/* (twice: costume_load_draw is the same into dc, in the drawing's overlay bank on the C64,
+/* (three times: costume_load_draw is the same into dc, in the drawing's overlay bank on the C64,
  * src/p4/overlays.extra: the animation calls costume_load from another) */
 #define COSTUME_LOAD(name, params, C) static u8 name params { \
 	static const u8 *p; /* (statics: cc65 reaches them without its stack helpers) */ \
@@ -46,6 +46,7 @@ typedef struct {
 }
 static Costume *clC; /* (costume_load's costume: its callers set it, no second argument to push) */
 COSTUME_LOAD(costume_load, (u8 id), clC->)
+COSTUME_LOAD(costume_load_decode, (u8 id), clC->) /* (costumeDecodeData's, in its bank) */
 
 #define IN_COST(c, q, n) ((q) >= (c)->base && (q) + (n) <= (c)->base + (c)->size)
 
@@ -68,7 +69,7 @@ void costumeDecodeData(Actor *a, u8 frame, u16 usemask) {
 	u16 anim, mask, j;
 	u8 i, extra, cmd;
 	clC = &c;
-	if (costume_load(a->costume)) return;
+	if (costume_load_decode(a->costume)) return;
 	anim = newDirToOldDir(a->facing) + frame * 4;
 	if (anim > c.numAnim) return;
 	if (!IN_COST(&c, c.dataOffsets + anim * 2, 2)) return;

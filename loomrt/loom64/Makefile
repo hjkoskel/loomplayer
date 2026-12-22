@@ -194,7 +194,8 @@ ENGINE_H := $(wildcard src/engine/*.h) src/lib/res.h
 GFX_C := src/gfx/compose.c
 GFX_H := src/gfx/compose.h
 ENGINE_S := $(ENGINE_C:src/engine/%.c=$(OBJ)/p3/cc/%.s) src/engine/vmcore.s src/engine/rng.s \
-	src/engine/boxgeo.s # (the interpreter's loop: vm.c's on the PC; the random steps: loop.c's; the boxes' geometry: boxes.c's)
+	src/engine/boxgeo.s src/engine/vars.s # (the interpreter's loop: vm.c's on the PC; the random steps: loop.c's; the boxes'
+	# geometry: boxes.c's; the variables: vm.c's)
 OVL_PLAN := src/engine/overlays.plan
 OVL_WINDOW := 0xF000
 OVL_SIZE := 3840

@@ -2097,6 +2097,35 @@ assembly between them.
   - **Left in a walking click's tick** (8 of them, 12.4 s): bank copies 3.2 s, cc65's runtime 2.2 s, the compose's C 1.6 s, this
     module 1.2 s, the disk 0.6 s.
 
+- **Fewer and shorter bank copies (2026-12-22, `src/engine/vars.s`, `src/lib/ovl.s`, the banks in both `overlays.extra`).**
+  - **Why:** a log of every copy in ticks 1–1500 on the C64 itself: 50,324 copies, 71 MB, 78.6 s of 492.5 s. (The earlier
+    rounds used the PC's call sequence, which has no copies of the paths only the C64 has.)
+  - **Variables:** the script's bytes and variables are resident assembly (the PC build keeps the C); each operand was a
+    call into another bank and back. `setResult` and the operand helpers are copied into the opcodes' banks; the rare cases
+    (an indexed variable, the errors) stay C, in one bank.
+  - **Copied in only when needed:** the walk's bank when somebody walks, without the C its assembly replaced (about 1,500
+    bytes); `checkAndRunSentenceScript` when a sentence waits; the loading bar's bank when the bar changes, not for each
+    sector; the sort's C in its rare cases. The hot small opcodes, a script's start and a costume's command have banks of
+    their own with what they call.
+  - **Copied back in part:** every bank starts at the window's start, so a call spoils only the first bytes of its caller's
+    bank: on return `ovl.s` copies as many as the longest bank copied in since (`ovl_ext`).
+  - **C64, ticks 1–1500: 492.5 → 466.2 s**; copies 50,324 → 38,605, 71 → 56 MB before the copying in part, which saves 2.7 s
+    of the time. From the start of a click's tick to the picture 2.51 → 2.35 s on average (9 clicks). The late stretches
+    143.6 / 228.6 / 302.8 → 139.4 / 222.0 / 292.1 s, the engine before 63647 19,509 → 18,132 s. The heap: game 11,161 →
+    11,069, gametest 10,703 → 10,616, p4 13,323 → 13,243.
+  - **Tried, not kept:** `runAllScripts` outside the interpreter's bank: 4.4 scripts run in a tick, 13.9 s more copying. The
+    callers' counts on the 6502 stack, a byte a call: at tick 4855 (7 scripts deep, 33 calls) it left 25 of 256 bytes, so
+    they are in a table of 64 (`ovl_exts`), and **58 bytes** stay free, as before (measured through tick 9,400, which has the
+    deepest nesting of both playthroughs, 8, at 9353).
+  - **`ovlsplit.py`** stops when a resident function of a hand-made module would land in the bank of the function before it.
+  - **Checks:** `vars.s` in the simulator against the C before it: every variable number with 5 current scripts, writes with
+    the whole Engine compared, about 400,000 cases: 0 wrong (all 8 deliberate errors found). The copying in part: the
+    REU's verify command on the whole bank after each of 26,520 copies through tick 9,400: 0 wrong (a copy 16 bytes short
+    was found every time). Both playthroughs' traces equal on the PC (70,160 and 70,071); `p4-host-check` equal (7,100). On
+    the C64 0 pixels differ at 151, 355 and 1495, the VIC-II states equal; 5 of 5 live presses drawn in the next tick; the
+    late stretches' traces equal through 28,608, 49,314 and 63,946, their pictures equal (30 each). The loading bar's
+    cells right at each of 237 sectors (19 bars, ticks 1–1500); `game-disk-check` as before (its 7 pixels at tick 200 are older).
+
 ### 9. Real hardware
 
 1. **The machine:** a PAL C64 (or C64C) with:
