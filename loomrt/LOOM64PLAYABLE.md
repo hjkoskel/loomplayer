@@ -2126,6 +2126,20 @@ assembly between them.
     late stretches' traces equal through 28,608, 49,314 and 63,946, their pictures equal (30 each). The loading bar's
     cells right at each of 237 sectors (19 bars, ticks 1–1500); `game-disk-check` as before (its 7 pixels at tick 200 are older).
 
+- **`moveCamera`: a test each tick, its C only when something changes (2026-12-22, `src/engine/camstill.s`).**
+  - **Why:** `moveCamera` and `cameraMoved` were 862 of the 1,593 bytes of a bank copied in every tick, and in 98% of the ticks
+    they only made again what was there (68,568 of Practice's 70,160).
+  - **How:** 325 bytes of assembly read the camera, the limits and the followed actor, and write nothing: either no byte of the
+    Engine would change, or the C (`camera_move`, unchanged, in a rarely used bank) does it all. That includes an actor the
+    camera cannot reach at a room's edge (`movingToActor` stays set: 16,000 ticks). Odd values go to the C too.
+  - **C64, ticks 1–1500: 466.2 → 464.2 s**; the bank 1,593 → 982 bytes. The late stretches
+    139.4 / 222.0 / 292.1 → 138.8 / 221.0 / 291.1 s, the engine before 63647 18,132 → 17,963 s. The heap: game 11,069 → 11,064, gametest 10,616 → 10,611, p4 13,243 → 13,238.
+  - **Checks:** in the simulator against the C, 156,000 random states around each limit: 0 wrong (24 of 25 deliberate errors
+    found; the other only sends one more case to the C). The C ran in 144 of ticks 1–1501 on the C64, as many as change
+    something on the PC. Both playthroughs' traces equal on the PC; `p4-host-check` equal (7,100); on the C64 0 pixels
+    differ at 151, 355 and 1495, the VIC-II states equal; 5 of 5 live presses drawn in the next tick; the late stretches'
+    traces equal through 28,608, 49,314 and 63,946, their pictures equal (30 each).
+
 ### 9. Real hardware
 
 1. **The machine:** a PAL C64 (or C64C) with:

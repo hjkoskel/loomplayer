@@ -180,7 +180,10 @@ walkleg _updateActorDirection
 walkleg _remapDirection
 walkleg _walk_box_flags
 walkleg _walkActor_leg
-isplayer _actorIsPlayer
+rarely _actorIsPlayer
+# (moveCamera is a test, src/engine/camstill.s; its C, when the camera moves)
+rarely _camera_move
+rarely _cameraMoved
 walkstep _ws_dir
 walkstep _ws_snap
 walkstep _ws_end
@@ -249,7 +252,6 @@ copy _getVarOrDirectWord
 interp _runAllScripts
 tourwalk _walkActors
 tourdraw _moveCamera
-tourdraw _cameraMoved
 tourdraw _updateObjectStates
 tourdraw _render_handle_drawing
 tourdraw _render_begin_actors

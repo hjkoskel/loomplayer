@@ -49,7 +49,24 @@ void setCameraFollows(Actor *a) {
 	runInventoryScript(0);
 }
 
+#ifdef __CC65__
+/* moveCamera is src/engine/camstill.s on the C64: it calls this C only when something changes (2 ticks in 100). The
+ * Engine's layout it was written for */
+#include <stddef.h>
+#define CAM_OFF(f) (offsetof(Engine, camera.f) - offsetof(Engine, camera.curX))
+typedef char camstill_offsets[offsetof(Engine, vars) == 0x38C && VAR_CAMERA_MIN_X == 17 && VAR_CAMERA_MAX_X == 18 &&
+                              VAR_CAMERA_FAST_X == 26 && offsetof(Engine, roomWidth) == 0x12F9 &&
+                              offsetof(Engine, screenStartStrip) == 0x13DA && offsetof(Engine, screenEndStrip) == 0x13DC &&
+                              offsetof(Engine, screenTop) == 0x13DE && offsetof(Engine, camera.curX) == 0x13E4 &&
+                              CAM_OFF(curY) == 2 && CAM_OFF(destX) == 4 && CAM_OFF(leftTrigger) == 12 &&
+                              CAM_OFF(rightTrigger) == 14 && CAM_OFF(mode) == 16 && CAM_OFF(follows) == 17 &&
+                              CAM_OFF(movingToActor) == 18 && CAM_FOLLOW == 2 && offsetof(Engine, actors) == 0x13F7 &&
+                              sizeof(Actor) == 181 && offsetof(Actor, x) == 2 && NUM_ACTORS == 13 && SCREEN_W == 320 &&
+                              SCREEN_H == 200 ? 1 : -1];
+void camera_move(void) {
+#else
 void moveCamera(void) {
+#endif
 	Actor *a = 0;
 	const u8 snapToX = VAR(VAR_CAMERA_FAST_X) != 0;
 	int actorx, t;
