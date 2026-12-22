@@ -52,6 +52,12 @@ extern u8 gfx_capSkip;
  * wrap: loop_end steps both, engine_init clears both). A tick composes when it ends with gfx_pace 1. Only the
  * picture reads them: the game's logic never. (A variable: the engine's objects are the same in both builds.) */
 extern u8 gfx_pace, gfx_every;
+/* the player clicked or pressed a key: called before scummLoop, this tick composes, whatever the pace and
+ * gfx_motion's skips (src/gfx/compose.c), and the pace counts on from it. 341 of the Practice playthrough's 358
+ * clicks that show anything show it in their own tick (LOOM64PLAYABLE.md 8b). The game only: the test builds
+ * compose when loomrt does. */
+extern u8 gfx_motionSkipped;
+#define GFX_NOW() (gfx_pace = 0, gfx_motionSkipped = 0xFF)
 
 /* the frame: the VIC-II state for the platform to show (gfx/compose.h) */
 u8 gfx_compose(void); /* 1: composed; 0: the display stays (not this tick, or nothing changed) */

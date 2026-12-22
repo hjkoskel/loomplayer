@@ -204,6 +204,7 @@ walkstep _updateActorDirection
 walkstep _remapDirection
 walkstep _walk_box_flags
 walkleg _walkActor_leg
+walkstep _actorIsPlayer
 walkstep _ws_dir
 walkstep _ws_snap
 walkstep _ws_end
@@ -211,6 +212,37 @@ walkstep _ws_pos
 walkstep _ws_old
 walkstep _ws_snax
 walkstep _ws_enax
+# the walk boxes (src/engine/boxes.c, their arithmetic src/engine/boxgeo.s): the search for the nearest point
+# (adjustXYToBeInBox) in one bank with all it calls, the corridor between two boxes (getGates) in another: each
+# box of a search was about 14 bank copies, each corner of a corridor 2
+boxfind _adjustXYToBeInBox
+boxfind _checkXYInBoxBounds
+boxfind _boxTest
+boxfind _bg_out
+boxgate _getGates
+boxgate _isqrt
+boxgate _closestPtOnLine
+boxgate _closestPtsOnBox
+boxgate _compareSlope
+boxgate _bg_mul
+boxgate _bg_div
+boxgate _bg_abs
+boxgate _bg_neg
+boxgate _bg_tom
+boxgate _bg_uv
+boxgate _bg_scale
+boxgate _bg_putn
+boxgate _bg_ss
+boxgate _bg_sq
+boxgate _bg_edge
+boxgate _bg_point
+boxgate _bg_past
+boxgate _bg_getp
+boxgate _bg_putr
+boxgate _bg_arg
+boxgate _bg_side
+boxgate _bg_slope
+boxgate _bg_prod
 # C64-only code (the PC call sequence the plan search reads lacks it) kept with its callers
 asprites _actor_sprites
 asprites _as_actor
@@ -255,3 +287,29 @@ copy _box_index
 copy _engine_frame_delta
 # cursor_get (a few reads of G): a copy in gfx_irq_table's bank (the game's irqtab)
 copy _cursor_get
+# the walk boxes' data and arithmetic: a copy with the search and with whatever else asks (findPathTowardsOld's
+# compareSlope, getBoxCoordinates)
+copy _getBoxCoordinates
+copy _getBoxBaseAddr
+copy _getNumBoxes
+copy _closestPtsOnBox
+copy _compareSlope
+copy _bg_mul
+copy _bg_div
+copy _bg_abs
+copy _bg_neg
+copy _bg_tom
+copy _bg_uv
+copy _bg_scale
+copy _bg_putn
+copy _bg_ss
+copy _bg_sq
+copy _bg_edge
+copy _bg_point
+copy _bg_past
+copy _bg_getp
+copy _bg_putr
+copy _bg_arg
+copy _bg_side
+copy _bg_slope
+copy _bg_prod

@@ -6431,11 +6431,11 @@ static void placed_clear(void) {
 	memset(splits, 0, sizeof(splits));
 }
 
-static u8 motionSkipped; /* (gfx_motion: the composes skipped in a row, up to MOTION_RUN) */
+u8 gfx_motionSkipped; /* (gfx_motion: the composes skipped in a row, up to MOTION_RUN; gfx.h GFX_NOW) */
 void gfx_resume(u32 state) {
 	lastMc1 = (u8)(state >> 16) & 15, lastMc2 = (u8)(state >> 20) & 15, keepRoom = (u8)(state >> 24);
 	dirty_all();
-	motionSkipped = 0;
+	gfx_motionSkipped = 0;
 }
 
 #ifndef __CC65__
@@ -6767,16 +6767,16 @@ u32 gfx_motion_skips;
 #endif
 static u8 motion_skip(void) {
 	static u8 r;
-	if (!gfx_motion || motionSkipped >= MOTION_RUN || !lastOk || allDirty || covFull || lastPause || G.paused || G.restartQuery ||
+	if (!gfx_motion || gfx_motionSkipped >= MOTION_RUN || !lastOk || allDirty || covFull || lastPause || G.paused || G.restartQuery ||
 	    textChg)
-		return motionSkipped = 0;
+		return gfx_motionSkipped = 0;
 	for (r = 0; r < ROWS; r++)
-		if (scrDirty[r]) return motionSkipped = 0;
-	if (memcmp(KEY, &lastFrame, sizeof(Frame))) return motionSkipped = 0;
+		if (scrDirty[r]) return gfx_motionSkipped = 0;
+	if (memcmp(KEY, &lastFrame, sizeof(Frame))) return gfx_motionSkipped = 0;
 #ifndef __CC65__
 	gfx_motion_skips++;
 #endif
-	return ++motionSkipped;
+	return ++gfx_motionSkipped;
 }
 
 /* 1: composed (else the display stays as it is) */

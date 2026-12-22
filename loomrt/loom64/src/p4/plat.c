@@ -35,52 +35,65 @@ typedef char big_s_banks[BIG_REU == 0x100000ul && BIG_APIC == 0x40000ul && BIG_R
 
 #define U16(p) ((u16)(p)[0] | (u16)(p)[1] << 8)
 
-/* crc16 (CRC-16/CCITT-FALSE, src/lib/crc16.s) over n bytes from p, a byte at a time from a table:
- * crc = crc << 8 ^ T[crc >> 8 ^ byte], T's low bytes at tlo, high at thi (about 30 cycles a byte; the
- * resident crc16_add, without a table, about 230) */
+/* crc16 (CRC-16/CCITT-FALSE, src/lib/crc16.s) over cn bytes from cp, a byte at a time from a table:
+ * crc = crc << 8 ^ T[crc >> 8 ^ byte], T's low bytes at ctl, high at cth (their addresses written into the
+ * loop: about 32 cycles a byte; the resident crc16_add, without a table, about 76). As crc16_add, the first
+ * run is the short one: Y counts up to 0, the pointer goes back by as much. The operands
+ * written are at @byte + 8 and + 13: cc65 drops a label no branch names (volatile: and leaves the code as it is). */
 static const u8 *cp;
 static u8 *ctl, *cth;
 static u16 cn;
 static void crc_block(void) {
-	__asm__("lda %v", cp);
-	__asm__("sta ptr1");
+	__asm__("lda %v", ctl);
+	__asm__ volatile("sta @byte+13");
+	__asm__("lda %v+1", ctl);
+	__asm__ volatile("sta @byte+14");
+	__asm__("lda %v", cth);
+	__asm__ volatile("sta @byte+8");
+	__asm__("lda %v+1", cth);
+	__asm__ volatile("sta @byte+9");
+	__asm__("lda %v", crc16);
+	__asm__("sta tmp2");
+	__asm__("lda %v+1", crc16);
+	__asm__("sta tmp3");
 	__asm__("lda %v+1", cp);
 	__asm__("sta ptr1+1");
-	__asm__("lda %v", ctl);
-	__asm__("sta ptr2");
-	__asm__("lda %v+1", ctl);
-	__asm__("sta ptr2+1");
-	__asm__("lda %v", cth);
-	__asm__("sta ptr3");
-	__asm__("lda %v+1", cth);
-	__asm__("sta ptr3+1");
-	__asm__("ldx %v+1", cn);   /* (x: whole pages left; cn's low byte: the bytes of the last) */
-	__asm__("inx");
-	__asm__("lda %v", cn);
+	__asm__("lda %v+1", cn);   /* (tmp1: the 256-byte runs) */
 	__asm__("sta tmp1");
-	__asm__("bne @go");
-	__asm__("dex");
-	__asm__("beq @done");
-	__asm__("@go: ldy #0");
-	__asm__("@byte: tya");
-	__asm__("pha");
-	__asm__("lda (ptr1),y");
-	__asm__("eor %v+1", crc16);
-	__asm__("tay");
-	__asm__("lda (ptr3),y");
-	__asm__("eor %v", crc16);
-	__asm__("sta %v+1", crc16);
-	__asm__("lda (ptr2),y");
-	__asm__("sta %v", crc16);
-	__asm__("pla");
+	__asm__("lda %v", cp);
+	__asm__("ldy %v", cn);
+	__asm__("beq @whole");
+	__asm__("inc tmp1");
+	__asm__("clc");
+	__asm__("adc %v", cn);     /* ptr1 = cp + the short run - 256 */
+	__asm__("bcs @back");
+	__asm__("dec ptr1+1");
+	__asm__("@back: sta ptr1");
+	__asm__("tya");
+	__asm__("eor #$ff");
 	__asm__("tay");
 	__asm__("iny");
-	__asm__("bne @next");
+	__asm__("jmp @byte");
+	__asm__("@whole: sta ptr1");
+	__asm__("lda tmp1");
+	__asm__("beq @done");
+	__asm__("@byte: lda (ptr1),y");
+	__asm__("eor tmp3");
+	__asm__("tax");
+	__asm__("lda tmp2");
+	__asm__ volatile("eor $ffff,x");
+	__asm__("sta tmp3");
+	__asm__ volatile("lda $ffff,x");
+	__asm__("sta tmp2");
+	__asm__("iny");
+	__asm__("bne @byte");
 	__asm__("inc ptr1+1");
-	__asm__("@next: dec tmp1");
+	__asm__("dec tmp1");
 	__asm__("bne @byte");
-	__asm__("dex");
-	__asm__("bne @byte");
+	__asm__("lda tmp2");
+	__asm__("sta %v", crc16);
+	__asm__("lda tmp3");
+	__asm__("sta %v+1", crc16);
 	__asm__("@done:");
 }
 

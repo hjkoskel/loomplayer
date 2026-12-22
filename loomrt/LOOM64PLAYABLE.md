@@ -2030,6 +2030,73 @@ assembly between them.
     the disk holding them must be in. Not worth it. Pictures over 4 KB in three or more entries: at
     most ~210 made again over a game, under 0.5%.
 
+- **The pacing's 8-bit wrap fixed (2026-12-22, `src/game/main.c` `after`).**
+  - **The fault:** a tick's wait compared `irq_frames` (8 bits) with the frame it was due by the sign of
+    their difference. A tick of 133–260 frames (2.7–5.2 s; the same again every 256 frames) looked early
+    and waited until the count came round: up to 2.5 s more. Both game builds had it.
+  - **Why no benchmark showed it:** `R_BUSY` ("C64 time the ticks worked") leaves the waits out. Found from
+    the C64 clock at each frame of a run in VICE: 21 waits in ticks 1–1500, each as long as the wrap says.
+  - **Now:** the frames since the last tick's end against the tick's own (5; `delta` is 6 or 1 in both
+    playthroughs). A tick of 256–260 frames can still wait, at most those 5.
+  - **C64 time from tick 1 to 1500, waits included: 550.2 → 516.6 s (−6.1%)**; ticks over 2 s 42 → 33; what
+    is waited 42 → 8 s. The work is unchanged (`R_BUSY` 512.9 s). `game-check` 1501: 0 pixels differ, the VIC-II
+    state equal. Heap unchanged (game 11,157, gametest 10,699).
+
+- **The CRC faster, every check kept (2026-12-22).**
+  - **Where it went:** between `main` and tick 1, 15 of 40 s were CRC, nearly all in the resident `crc16_add` (four
+    bits at a time, ~230 cycles a byte) over the sounds and resident data; in ticks 1–1500 another 3.3 s, and
+    12.6 s in the room loads' `crc_block`, whose loop took ~57 cycles a byte, not the 30 its comment said.
+  - **`crc16_add` (`src/lib/crc16.s`):** a byte at a time without a table, ~76 cycles a byte, 48 bytes smaller
+    (its 32-byte table gone). **`crc_block` (`src/p4/plat.c`):** the table's addresses written into the loop,
+    the CRC in zero page, ~32 cycles a byte.
+  - **C64 time:** `main` to tick 1 **40.5 → 30.5 s**; ticks 1–1500, waits included, 516.6 → **509.6 s**. **Heap +48**
+    (game 11,205, gametest 10,747, p4 13,373).
+  - **Checks:** the arithmetic for every CRC and byte; the assembled and linked code of both in loomrt's 6502
+    simulator against the definition (6,000 and 4,000 cases); `make loader-check` 781 resources fine, 0 failed;
+    `game-check` 1501 0 pixels differ, the VIC-II state equal.
+
+- **A click's or a key's tick composes (2026-12-22, `GFX_NOW`: gfx.h, called in `src/game/main.c` `ticks`; the game only).**
+  - **Why:** the pace (every 3rd tick) and `MOTION_RUN` (up to 4 composes skipped) held back what a click had
+    already done. loomrt run with and without each of the Practice playthrough's 406 clicks: 358 change the picture, 341
+    of them in the click's own tick, 5 in the next, 12 later.
+  - **Now:** such a tick starts the pace again and is not skipped as motion. Whole Practice playthrough (PC): from a
+    click to its response **3.29 → 0.39 ticks** (90th percentile 11 → 0), 5,427 → 5,584 composes (+2.9%); 8 of the 358
+    show later than before (the skips start again after the click's compose). Tried, not taken: the next compose
+    not skipped either (0.31 ticks, +416 composes), the skips started again at 1 to 3 (0.37–0.34, +199 to +279).
+  - **C64, ticks 1–1500** (9 clicks that show): from the start of the click's tick to the picture 4.4 → 3.3 s on average;
+    the whole stretch 509.6 → 513.8 s (5 more composes). Heap unchanged (11,205).
+  - **Checks:** both playthroughs' traces equal on the PC (70,160 and 70,071); `p4-host-check` equal (7,100). On the C64
+    0 pixels differ at 151 (a click's tick), 355 and 1495, the VIC-II states equal; the game build, fire pressed
+    five times from the monitor: each drawn in the next tick. `refmotion.vic` is made with `P4_CLICK=1`. **1501 is a
+    motion skip now: 1495 takes its place** as the late tick to compare pixels at.
+  - **Left:** a click's own tick takes 1.9–3.2 s. About 1 s of a walking click is bank 23 (`boxes.c`: the nearest point in
+    the walk boxes, mostly 32-bit products), the rest the compose and bank copies. (Done: the next entry.)
+
+- **The walk boxes' geometry in assembly, in its callers' banks (2026-12-22, `src/engine/boxgeo.s`; the PC build
+  keeps `boxes.c`'s C).**
+  - **Why:** the nearest walkable point (`adjustXYToBeInBox`) and the corridor between two boxes (`getGates`) took 0.7–1 s of
+    a walking click's tick: cc65's 32-bit products and quotients, and bank copies (up to 16 for each box searched, 2 for
+    each corner of a corridor).
+  - **The sum:** `closestPtOnLine`'s two cases are one with the axes swapped; one of its quotients is only needed as a
+    remainder; the point's minor coordinate is only made when the point is not past the line's end (15%); what depends on
+    the line alone is made once for `getGates`' 4 points. A point against a box's 4 sides, the playthrough's own `getGates`
+    calls: **46,063 → 8,346 cycles** (11,134 for a single point).
+  - **Banks:** the search in one (`boxfind`), `getGates` in another (`boxgate`), the arithmetic copied into each, 1,704
+    bytes in all. (The C did not fit: "Tried, not kept: the box queries in one bank".) `getClass` stays out of the search's
+    bank (`actorIsPlayer`: only locked boxes ask). The distances are 16 bits, at most $FFFF: no caller tells larger ones apart.
+  - **C64, ticks 1–1500: 513.8 → 492.5 s.** From the start of a click's tick to the picture 3.30 → 2.51 s on average (9
+    clicks); a walking click's own tick 0.7–1.1 s shorter (1.1–2.3 s now). The heap: game 11,205 → 11,161, gametest
+    10,747 → 10,703, p4 13,373 → 13,323 (the module's variables).
+  - **Checks:** in the simulator against the C64's code before it: 72,000 random boxes with 4 points each, all 6,096 pairs of
+    boxes that share a room (`getGates`), `isqrt` for all 65,536 inputs: 0 wrong (5 of 6 deliberate errors were found; the
+    sixth was code that did nothing, removed). Exact for points within +-2047 (the rooms: x 0–968, y 0–190). Both
+    playthroughs' traces equal on the PC; `p4-host-check` equal (7,100); on the C64 0 pixels differ at 151, 355 and 1495,
+    the VIC-II states equal. The late stretches (p4 build, the replay
+    from tick 1 on the C64): traces equal through 28,608, 49,314 and 63,946, their pictures equal (30 each): 143.6 / 228.6 /
+    302.8 s of C64 time (the engine before 63647: 19,509 s). These runs are also the first of the CRC change that far.
+  - **Left in a walking click's tick** (8 of them, 12.4 s): bank copies 3.2 s, cc65's runtime 2.2 s, the compose's C 1.6 s, this
+    module 1.2 s, the disk 0.6 s.
+
 ### 9. Real hardware
 
 1. **The machine:** a PAL C64 (or C64C) with:

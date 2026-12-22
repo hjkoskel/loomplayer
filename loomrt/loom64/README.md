@@ -48,6 +48,7 @@ directory entries, and validation frees them.
 |---|---|
 | `make game` | the game on disks: `../build/loom64/game/loom64-1.d81` (disk 1 with the game as its boot file and the overlays as `LOOM64.OVL`), disk 2 from `make disks`. Needs a 1581 and a 2 MB REU; PAL. |
 | `make game-run` | the game in VICE |
+| `make game-video GAME_VIDEO_TICKS=N` | a playthrough video from VICE (`tools/vice/gamevideo.py`): the game's test build plays the practice replay to tick N (default 1495), captured frame by frame as the C64 shows it (borders, load bar, the real speed) with the SID sound, into `../build/loom64/video/practice-vice-N.mkv` (H.264 + AAC, 50.12 fps, chapters, a tick subtitle track). Runs at the real speed for the sound, about 1.5× the C64 time; `GAME_VIDEO_OPTS=--no-sound` runs in warp. Its last frame must equal loomrt's C64 picture of tick N (a tick that composes in both, as 355 or 1495). |
 | `make game-check GAME_TICKS=N` | the game's test build boots from its own disk 1 in VICE, replays the practice input to tick N, and stops. Its VIC-II state must equal loomrt's, and its screen loomrt's C64 picture of that tick, pixel for pixel. |
 
 ## Layout

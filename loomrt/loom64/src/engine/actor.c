@@ -208,75 +208,67 @@ void animateActor(Actor *a, u8 anim) {
 	}
 }
 
-static u8 inBoxQuickReject(const BoxCoords *box, int x, int y, int threshold) {
-	int t = x - threshold;
-	if (t > box->ul.x && t > box->ur.x && t > box->lr.x && t > box->ll.x) return 1;
-	t = x + threshold;
-	if (t < box->ul.x && t < box->ur.x && t < box->lr.x && t < box->ll.x) return 1;
-	t = y - threshold;
-	if (t > box->ul.y && t > box->ur.y && t > box->lr.y && t > box->ll.y) return 1;
-	t = y + threshold;
-	if (t < box->ul.y && t < box->ur.y && t < box->lr.y && t < box->ll.y) return 1;
-	return 0;
-}
+/* (not in adjustXYToBeInBox: its bank on the C64 has no room for getClass, which few boxes ask) */
+static u8 actorIsPlayer(const Actor *a) { return getClass(a->number, kObjectClassPlayer); }
 
 void adjustXYToBeInBox(Actor *a, int dstX, int dstY, int *outX, int *outY, u8 *outBox) {
 	static const u8 thresholdTable[] = { 30, 80, 0 };
 	static BoxCoords bc;
-	int tmpX = 0, tmpY = 0;
-	/* isOldSystem (version <= 4): start from the last valid position */
-	int abrX = a->lastValidX, abrY = a->lastValidY;
-	u8 abrBox = INVALID_BOX, bestBox, t, flags;
-	int threshold, numBoxes, box;
-	u32 bestDist, tmpDist;
+	static Point16 dst, tmp, abr;
+	static u16 bestDist, tmpDist;
+	static u8 abrBox, bestBox, t, threshold, box, where;
 
+	abrBox = INVALID_BOX;
+	dst.x = dstX;
+	dst.y = dstY;
 	if (a->ignoreBoxes) {
-		*outX = dstX;
-		*outY = dstY;
-		*outBox = INVALID_BOX;
-		return;
+		abr = dst;
+		goto done;
 	}
+	/* isOldSystem (version <= 4): start from the last valid position */
+	abr.x = a->lastValidX;
+	abr.y = a->lastValidY;
 	for (t = 0; t < 3; t++) {
 		threshold = thresholdTable[t];
-		numBoxes = (int)getNumBoxes() - 1;
-		if (numBoxes < 0) goto done; /* firstValidBox = 0 for GF_SMALL_HEADER */
+		box = getNumBoxes();
+		if (box == 0) goto done; /* firstValidBox = 0 for GF_SMALL_HEADER */
 		bestDist = 0xFFFF;
 		bestBox = INVALID_BOX;
-		for (box = numBoxes; box >= 0; box--) {
-			flags = getBoxFlags((u8)box);
-			if ((flags & 0x80) && !((flags & 0x20) && !getClass(a->number, kObjectClassPlayer))) continue;
-			getBoxCoordinates((u8)box, &bc);
-			if (threshold > 0 && inBoxQuickReject(&bc, dstX, dstY, threshold)) continue;
-			if (checkXYInBoxBounds((u8)box, dstX, dstY)) {
-				a->lastValidX = dstX;
-				a->lastValidY = dstY;
-				*outX = dstX;
-				*outY = dstY;
-				*outBox = (u8)box;
-				return;
+		while (box--) {
+			where = getBoxFlags(box);
+			if ((where & 0x80) && (!(where & 0x20) || actorIsPlayer(a))) continue;
+			getBoxCoordinates(box, &bc);
+			where = boxTest(&bc, dst.x, dst.y, threshold);
+			if (where == 0 && threshold) continue; /* inBoxQuickReject */
+			if (where == 2) { /* checkXYInBoxBounds */
+				abr = dst;
+				abrBox = box;
+				goto valid;
 			}
-			tmpDist = getClosestPtOnBox(&bc, dstX, dstY, &tmpX, &tmpY);
+			closestPtsOnBox(&bc, &dst, &tmp, &tmpDist, 1);
 			if (tmpDist < bestDist) {
-				a->lastValidX = tmpX;
-				a->lastValidY = tmpY;
-				abrX = tmpX;
-				abrY = tmpY;
-				if (tmpDist == 0) {
-					abrBox = (u8)box;
-					goto done;
-				}
+				abr = tmp;
 				bestDist = tmpDist;
-				bestBox = (u8)box;
+				bestBox = box;
+				if (tmpDist == 0) break;
 			}
 		}
-		if (threshold == 0 || (u32)threshold * threshold >= bestDist) {
+		if (bestBox != INVALID_BOX) {
+			a->lastValidX = abr.x;
+			a->lastValidY = abr.y;
+		}
+		if (threshold == 0 || (u16)threshold * threshold >= bestDist) {
 			abrBox = bestBox;
 			goto done;
 		}
 	}
+	goto done;
+valid:
+	a->lastValidX = abr.x;
+	a->lastValidY = abr.y;
 done:
-	*outX = abrX;
-	*outY = abrY;
+	*outX = abr.x;
+	*outY = abr.y;
 	*outBox = abrBox;
 }
 

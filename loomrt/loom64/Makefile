@@ -193,7 +193,8 @@ ENGINE_H := $(wildcard src/engine/*.h) src/lib/res.h
 # the picture (phase 4): built with the engine on the PC
 GFX_C := src/gfx/compose.c
 GFX_H := src/gfx/compose.h
-ENGINE_S := $(ENGINE_C:src/engine/%.c=$(OBJ)/p3/cc/%.s) src/engine/vmcore.s src/engine/rng.s # (the interpreter's loop: vm.c's on the PC; the random steps: loop.c's)
+ENGINE_S := $(ENGINE_C:src/engine/%.c=$(OBJ)/p3/cc/%.s) src/engine/vmcore.s src/engine/rng.s \
+	src/engine/boxgeo.s # (the interpreter's loop: vm.c's on the PC; the random steps: loop.c's; the boxes' geometry: boxes.c's)
 OVL_PLAN := src/engine/overlays.plan
 OVL_WINDOW := 0xF000
 OVL_SIZE := 3840
@@ -298,7 +299,7 @@ $(P4)/ref.vic: $(LOOMRT)/build/loomrun $(P3_INPUT) $(LOOMRT)/build/c64/loom.c64p
 # reference: the PC build's, checked equal to ref.vic where it composes, but for the shared colours the
 # skipped composes leave (LOOM64PLAYABLE.md)
 $(P4)/refmotion.vic: $(P3)/p3host $(P3)/replay.bin $(BUILD)/loom.l64res
-	P4_MOTION=1 P4_PACE=3 P4_VIC=$@ P4_VIC_EVERY=1 $(P3)/p3host $(BUILD)/loom.l64res $(P3)/replay.bin $(P4)/motion.trace | grep motion
+	P4_MOTION=1 P4_PACE=3 P4_CLICK=1 P4_VIC=$@ P4_VIC_EVERY=1 $(P3)/p3host $(BUILD)/loom.l64res $(P3)/replay.bin $(P4)/motion.trace | grep motion
 p4-host-check: $(P3)/p3host $(P3)/replay.bin $(BUILD)/loom.l64res $(P4)/ref.vic
 	P4_VIC=$(P4)/host.vic P4_VIC_EVERY=$(P4_EVERY) $(P3)/p3host $(BUILD)/loom.l64res $(P3)/replay.bin $(P4)/host.trace \
 		| tail -1
@@ -518,7 +519,7 @@ game-run: $(GAME)/loom64-1.d81
 # once, as the game (and the VIC-II reference) do: the sprite rotation counts composes (--video makes
 # --rgb-frames compose once a tick; --ppm alone composes only its tick).
 # (a tick that composes both in loomrt, every 2nd, and in the game, every 3rd, without a motion skip and with the
-# same shared sprite colours: its picture equals loomrt's; 355, 1501 do)
+# same shared sprite colours: its picture equals loomrt's; 151 (a click's own tick), 355 and 1495 do)
 GAME_TICKS ?= 355
 $(BUILD)/gametest/ref%.rgb: $(LOOMRT)/build/loomrun $(P3_INPUT) $(LOOMRT)/build/c64/loom.c64pak
 	mkdir -p $(dir $@)
@@ -536,4 +537,21 @@ game-disk-check: $(BUILD)/gametest/loom64-1.d81 $(P3)/replay.bin $(BUILD)/gamete
 		$(BUILD)/gametest/ref200.rgb $(BUILD)/gametest/disk $(DISKS)/loom64-2.d81 | tee $(BUILD)/gametest/disk.log
 	grep -q '^PEEK _res_refused 02$$' $(BUILD)/gametest/disk.log
 	python3 tools/p4/viccmp.py --subset $(P4)/refmotion.vic $(BUILD)/gametest/disk/c64.vic
-.PHONY: game game-run game-check game-disk-check
+# a video of the test build playing the practice replay in VICE, frame by frame as the C64 shows it, with the SID
+# sound (tools/vice/gamevideo.py): $(BUILD)/video/practice-vice-GAME_VIDEO_TICKS.mkv. The game runs at the real
+# speed for the sound (about 1.5x the C64 time; GAME_VIDEO_OPTS=--no-sound: in warp, silent). Its last frame must
+# equal loomrt's C64 picture of that tick (cmpshot: only at a tick that composes in both, as game-check's 355,
+# 1495). GAME_VIDEO_REPLAY: the replay (the default reaches tick 7,100;
+# a whole game: $(FULL)/practice/replay.bin from full-host-check, with GAME_VIDEO_TICKS=0)
+GAME_VIDEO_TICKS ?= 1495
+GAME_VIDEO_REPLAY ?= $(P3)/replay.bin
+GAME_VIDEO_OPTS ?=
+game-video: $(BUILD)/gametest/loom64-1.d81 $(GAME_VIDEO_REPLAY) $(BUILD)/gametest/ref$(GAME_VIDEO_TICKS).rgb
+	python3 tools/vice/gamevideo.py $(BUILD)/gametest/loom64-1.d81 $(GAME_VIDEO_REPLAY) $(GAME_VIDEO_TICKS) \
+		$(BUILD)/video/practice-vice-$(GAME_VIDEO_TICKS).mkv --disk $(DISKS)/loom64-2.d81 --input $(P3_INPUT) \
+		--last $(BUILD)/video/practice-vice-$(GAME_VIDEO_TICKS)-last.ppm $(GAME_VIDEO_OPTS)
+	(printf 'P6\n320 200\n255\n'; tail -c +7 $(BUILD)/gametest/ref$(GAME_VIDEO_TICKS).rgb | head -c 192000) \
+		> $(BUILD)/video/ref$(GAME_VIDEO_TICKS).ppm
+	python3 tools/vice/cmpshot.py $(BUILD)/video/practice-vice-$(GAME_VIDEO_TICKS)-last.ppm \
+		$(BUILD)/video/ref$(GAME_VIDEO_TICKS).ppm $(BUILD)/video/diff$(GAME_VIDEO_TICKS).ppm
+.PHONY: game game-run game-check game-disk-check game-video

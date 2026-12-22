@@ -322,7 +322,7 @@ void hook_text(u8 slot, const u8 *msg) {
 /* the game (in an overlay bank: main switches the KERNAL out first, the window is under it) */
 /* the run's state, for its tick loop (statics: ticks is resident and run banked) */
 static unsigned tick, stopAt;
-static unsigned char due, late;
+static unsigned char due, step; /* (the frame the last tick ended at; the frames a tick takes) */
 #ifdef GAME_REPLAY
 /* (R_BUSY's count: CIA 2's timers A and B as one 32-bit count down of cycles; mark, where it was last added
  * to. Frames counted (irq_frames) would lose 256 at a part of a tick over 255 frames: a long compose) */
@@ -432,14 +432,17 @@ static unsigned char after(void) {
 #endif
 	/* (the game itself never stops: its tick count wraps after 65,535, a playthrough is about 70,100) */
 	/* the tick's time: delta jiffies of 1/60 s, 5 frames for 6 (the rest owed to the next tick); a late
-	 * tick waits for nothing, and the next one counts from now */
+	 * tick waits for nothing, and the next one counts from now. The frames since the last tick's end (due)
+	 * against the tick's own, not the sign of a difference: irq_frames is 8 bits, and a tick of 133-260 frames
+	 * looked early and waited up to 2.5 s more (a tick of 256-260 still waits, at most its own 5 frames) */
 	owed += (unsigned)delta * 5;
-	due += (u8)(owed / 6);
+	step = (u8)(owed / 6);
 	owed %= 6;
-	late = (u8)(irq_frames - due);
-	if (late < 0x80) due = irq_frames;
-	else
+	if ((u8)(irq_frames - due) >= step) due = irq_frames;
+	else {
+		due += step;
 		while (irq_frames != due) ;
+	}
 #ifdef GAME_REPLAY
 	mark = busy_cycles(); /* (the wait not counted) */
 #endif
@@ -470,6 +473,7 @@ unsigned char ticks(void) {
 #else
 		input();
 #endif
+		if (G.leftBtnPressed || G.keyPressed) GFX_NOW(); /* (what it does shows at once: gfx.h) */
 		scummLoop(delta);
 		BUSY(); /* (the replay build's count: each part of a tick under 256 frames) */
 		if (gfx_composes() && gfx_compose()) { /* (gfx_composes resident: no bank copied in on a tick that does not compose) */

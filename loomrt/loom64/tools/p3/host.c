@@ -346,7 +346,7 @@ int main(int argc, char **argv) {
 	FILE *f;
 	long n;
 	u8 *rb;
-	int frames, f1, i, k, lb, rb2, delta, vicEvery, from, vicComposed, composed;
+	int frames, f1, i, k, lb, rb2, delta, vicEvery, from, vicComposed, composed, clickNow;
 	FILE *rotf = NULL;
 	ActRec none = { -1, -1, -1, -1, -1, -1, -1, -1, -1 };
 	if (argc < 4) {
@@ -383,6 +383,8 @@ int main(int argc, char **argv) {
 	vicComposed = getenv("P4_VIC_COMPOSED") && atoi(getenv("P4_VIC_COMPOSED"));
 	/* P4_PACE=N: compose every Nth tick (gfx.h gfx_every; the game's is 3, src/gfx/compose.c) */
 	if (getenv("P4_PACE")) gfx_every = (u8)atoi(getenv("P4_PACE"));
+	/* P4_CLICK=1: a tick with a click or a key composes, as the game's (gfx.h GFX_NOW, src/game/main.c) */
+	clickNow = getenv("P4_CLICK") && atoi(getenv("P4_CLICK"));
 	from = getenv("P4_FROM") ? atoi(getenv("P4_FROM")) : 0;
 	if (getenv("P4_ROTS") && !(rotf = fopen(getenv("P4_ROTS"), from ? "rb" : "wb"))) { perror(getenv("P4_ROTS")); return 1; }
 	if (from && !rotf) { fprintf(stderr, "P4_FROM needs P4_ROTS\n"); return 1; }
@@ -419,6 +421,7 @@ int main(int argc, char **argv) {
 		apos = 0;
 		fprintf(tf, "F %d delta=%d room=%d cam=%d\n", f1, delta, G.currentRoom, G.camera.curX);
 		fprintf(tf, "I %d %d %d %d %d\n", G.mouseX, G.mouseY, lb, rb2, G.mouseAndKeyboardStat);
+		if (clickNow && (G.leftBtnPressed || G.keyPressed)) GFX_NOW();
 		scummLoop(delta);
 		frame_end();
 		/* the picture, every tick (the sprite rotation counts them); then loomrun's headless resume */
