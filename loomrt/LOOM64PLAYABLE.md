@@ -2163,7 +2163,42 @@ assembly between them.
     tick; the 6502 stack 58 bytes free, as before. No playthrough moves an object while something waits: a build that always
     draws first there was equal too (PC: both playthroughs, 10,900 times each; C64: ticks 667, 2621, 2654). The late
     stretches' traces equal through 28,608, 49,314 and 63,946, their pictures equal (30 each).
-  - **Still unseen:** the actors' capture and the key, 37 s: made every 3rd tick, before `motion_skip` decides.
+  - **Still unseen:** the actors' capture and the key, 37 s: made every 3rd tick, before `motion_skip` decides. (Done: the
+    next entry.)
+
+- **Whether a picture is shown is decided before its actors are drawn (2026-12-23, `src/gfx/compose.c` `motion_skip`; the
+  user's choice: some pictures come a few ticks earlier or later).**
+  - **Why:** in ticks 1–1500 the actors were drawn and the key made for 505 composes, of which 113 showed a picture: 37 s for
+    nothing.
+  - **How:** `gfx_actors_begin` asks `motion_skip` first. A skipped compose sets `gfx_capSkip` (no actors, the draw queue
+    waits) and `gfx_pace` to `GFX_PACE_SKIP`, so `gfx_composes` is false and the compose's bank is not copied in. The rules
+    are as before: up to `MOTION_RUN` in a row, and text, verbs, layout, palette and banners show at once. New: a full
+    redraw to come in the tick is not skipped.
+  - **What differs:** without the actors it is not known whether anything moved, so a still picture's composes are skipped
+    too. One that finds nothing changed starts the count again, as one shown does; after a click it does not, until
+    something shows. The longest gap stays 15 ticks.
+  - **Pictures (PC, whole playthroughs):** Practice 5,584 → 5,537, Expert 5,328 → 5,279; the actors drawn for 23,581 → 6,175
+    composes (Practice). From a click to its response 0.39 ticks, as before. After 12 or more still ticks a movement shows
+    after 1.5 ticks on average (2.4 before); a change of any kind after 7.1 (6.7).
+  - **C64, ticks 1–1500: 450.0 → 416.7 s** (113 pictures, as before; 108 of them at the same tick). Ticks at full speed
+    (0.1 s): 558 → 721 of 1,499. The bank copied in every tick grew by 250 bytes. The heap is unchanged (game 11,049, gametest
+    10,596, p4 13,223).
+  - **Late in the game**, test builds at the game's pace and skips, 300 ticks each: 86.7 / 129.7 / 187.6 → 81.2 / 120.6 /
+    181.6 s (19 / 20 / 38 → 18 / 20 / 38 pictures). The usual test build skips none, so it gains nothing there: 136.6 /
+    221.0 / 290.0 → 136.5 / 221.1 / 290.0 s, the engine before 63647 17,716 → 17,752 s (the larger bank, 0.5 ms a tick).
+  - **Tried, not taken:** the count not started again by a compose that finds nothing changed (5,749 pictures, 7,642 composes
+    with actors: no sooner after a still picture), or started at 1 to 3 (5,608–5,699 pictures).
+  - **A cc65 2.19 bug met:** `x != (a && b && c)` compares with a byte never set (`cmp ptr1+1`). No other function has it
+    (the compiled code searched for scratch bytes read and never written); `motion_skip` uses ifs.
+  - **Checks:** both playthroughs' traces equal on the PC; every picture (5,537 and 5,279) equal to the old code's
+    composing at the same ticks, actors always drawn; `p4-host-check` and `full-host-check` equal. 104 random games of
+    70,000 ticks (clicks, keys, pauses; in 12 also the palette and the layout changed alone): no text, verb, layout or
+    banner waited, never more than 4 skips in a row, the pictures and traces equal to the old code's; of 17 deliberate
+    errors 13 found, the other 4 leave out a check that repeats another or never happened. On the C64 0 pixels differ at
+    151, 355 and 1495, and the VIC-II states equal the PC's there and at 325, 1450 and 1480; 5 of 5 live presses drawn in
+    the next tick; `game-disk-check`'s VIC-II state equal; the 6502 stack 62 bytes free to tick 4,900. The late stretches'
+    traces equal through 28,608, 49,314 and 63,946 and their pictures equal (30 each), in the usual build to loomrt's, at
+    the game's pace to the PC's.
 
 ### 9. Real hardware
 

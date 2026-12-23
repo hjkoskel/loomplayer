@@ -361,7 +361,7 @@ static void loop_end(void) {
 	G.camera.lastY = G.camera.curY;
 	animateCursor();
 	G.frame++;
-	if (++gfx_pace == gfx_every) gfx_pace = 0; /* (gfx.h: the compose's pace) */
+	if ((++gfx_pace & (GFX_PACE_SKIP - 1)) == gfx_every) gfx_pace = 0; /* (gfx.h: the compose's pace) */
 }
 
 #if defined(CTIME) && defined(__CC65__) /* (a measurement: each part's cycles, src/gfx/compose.c cte) */

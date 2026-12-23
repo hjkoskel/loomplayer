@@ -2052,11 +2052,15 @@ u8 gfx_pace; /* (gfx.h) */
 #ifdef __CC65__
 #pragma bss-name(pop)
 #endif
+static u8 motion_skip(void);
 /* (whether gfx_composes will be true at the end of this tick: loop_end has still to count the frame;
  * the banners are set by the input before this, lastPause by the compose only) */
 void gfx_actors_begin(void) {
 	nactors = 0, ncels = 0;
-	gfx_capSkip = gfx_pace != 0 && !G.paused && !G.restartQuery && !lastPause; /* (it ends with gfx_pace 1: now 0) */
+	gfx_capSkip = 0;
+	if (G.paused || G.restartQuery || lastPause) return;
+	if (gfx_pace) gfx_capSkip = 1; /* (a tick that composes ends with gfx_pace 1: now 0) */
+	else if (motion_skip()) gfx_capSkip = 1, gfx_pace = GFX_PACE_SKIP;
 }
 
 static ActorRef *curA; /* (gfx_actor_begin: &actors[nactors], for its cels) */
@@ -6709,7 +6713,8 @@ static u16 key_make(void) {
 #define KEY_MAX (sizeof(Frame) + 2 + 2 + 1 + 32 + 3 + 4 + 2 + NUM_ACTORS * sizeof(ActorRef) + MAX_CELS * sizeof(CelRef))
 typedef char key_fits[KEY_MAX + KEY_PIECE <= sizeof(W) && KEY_MAX <= BIG_LAST_SIZE ? 1 : -1];
 
-/* 1: this compose would show what the last one did */
+/* 1: this compose would show what the last one did (motion_skip looked at the same marks before the actors
+ * were drawn; here again, for a tick without it) */
 static u8 compose_same(u16 n) {
 	static u16 at, m;
 	static u8 r;
@@ -6738,11 +6743,16 @@ static u8 compose_same(u16 n) {
 u32 gfx_skipped; /* (the PC's count of composes skipped) */
 #endif
 
-/* gfx_motion: up to MOTION_RUN composes in a row skipped while only things move (LOOM64PLAYABLE.md): when the last
- * compose was not skipped, and nothing but the actors, the camera, the room window's cells, the cursor
- * or the z-plane changed since it: no text, verb cells or rectangles (compose_same resolved those
- * marks), the frame's layout and palette the same, nothing marked all changed, no banner. The display
- * stays as it is; the next compose shows it all (the marks are kept). */
+/* gfx_motion: up to MOTION_RUN composes in a row skipped while only things move (LOOM64PLAYABLE.md): when
+ * nothing but the actors, the camera, the room window's cells, the cursor or the z-plane changed since the
+ * last one: no text, verb cells or rectangles, the frame's layout and palette the same, nothing marked all
+ * changed, no banner, no full redraw to come in this tick. The display stays as it is; the next compose
+ * shows it all (the marks are kept).
+ * Decided before the tick's actors are drawn (gfx_actors_begin), so a skipped one costs neither their drawing
+ * nor the key. So it is not known whether anything moved: a still picture's composes are skipped alike,
+ * and one that finds nothing changed (compose_same) starts the count again as one shown does. What the
+ * tick could still change after this (handleMouseOver, a verb under the mouse: none of Loom's shows it) waits
+ * for the next compose that is not skipped: its marks stop that one's skip. */
 #ifndef MOTION_RUN
 #define MOTION_RUN 4 /* (the composes skipped in a row at most while only things move: 4, at the game's pace 3 a
                       * compose at least every 15th tick; the user's choice, LOOM64PLAYABLE.md 8b) */
@@ -6765,14 +6775,71 @@ u8 gfx_motion; /* (the test builds compose as loomrt does; tools/p3/host.c: P4_M
 #ifndef __CC65__
 u32 gfx_motion_skips;
 #endif
+#ifdef __CC65__
+#pragma optimize(push, off) /* (the optimizer rewrites inline assembly) */
+/* the change marks of the text, the rectangles and the verb cells, together: 0 none, 2 only such that may be no
+ * change (marks_resolve) */
+static u8 ms_marks(void) {
+	__asm__("lda %v", textChg);
+	__asm__("ldx #%b", (u8)(ROWS - 1));
+mm_r:
+	__asm__("ora %v,x", scrDirty);
+	__asm__("dex");
+	__asm__("bpl %g", mm_r);
+	__asm__("ldx #0");
+	return __A__;
+}
+/* 0: the palette is the last compose's */
+static u8 ms_pal(void) {
+	__asm__("ldx #15");
+mp_c:
+	__asm__("lda %v+%w,x", G, (unsigned)offsetof(Engine, shadowPalette));
+	__asm__("and #15");
+	__asm__("tay");
+	__asm__("lda %v,y", ega);
+	__asm__("eor %v+%w,x", lastFrame, (unsigned)offsetof(Frame, pal));
+	__asm__("bne %g", mp_d);
+	__asm__("dex");
+	__asm__("bpl %g", mp_c);
+mp_d:
+	__asm__("ldx #0");
+	return __A__;
+}
+#pragma optimize(pop)
+#else
+static u8 ms_marks(void) {
+	u8 r, m = textChg;
+	for (r = 0; r < ROWS; r++) m |= scrDirty[r];
+	return m;
+}
+static u8 ms_pal(void) {
+	u8 r;
+	for (r = 0; r < 16; r++)
+		if (lastFrame.pal[r] != C64COL(r)) return 1;
+	return 0;
+}
+#endif
 static u8 motion_skip(void) {
-	static u8 r;
-	if (!gfx_motion || gfx_motionSkipped >= MOTION_RUN || !lastOk || allDirty || covFull || lastPause || G.paused || G.restartQuery ||
-	    textChg)
-		return gfx_motionSkipped = 0;
-	for (r = 0; r < ROWS; r++)
-		if (scrDirty[r]) return gfx_motionSkipped = 0;
-	if (memcmp(KEY, &lastFrame, sizeof(Frame))) return gfx_motionSkipped = 0;
+	static u8 m;
+	if (!gfx_motion || gfx_motionSkipped >= MOTION_RUN || !lastOk || allDirty || covFull || G.fullRedraw) return 0;
+	m = ms_marks();
+	if (m) {
+		if (m & 1) return 0;
+		marks_resolve();
+		if (ms_marks()) return 0;
+	}
+	/* the frame's layout and palette as the last compose's (FRAME_MAKE's fields. The ifs: cc65 2.19 makes wrong
+	 * code of x != (a && b && c)) */
+#define LF lastFrame
+	if (LF.screenB != G.screenB || LF.screenH != G.screenH || LF.haveRc != haveRc || LF.rcBg != rcBg || LF.rcH != rcH) return 0;
+	m = 0;
+	if (G.currentRoom) m = 1;
+	if (LF.room0 != m) return 0;
+	if (!haveRc) m = 0;
+	if (rcRoom != G.roomResource) m = 0;
+	if (LF.roomShown != m) return 0;
+#undef LF
+	if (ms_pal()) return 0;
 #ifndef __CC65__
 	gfx_motion_skips++;
 #endif
@@ -6944,13 +7011,14 @@ u8 gfx_compose(void) {
 	n = key_make();
 	CT(0)
 	if (compose_same(n)) {
+		if (gfx_motionSkipped != 0xFF) gfx_motionSkipped = 0; /* (GFX_NOW's holds until there is something to show) */
 #ifndef __CC65__
 		gfx_skipped++;
 #endif
 		return 0;
 	}
+	gfx_motionSkipped = 0;
 	CT(1)
-	if (motion_skip()) return 0;
 	if (render_pend || render_deferN) { /* (the room's redraw, now that it is shown (or, at a banner, the queue alone);
 	                                     * the key again: its scratch, maskGen) */
 		render_settle(1);

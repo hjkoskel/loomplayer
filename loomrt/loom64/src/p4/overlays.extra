@@ -146,7 +146,6 @@ ccompose _key_make
 ccompose _frame_make_k
 ccompose _cursor_get
 ccompose _compose_same
-ccompose _motion_skip
 # (the plan's functions of these banks, named: the plan search keeps them)
 ccompose _gfx_compose
 csplits _compose_splits
@@ -256,6 +255,9 @@ tourdraw _updateObjectStates
 tourdraw _render_handle_drawing
 tourdraw _render_begin_actors
 tourdraw _gfx_actors_begin
+tourdraw _motion_skip
+tourdraw _ms_marks
+tourdraw _ms_pal
 tourdraw _actors_sort
 tourdraw _as_sort
 # the walk boxes (src/engine/boxes.c, their arithmetic src/engine/boxgeo.s): the search for the nearest point

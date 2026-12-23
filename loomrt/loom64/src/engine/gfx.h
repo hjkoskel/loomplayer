@@ -42,7 +42,8 @@ void gfx_actor_draw(void);
 /* after the tick's gfx_actor_draw calls: the platform may keep them until here (the C64 does: the
  * costume's walk and its own work are in different overlay banks). gfx_actor is the platform's here. */
 void gfx_actors_done(void);
-/* set by gfx_actors_begin: this tick will not compose. Then processActors does not draw the actors: only
+/* set by gfx_actors_begin: this tick will not compose (not its turn, or gfx_motion skips it:
+ * src/gfx/compose.c motion_skip). Then processActors does not draw the actors: only
  * the compose reads the drawing, and the engine's own part of it (costume_draw: top, bottom, the strips)
  * only getActorFromPos (the opcode actorFromPos), which none of Loom's 983 scripts uses
  * (LOOM64PLAYABLE.md step 8). */
@@ -50,8 +51,10 @@ extern u8 gfx_capSkip;
 /* the compose's pace: every gfx_every-th tick (2: loomrt's C64 mode alike, src/c64.c, the test builds; 3: the
  * game, src/gfx/compose.c GFX_EVERY); gfx_pace counts the ticks (G.frame modulo gfx_every, without its 16-bit
  * wrap: loop_end steps both, engine_init clears both). A tick composes when it ends with gfx_pace 1. Only the
- * picture reads them: the game's logic never. (A variable: the engine's objects are the same in both builds.) */
+ * picture reads them: the game's logic never. (A variable: the engine's objects are the same in both builds.)
+ * GFX_PACE_SKIP: set at 0 for a compose skipped, it counts on as 0 does, but no tick ends with 1. */
 extern u8 gfx_pace, gfx_every;
+#define GFX_PACE_SKIP 0x80
 /* the player clicked or pressed a key: called before scummLoop, this tick composes, whatever the pace and
  * gfx_motion's skips (src/gfx/compose.c), and the pace counts on from it. 341 of the Practice playthrough's 358
  * clicks that show anything show it in their own tick (LOOM64PLAYABLE.md 8b). The game only: the test builds

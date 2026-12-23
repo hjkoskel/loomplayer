@@ -238,7 +238,9 @@ interp _local_get
 22 _markObjectRectAsDirty
 textprep _marks_resolve
 asprites _mc_choose
-ccompose _motion_skip
+38 _motion_skip
+38 _ms_marks
+38 _ms_pal
 15 _moveCamera
 muxprep _mp_end
 muxprep _mp_scan
