@@ -52,6 +52,7 @@ b2:	.res	4
 .segment	"CODE"
 
 ; N = M * Q (32 bits; M and Q spent)
+.segment	"CODE"
 .proc	_bg_mul: near
 
 	lda	#0
@@ -89,6 +90,7 @@ no:	lda	Q
 
 ; N = N / D, R the remainder (D under $800000, not 0): byte by byte from the top, a byte whose quotient is 0
 ; without its 8 steps; a shorter loop for a divisor under 128
+.segment	"CODE"
 .proc	_bg_div: near
 
 	ldx	#3
@@ -174,6 +176,7 @@ e24:	dex
 .endproc
 
 ; M = |A/X|, sg its sign
+.segment	"CODE"
 .proc	_bg_abs: near
 
 	stx	sg
@@ -197,6 +200,7 @@ pos:	sta	M
 .endproc
 
 ; N (x: 0) or R (x: 4), 4 bytes, negated
+.segment	"CODE"
 .proc	_bg_neg: near
 
 	ldy	#4
@@ -212,6 +216,7 @@ l:	lda	#0
 .endproc
 
 ; M = N (x: 3) or R (x: 7)
+.segment	"CODE"
 .proc	_bg_tom: near
 
 	ldy	#3
@@ -225,6 +230,7 @@ l:	lda	N,x
 .endproc
 
 ; Q and D = u (x: 0) or v (x: 2)
+.segment	"CODE"
 .proc	_bg_uv: near
 
 	lda	u,x
@@ -240,6 +246,7 @@ l:	lda	N,x
 .endproc
 
 ; bg[x] = M (its sign sg) * v / u
+.segment	"CODE"
 .proc	_bg_scale: near
 
 	txa
@@ -261,6 +268,7 @@ l:	lda	N,x
 .endproc
 
 ; bg[x] = N's low 16 bits, sg its sign
+.segment	"CODE"
 .proc	_bg_putn: near
 
 	bit	sg
@@ -280,6 +288,7 @@ pos:	lda	N
 .endproc
 
 ; N (3 bytes; carry: over) = bg[x] squared + bg[x + 2] squared (each under $1000)
+.segment	"CODE"
 .proc	_bg_ss: near
 
 	jsr	_bg_sq
@@ -305,6 +314,7 @@ add:	lda	N,x
 .endproc
 
 ; N (3 bytes) = bg[x] squared (x kept)
+.segment	"CODE"
 .proc	_bg_sq: near
 
 	lda	bg,x
@@ -336,6 +346,7 @@ big:	sta	M+1
 .endproc
 
 ; the line ptr1 -> ptr2: s, e, u, su, a, dd
+.segment	"CODE"
 .proc	_bg_edge: near
 
 	ldx	#2
@@ -412,6 +423,7 @@ done:	rts
 .endproc
 
 ; r = the line's nearest point to p
+.segment	"CODE"
 .proc	_bg_point: near
 
 	lda	u+2
@@ -531,6 +543,7 @@ done:	rts
 .endproc
 
 ; r past an end of the line: that end, carry set
+.segment	"CODE"
 .proc	_bg_past: near
 
 	ldx	#r-bg
@@ -571,6 +584,7 @@ v0:	asl	a
 .endproc
 
 ; p = the point at pj of those at y on the C stack
+.segment	"CODE"
 .proc	_bg_getp: near
 
 	jsr	_bg_arg
@@ -593,6 +607,7 @@ l:	lda	(ptr1),y
 .endproc
 
 ; that point = r
+.segment	"CODE"
 .proc	_bg_putr: near
 
 	jsr	_bg_arg
@@ -615,6 +630,7 @@ l:	lda	r,x
 .endproc
 
 ; ptr1 = the pointer at y on the C stack, plus pj points
+.segment	"CODE"
 .proc	_bg_arg: near
 
 	lda	pj
@@ -631,6 +647,7 @@ l:	lda	r,x
 .endproc
 
 ; ptr1, ptr2 = the ends of side ed (0, 4, 8, 12) of the box whose pointer is at y on the C stack
+.segment	"CODE"
 .proc	_bg_side: near
 
 	lda	ed
@@ -656,6 +673,7 @@ l:	lda	r,x
 .endproc
 
 ; void closestPtOnLine(const Point16 *start, const Point16 *end, const Point16 *p, Point16 *result)
+.segment	"CODE"
 .proc	_closestPtOnLine: near
 
 	jsr	pushax
@@ -685,6 +703,7 @@ l:	lda	r,x
 .endproc
 
 ; void closestPtsOnBox(const BoxCoords *box, const Point16 *pts, Point16 *out, u16 *dist, u8 n)
+.segment	"CODE"
 .proc	_closestPtsOnBox: near
 
 	sta	np
@@ -783,6 +802,7 @@ ds3:	sta	(ptr1),y
 .endproc
 
 ; A: (p2.y - p1.y) * (p3.x - p1.x) <= (p3.y - p1.y) * (p2.x - p1.x), the points at ptr1, ptr2, ptr3
+.segment	"CODE"
 .proc	_bg_slope: near
 
 	ldy	#3		; s: p2 - p1 (x, y); e: p3 - p1
@@ -837,6 +857,7 @@ v0:	asl	a
 .endproc
 
 ; N = bg[x] * bg[y], signed
+.segment	"CODE"
 .proc	_bg_prod: near
 
 	tya
@@ -876,6 +897,7 @@ pos:	rts
 .endproc
 
 ; u8 compareSlope(const Point16 *p1, const Point16 *p2, const Point16 *p3)
+.segment	"CODE"
 .proc	_compareSlope: near
 
 	sta	ptr3
@@ -899,6 +921,7 @@ pos:	rts
 .endproc
 
 ; carry set: p is out of the box (at 4 on the C stack) by more than A
+.segment	"CODE"
 .proc	_bg_out: near
 
 	sta	tt
@@ -968,6 +991,7 @@ no:	clc
 
 ; u8 boxTest(const BoxCoords *b, int x, int y, u8 threshold): 0 x, y out of the box's bounds by more than
 ; threshold; 2 in the box; else 1
+.segment	"CODE"
 .proc	_boxTest: near
 
 	pha
@@ -1014,6 +1038,7 @@ r0:	ldx	#0
 .endproc
 
 ; u16 isqrt(u16 n): the floor of the square root
+.segment	"CODE"
 .proc	_isqrt: near
 
 	sta	N

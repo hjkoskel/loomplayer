@@ -6,7 +6,7 @@
 #   $0801-$CFFF  MAIN: resident code, data, BSS (engine state, index), then the heap up to the C stack
 #   $D000-$DFFF  I/O (the REU's registers)
 #   $E000-$EFFF  HIBSS: the index, the trace's and the replay's buffers, the scratch buffer
-#   $F000-$FEFF  the overlay window (the KERNAL is out once the loader is installed)
+#   $F000-$FAFF  the overlay window (the KERNAL is out once the loader is installed)
 FEATURES {
     STARTADDRESS: default = $0801;
 }

@@ -73,7 +73,7 @@ test: $(BUILD)/tools/mkspike
 	cd tools && go test ./...
 
 .PHONY: all spike spike-run spike-check test bench disks disks-check diskplan loader-check browser-check browser-check-reu p4-host-check \
-	p3-host-check p3-heap-check p3-check ovlplan optab ovlplan-p4 p4-check p4-check-par
+	p3-host-check p3-heap-check p3-check optab ovlplan-p4 p4-check p4-check-par
 .PRECIOUS: $(SPIKE)/f%.vic
 
 # phase 0 check: every spike frame in VICE equals loomrt's C64 render, pixel for pixel
@@ -182,9 +182,10 @@ browser-check-reu: $(BUILD)/browser.prg disks
 	python3 tools/vice/browser.py --reu $< $(BUILD)/browser-reu $$(cat $(DISKS)/disks.list)
 
 # --- phase 3: the interpreter (src/engine; LOOM64PORT.md 15) ---
-# The engine's code runs from REU overlays: cc65's output is split by tools/ovl/ovlsplit.py after
-# the plan src/engine/overlays.plan (which functions stay resident, which bank the others are in),
-# made by `make ovlplan` from a replay's call sequence on the PC.
+# The engine's code runs from REU overlays: cc65's output is split by tools/ovl/ovlsplit.py after phase 4's
+# plan (which functions stay resident, which bank the others are in: src/engine/overlays-p4.plan, make
+# ovlplan-p4, and src/p4/overlays.extra; what this build does not have is passed over). It had a plan of its own,
+# which fell behind the code; now what builds phase 4 builds this too.
 P3 := $(BUILD)/p3
 P3_FRAMES ?= 7100
 P3_INPUT := $(LOOMRT)/tests/play/practice.input
@@ -196,19 +197,18 @@ GFX_H := src/gfx/compose.h
 ENGINE_S := $(ENGINE_C:src/engine/%.c=$(OBJ)/p3/cc/%.s) src/engine/vmcore.s src/engine/rng.s \
 	src/engine/boxgeo.s src/engine/vars.s src/engine/camstill.s # (the interpreter's loop: vm.c's on the PC; the random
 	# steps: loop.c's; the boxes' geometry: boxes.c's; the variables: vm.c's; the camera's test: camera.c has none)
-OVL_PLAN := src/engine/overlays.plan
+OVL_PLAN := src/engine/overlays-p4.plan
 OVL_WINDOW := 0xF000
-OVL_SIZE := 3840
+OVL_SIZE := 2816 # (as P4_OVL_SIZE: its banks, 23 in each 64 KB of the REU's 256 KB for them)
 OVL_REU := 0x140000
-OVL_RESIDENT ?= 1500
 # the search leaves each bank this much room for code that grows a little before the next plan
 OVL_MARGIN := 256
 CC65 := cc65 -t c64 -Oirs
 # (every source compiled with -O is checked for a cc65 optimizer bug first: tools/cc65lint.py)
 CC65LINT := python3 tools/cc65lint.py
 
-# the test build's own code and the resource manager are split too (src/p3/overlays.extra)
-P3_EXTRA := src/p3/overlays.extra
+# the test build's own code and the resource manager are split too
+P3_EXTRA := src/p4/overlays.extra
 P3_S := $(ENGINE_S) $(OBJ)/p3/cc/main.s $(OBJ)/p3/cc/res.s $(OBJ)/p3/cc/resheap.s $(OBJ)/p3/cc/reu.s \
 	$(OBJ)/p3/cc/gfxstub.s
 
@@ -252,7 +252,7 @@ $(OBJ)/p3/once/d1581bin.o: src/lib/d1581bin.s $(BUILD)/d1581.bin
 $(OBJ)/p3/once/flonce.o: src/lib/flonce.s
 	mkdir -p $(dir $@)
 	ca65 -t c64 -o $@ $<
-P3_OBJ := $(P3_S:$(OBJ)/p3/cc/%.s=$(OBJ)/p3/split/%.o) $(OBJ)/p3/split/stubs.o $(OBJ)/lib/ovl.o \
+P3_OBJ := $(addprefix $(OBJ)/p3/split/,$(notdir $(P3_S:.s=.o))) $(OBJ)/p3/split/stubs.o $(OBJ)/lib/ovl.o \
 	$(OBJ)/lib/rhfind.o $(OBJ)/lib/heap.o $(OBJ)/lib/unlz.o $(OBJ)/lib/crc16.o $(OBJ)/lib/fastload.o \
 	$(OBJ)/p3/once/d1581bin.o $(OBJ)/p3/once/flonce.o
 .PRECIOUS: $(OBJ)/p3/split/%.s
@@ -312,24 +312,11 @@ $(BUILD)/genoptab: tools/genoptab/genoptab.c $(LOOMRT)/src/disasm.c
 optab: $(BUILD)/genoptab
 	$(BUILD)/genoptab > src/engine/optab.h
 
-# the overlay plan: the call sequence of the replay on the PC (an instrumented p3host), the functions'
-# cc65 sizes, and a search (tools/ovl/ovlsearch.c)
+# the overlay plan's search (tools/ovl/ovlsearch.c; ovlplan-p4 below: the call sequence of the replay on the PC, an
+# instrumented p3host, and the functions' cc65 sizes)
 $(P3)/ovlsearch: tools/ovl/ovlsearch.c
 	mkdir -p $(P3)
 	$(CC) -O2 -o $@ $<
-ovlplan: $(ENGINE_S) $(P3)/ovlsearch $(P3)/replay.bin $(BUILD)/loom.l64res
-	mkdir -p $(P3)/lst
-	for s in $(ENGINE_S); do ca65 -t c64 -l $(P3)/lst/$$(basename $$s .s).lst -o $(P3)/lst/x.o $$s; done
-	$(P3HOST_CC) -O0 -no-pie -finstrument-functions -finstrument-functions-exclude-file-list=tools/p3/host.c \
-		-finstrument-functions-exclude-function-list=getClassData -o $(P3)/p3seq tools/p3/host.c $(ENGINE_C) $(GFX_C) src/lib/resheap.c \
-		tools/ovl/callseq.c
-	CALLSEQ=$(P3)/callseq.bin $(P3)/p3seq $(BUILD)/loom.l64res $(P3)/replay.bin $(P3)/seq.trace
-	nm $(P3)/p3seq > $(P3)/p3seq.nm
-	python3 tools/ovl/ovlplan.py $(P3)/lst $(P3)/callseq.bin $(P3)/p3seq.nm $(P3)/ovl.in $(OVL_RESIDENT) \
-		$$(($(OVL_SIZE) - $(OVL_MARGIN)))
-	(echo "# loom64 overlay plan (make ovlplan; tools/ovl): bank and function, bank 0 resident"; \
-		$(P3)/ovlsearch $(P3)/ovl.in) > $(OVL_PLAN)
-
 # phase 3 check: the test build replays the practice input in VICE (2 MB REU); its trace must equal loomrt's
 p3-check: $(BUILD)/p3.prg $(P3)/replay.bin $(BUILD)/loom.l64src disks
 	python3 tools/vice/p3.py $< $(P3)/replay.bin $(P3)/ref.trace $(BUILD)/loom.l64src $(P3)/vice $(P3_FRAMES) \

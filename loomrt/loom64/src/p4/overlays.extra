@@ -1,5 +1,5 @@
-# loom64 phase 4 test build: as src/p3/overlays.extra, with the heap's compaction in a bank of its own (the
-# engine's are in src/engine/overlays-p4.plan: its window is 3 KB). Resident: what the hot paths use (res_get on a heap hit,
+# loom64 phase 3 and 4 test builds: the banks of code outside the engine, and what is placed by hand in it (the
+# rest of the engine's are in src/engine/overlays-p4.plan). Resident: what the hot paths use (res_get on a heap hit,
 # res_keep, rh_find, the REU transfers, the trace writer, the hooks), and what runs before the KERNAL
 # is out (main; the loader's install is in ONCE).
 # The banks here are named (or 0, resident): `make ovlplan-p4` plans around these placements, and

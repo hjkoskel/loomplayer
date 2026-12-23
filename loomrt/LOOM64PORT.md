@@ -843,6 +843,9 @@ checkpoints. `make p3-host-check` (the same engine on the PC, `tools/p3/host.c`)
   the caller's bank again. The plan comes from a search (`tools/ovl/ovlsearch.c`) over the replay's
   call sequence measured on the PC: 4.3 KB resident, 61 engine banks (+ 6 of the resource manager
   and the test build), about 16 KB of DMA a tick on average.
+  (Since 2026-12-23 this build takes phase 4's plan, `src/engine/overlays-p4.plan` with `src/p4/overlays.extra`: 76
+  banks of at most 2,816 bytes, 23 in each 64 KB of the REU; the heap 29,187 bytes. Its own plan, and `make ovlplan`,
+  are gone: the plan fell behind the engine's code, and the build failed from 2026-12-22 on.)
 - **The heap** (`src/lib/resheap.c`, shared with the PC build): first fit, least recently used
   evicted, kept blocks (room logic, the running global script) placed high; before evicting it
   **compacts** (blocks that are not kept slide down). Without compaction the heap fragmented: a size

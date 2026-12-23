@@ -2274,7 +2274,16 @@ assembly between them.
     equal through 28,608, 49,314 and 63,946 and their pictures equal (30 each), in the usual build to loomrt's, at the
     game's pace to the PC's.
   - **Found on the way:** the phase 3 test program (`p3.prg`) has not built since the bank copies' change of
-    2026-12-22 (its older plan lacks functions, and `vars.s` is there twice). Its PC check passes. Not repaired.
+    2026-12-22 (its older plan lacks functions, and `vars.s` is there twice). Its PC check passes.
+- **The phase 3 test program builds again (2026-12-23, `Makefile`, `src/engine/boxgeo.s`).**
+  - **Why it failed:** its own overlay plan was from before the engine's assembly, so functions without a place landed in the bank
+    before them (`ovlsplit.py` stops there) or filled banks up; and the engine's `.s` files were linked unsplit, so `vars.s`'s
+    functions were there twice.
+  - **Now it takes the p4 build's plan and placements,** so what builds p4 builds it too. Its own plan
+    (`overlays.plan`, `src/p3/overlays.extra`) and `make ovlplan` are gone. `boxgeo.s` names the segment before each function.
+  - **The game, the test build and p4 are byte for byte the same.** The heap of `p3.prg`: 29,187 bytes.
+  - **Checks:** `p3-check`: the C64's trace equals loomrt's through frame 7100 (1,744 s of C64 time, the C stack 284 of
+    512 used); `p3-heap-check`: equal with that heap and AddressSanitizer; `p3-host-check` equal.
 
 ### 9. Real hardware
 
