@@ -69,9 +69,6 @@ void res_fetch(unsigned long at, unsigned len, unsigned char *dst);
 #endif
 /* a resource's chain header (u16 stored length, u16 unpacked length, u16 CRC-16) into h; 1 = fine */
 unsigned char res_head(const unsigned char *e, unsigned char *h);
-/* stored bytes from off (as res_read counts) LZ-unpacked into dst, unpacked of them; 1 = they were
- * exactly the packed stream (bigger than the scratch buffer: unpacked from the REU through it) */
-unsigned char res_unpack(const unsigned char *e, unsigned off, unsigned stored, unsigned char *dst, unsigned unpacked);
 /* a resource whose unpacked bytes have passed their CRC once (src/p4/plat.c big_load) while its chain
  * was in the REU: unpacking it from there again gives the same bytes. With set 0: 1 if it is so (and
  * the chain still in the REU); with set 1 it is marked so (nothing without an REU). Not for resources

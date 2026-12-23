@@ -10,7 +10,7 @@ import (
 // loom64's resource types (the index's type byte; the engine's resource manager uses the same numbers)
 const (
 	rtRoomLogic = 1 // the room chunk without its images (l64export RLOG) and local scripts (roomSplit)
-	rtRoomBG    = 2 // background cells + z-plane, in column blocks (roomBG)
+	rtRoomBG    = 2 // background cells by rows + z-plane by columns, in blocks (roomBG)
 	rtRoomObj   = 3 // object images, their z-planes, verb image numbers (roomObjects), in blocks (blocked)
 	rtCostume   = 4 // tables (packed) + cel data (unpacked, first-draw order) (costumeForm)
 	rtScript    = 5 // a global script, unchanged
@@ -19,7 +19,7 @@ const (
 	// rtResident: loaded once at boot: 0 font, 1 colours, 2 global objects, 3 SID driver, 4 the game
 	// charset's widths (u8 n, u8 height, n widths); 5 its glyphs, n x 8 bytes (read when a script
 	// makes a cursor from a character)
-	rtResident = 8
+	rtResident   = 8
 	rtCelList    = 9  // a room's cels to read at room entry (roomCelList)
 	rtRoomLocals = 10 // a room's local scripts, each packed by itself (roomSplit)
 	rtLast       = rtRoomLocals
@@ -36,8 +36,8 @@ func (r resID) String() string { return fmt.Sprintf("%s %d", typeNames[r.typ], r
 // resource: what goes on disk (stored), and what the engine ends up with (unpacked, its CRC)
 type resource struct {
 	resID
-	unpacked []byte // the resource as the engine uses it (rtRoomBG: the cells, block after block)
-	stored   []byte // on disk: LZ of unpacked; rtRoomBG: the block container as it is kept in memory
+	unpacked []byte // the resource as the engine uses it
+	stored   []byte // on disk: LZ of unpacked; rtRoomBG, rtRoomObj: in blocks (blocked)
 }
 
 func (r *resource) blocks() int { return (chainHeader + len(r.stored) + 253) / 254 }
@@ -49,56 +49,32 @@ func packed(id resID, b []byte) *resource {
 // cells of a rectangle, row-major as the pack stores them
 func put16(b []byte, v int) []byte { return append(b, byte(v), byte(v>>8)) }
 
-// roomBG: the background as column blocks, so scrolling decodes only what comes into view.
+// roomBG: the background as the C64 keeps it in its REU beside the room's objects, so that a room is
+// ready as soon as it is unpacked (a row of the screen's cells is one transfer, and so is a z-plane column).
 //
-//	u8 wc, u8 hc, u8 bg, u8 columns per block, u8 blocks, u16 offset[blocks+1] (from the start),
-//	then each block: LZ of its columns; a column is hc*8 bitmap bytes (cell by cell, top down),
-//	hc screen bytes, hc colour bytes, then hc*8 z-plane bytes (one per line, bit 7 leftmost).
-const bgColsPerBlock = 4
+//	u8 wc, u8 hc, u8 bg, 7 zeros (as long as a cell: a block then holds whole cells), the cells row by
+//	row (8 bitmap bytes, screen, colour), then the z-plane column by column (hc*8 bytes, one per line,
+//	bit 7 leftmost)
+//
+// packed in blocks (blocked).
+const bgHeader = cellBytes
 
 func roomBG(room int, c *cells, m *mask) (*resource, error) {
 	if m == nil || m.strips != c.wc || m.h != c.hc*8 {
 		return nil, fmt.Errorf("room %d: z-plane does not match the cells", room)
 	}
-	col := func(x int) []byte {
-		var b []byte
-		for y := 0; y < c.hc; y++ {
-			o := (y*c.wc + x) * cellBytes
-			b = append(b, c.data[o:o+8]...)
-		}
-		for y := 0; y < c.hc; y++ {
-			b = append(b, c.data[(y*c.wc+x)*cellBytes+8])
-		}
-		for y := 0; y < c.hc; y++ {
-			b = append(b, c.data[(y*c.wc+x)*cellBytes+9])
-		}
+	if c.wc > 255 || c.hc > 255 {
+		return nil, fmt.Errorf("room %d: too large", room)
+	}
+	b := make([]byte, bgHeader, bgHeader+c.wc*c.hc*(cellBytes+8))
+	b[0], b[1], b[2] = byte(c.wc), byte(c.hc), byte(c.bg)
+	b = append(b, c.data[:c.wc*c.hc*cellBytes]...)
+	for x := 0; x < c.wc; x++ {
 		for y := 0; y < m.h; y++ {
 			b = append(b, m.data[y*m.strips+x])
 		}
-		return b
 	}
-	nb := (c.wc + bgColsPerBlock - 1) / bgColsPerBlock
-	if c.wc > 255 || c.hc > 255 || nb > 255 {
-		return nil, fmt.Errorf("room %d: too large", room)
-	}
-	hdr := []byte{byte(c.wc), byte(c.hc), byte(c.bg), bgColsPerBlock, byte(nb)}
-	var unpacked, body []byte
-	var offs []int
-	start := len(hdr) + 2*(nb+1)
-	for b := 0; b < nb; b++ {
-		var u []byte
-		for x := b * bgColsPerBlock; x < (b+1)*bgColsPerBlock && x < c.wc; x++ {
-			u = append(u, col(x)...)
-		}
-		unpacked = append(unpacked, u...)
-		offs = append(offs, start+len(body))
-		body = append(body, lz.Pack(u)...)
-	}
-	offs = append(offs, start+len(body))
-	for _, o := range offs {
-		hdr = put16(hdr, o)
-	}
-	return &resource{resID: resID{rtRoomBG, room}, unpacked: unpacked, stored: append(hdr, body...)}, nil
+	return blocked(resID{rtRoomBG, room}, b)
 }
 
 // roomObjects: the room's object images (cells drawn over the room), their own z-planes, and which
@@ -192,24 +168,27 @@ func roomObjects(room int, p *pack, g *logic, verbs map[int]verbRef) (*resource,
 	return blocked(resID{rtRoomObj, room}, append(head, data...))
 }
 
-// objBlock: the unpacked bytes in one block of a blocked resource
-const objBlock = 1024
+// blockSize: the unpacked bytes in one block of a blocked resource (a whole number of cells)
+const blockSize = 1280
 
-// blocked: b packed in blocks of objBlock bytes, each by itself, so the C64 can unpack it into the REU
+// maxObjects: the largest room objects resource the C64 has a place for (src/gfx/compose.h BIG_VOBJ_SIZE)
+const maxObjects = 0x7000
+
+// blocked: b packed in blocks of blockSize bytes, each by itself, so the C64 can unpack it into the REU
 // through a small buffer (src/p4/plat.c big_load; LOOM64PORT.md 16.4). Stored: u8 blocks, u16 offset
 // of each block and of the end (from the start of the stored form), the blocks.
 func blocked(id resID, b []byte) (*resource, error) {
-	nb := (len(b) + objBlock - 1) / objBlock
+	nb := (len(b) + blockSize - 1) / blockSize
 	if nb > 255 {
 		return nil, fmt.Errorf("%v: %d bytes, too many blocks", id, len(b))
 	}
 	var blocks [][]byte
 	for i := 0; i < nb; i++ {
-		end := (i + 1) * objBlock
+		end := (i + 1) * blockSize
 		if end > len(b) {
 			end = len(b)
 		}
-		blocks = append(blocks, lz.Pack(b[i*objBlock:end]))
+		blocks = append(blocks, lz.Pack(b[i*blockSize:end]))
 	}
 	st := []byte{byte(nb)}
 	at := 1 + 2*(nb+1)

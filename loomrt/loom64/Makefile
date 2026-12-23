@@ -358,7 +358,7 @@ $(OBJ)/p4/cc/plat.s: src/p4/plat.c src/gfx/compose.h src/lib/res.h src/lib/reu.h
 # (the assembly modules split into banks with their callers: the plan's search reads their sizes too)
 P4_ASM := src/p4/apic.s src/p4/spx.s src/p4/big.s src/p4/paint.s src/p4/cenc.s src/p4/bmg.s
 P4_S := $(ENGINE_S) $(GFX_S) $(OBJ)/p4/cc/main.s $(OBJ)/p3/cc/res.s $(OBJ)/p3/cc/resheap.s $(OBJ)/p3/cc/reu.s \
-	$(OBJ)/p4/cc/plat.s $(P4_ASM)
+	$(OBJ)/p4/cc/plat.s $(P4_ASM) $(OBJ)/p4/unlz.s
 # The search plans around src/p4/overlays.extra's placements. The heap pays for resident code and 5
 # bytes a bank (the bank table): the search prices a resident byte at P4_OVL_LAMBDA bytes copied in its
 # sample of ticks (10,000: the plan copies 8% less than the one before, and the heap is 264 bytes
@@ -385,6 +385,10 @@ ovlplan-p4: $(ENGINE_S) $(GFX_S) $(P3)/ovlsearch $(P3)/replay.bin $(BUILD)/loom.
 	(echo "# loom64 overlay plan, phase 4 (make ovlplan-p4; tools/ovl): bank and function, bank 0 resident"; \
 		$(P3)/ovlsearch $(P4)/ovl.in $(P4)/plan.start $(P4_OVL_LAMBDA) $(P4_OVL_BANKS)) > $(P4_OVL_PLAN)
 P4_EXTRA := src/p4/overlays.extra
+# the unpacker that copies through the REU (its 128 bytes there: after big memory, src/p3/main.c LZ_COPY)
+$(OBJ)/p4/unlz.s: src/lib/unlz.s
+	mkdir -p $(dir $@)
+	(echo 'LZ_REU = $$FECC00'; cat $<) > $@
 $(OBJ)/p4/split/stubs.s: $(P4_S) $(P4_OVL_PLAN) $(P4_EXTRA) cfg/p4.cfg.in tools/ovl/ovlsplit.py
 	mkdir -p $(OBJ)/p4/split
 	python3 tools/ovl/ovlsplit.py $(P4_OVL_PLAN),$(P4_EXTRA) cfg/p4.cfg.in $(OBJ)/p4/p4.cfg $@ $(OBJ)/p4/split \
@@ -408,7 +412,7 @@ $(OBJ)/p4/asm/spx.o: src/p4/spx.s
 	mkdir -p $(dir $@)
 	ca65 -t c64 -o $@ $<
 P4_OBJ := $(addprefix $(OBJ)/p4/split/,$(notdir $(P4_S:.s=.o))) $(OBJ)/p4/split/stubs.o $(OBJ)/p4/asm/ovl.o \
-	$(OBJ)/lib/rhfind.o $(OBJ)/lib/heap.o $(OBJ)/lib/unlz.o $(OBJ)/lib/crc16.o $(OBJ)/lib/fastload.o $(OBJ)/p3/once/d1581bin.o \
+	$(OBJ)/lib/rhfind.o $(OBJ)/lib/heap.o $(OBJ)/lib/crc16.o $(OBJ)/lib/fastload.o $(OBJ)/p3/once/d1581bin.o \
 	$(OBJ)/p3/once/flonce.o $(OBJ)/p4/asm/iofont.o $(OBJ)/p4/asm/spr.o $(OBJ)/p4/asm/disp.o
 .PRECIOUS: $(OBJ)/p4/split/%.s
 $(BUILD)/p4.prg: $(P4_OBJ)
@@ -465,6 +469,15 @@ $(OBJ)/game/cc/plat.s: src/p4/plat.c src/gfx/compose.h src/lib/res.h src/lib/reu
 $(OBJ)/game/big.s: src/p4/big.s
 	mkdir -p $(dir $@)
 	(echo "GAME = 1"; cat $<) > $@
+# (its 128 bytes of the REU: src/game/main.c LZ_COPY)
+$(OBJ)/game/unlz.s: src/lib/unlz.s
+	mkdir -p $(dir $@)
+	(echo 'LZ_REU = $$1DFC00'; cat $<) > $@
+# (the start-up's own: src/game/boot.s)
+$(OBJ)/game/asm/unlzonce.o: src/lib/unlz.s
+	mkdir -p $(dir $@)
+	(echo 'LZ_ONCE = 1'; sed -e 's/"CODE"/"ONCE"/' -e 's/_unlz/_once_unlz/g' $<) > $(OBJ)/game/unlzonce.s
+	ca65 -t c64 -o $@ $(OBJ)/game/unlzonce.s
 $(OBJ)/game/asm/%.o: src/game/%.s
 	mkdir -p $(dir $@)
 	ca65 -t c64 -o $@ $<
@@ -476,7 +489,7 @@ $$(OBJ)/$(1)/cc/main.s: src/game/main.c $$(ENGINE_H) src/gfx/compose.h src/lib/f
 	$$(CC65) -DGAME $(2) -o $$@ $$<
 $(1)_S := $$(ENGINE_S) $$(OBJ)/game/cc/compose.s $$(OBJ)/$(1)/cc/main.s $$(OBJ)/p3/cc/res.s $$(OBJ)/p3/cc/resheap.s \
 	$$(OBJ)/p3/cc/reu.s $$(OBJ)/game/cc/plat.s src/p4/apic.s src/p4/spx.s $$(OBJ)/game/big.s src/p4/paint.s src/p4/cenc.s src/p4/bmg.s \
-	src/game/diskmsg.s
+	src/game/diskmsg.s $$(OBJ)/game/unlz.s
 $$(OBJ)/$(1)/split/stubs.s: $$($(1)_S) $$(P4_OVL_PLAN) $$(GAME_EXTRA) cfg/p4.cfg.in tools/ovl/ovlsplit.py
 	mkdir -p $$(OBJ)/$(1)/split
 	python3 tools/ovl/ovlsplit.py $$(P4_OVL_PLAN),$$(GAME_EXTRA) cfg/p4.cfg.in $$(OBJ)/$(1)/$(1).cfg $$@ \
@@ -486,10 +499,10 @@ $$(OBJ)/$(1)/split/%.o: $$(OBJ)/$(1)/split/%.s
 	ca65 -t c64 -o $$@ $$<
 .PRECIOUS: $$(OBJ)/$(1)/split/%.s
 $(1)_OBJ := $$(addprefix $$(OBJ)/$(1)/split/,$$(notdir $$($(1)_S:.s=.o))) $$(OBJ)/$(1)/split/stubs.o $$(OBJ)/lib/ovl.o \
-	$$(OBJ)/lib/rhfind.o $$(OBJ)/lib/heap.o $$(OBJ)/lib/unlz.o $$(OBJ)/lib/crc16.o $$(OBJ)/lib/fastload.o \
+	$$(OBJ)/lib/rhfind.o $$(OBJ)/lib/heap.o $$(OBJ)/lib/crc16.o $$(OBJ)/lib/fastload.o \
 	$$(OBJ)/p3/once/d1581bin.o $$(OBJ)/p3/once/flonce.o $$(OBJ)/p4/asm/iofont.o $$(OBJ)/p4/asm/spr.o \
 	$$(OBJ)/p4/asm/disp.o $$(OBJ)/game/asm/irq.o $$(OBJ)/game/asm/boot.o \
-	$$(OBJ)/game/asm/sid.o
+	$$(OBJ)/game/asm/sid.o $$(OBJ)/game/asm/unlzonce.o
 $$(BUILD)/$(1)/$(1).prg: $$($(1)_OBJ)
 	mkdir -p $$(dir $$@)
 	$$(CL65) -C $$(OBJ)/$(1)/$(1).cfg -m $$(BUILD)/$(1)/$(1).map -Ln $$(BUILD)/$(1)/$(1).lbl -o $$@ $$($(1)_OBJ)

@@ -11,8 +11,9 @@
  *   $000000-$0FFFFF  the resource cache (src/lib/res.c)
  *   $100000-$13FFFF  big memory below BIG_APIC (src/p4/plat.c)
  *   $140000-$17FFFF  the overlay banks (src/game/boot.s loads them)
- *   $180000-$1D1FFF  big memory from BIG_APIC on (the cell cache last)
+ *   $180000-$1D8FFF  big memory from BIG_APIC on (a verb image's room's objects last)
  *   $1DB400-$1DFBFF  the resource cache's spill area (src/lib/res.c res_spill)
+ *   $1DFC00-$1DFC7F  the unpacker's copies (src/lib/unlz.s; the Makefile's LZ_REU)
  *   $1E0000-$1E32FF  the heap's compaction stage (src/lib/resheap.c rh_stash)
  *   $1E3400-$1E371F  the screen's rows 0-1 under a disk request or the load bar (ui_cover)
  *   $1E4000-$1EFFFF  (GAME_REPLAY) the replay, as the test builds' (tools/p3/replay.py)
@@ -44,13 +45,14 @@
 #define HEAP_STAGE_SIZE 0x3300u
 #define IRQ_STAGE 0x1f0000ul /* (src/game/irq.s IRQ_STAGE_BANK) */
 #define SPILL 0x1db400ul /* (res_spill: RES_SPILL_MAX bytes, up to the heap's stage) */
-typedef char spill_fits[SPILL + RES_SPILL_MAX <= HEAP_STAGE ? 1 : -1];
+#define LZ_COPY 0x1dfc00ul
+typedef char spill_fits[SPILL + RES_SPILL_MAX <= LZ_COPY && LZ_COPY + 128 <= HEAP_STAGE ? 1 : -1];
 #define UI_SAVE 0x1e3400ul /* rows 0-1 as they were: 640 bytes of bitmap, 80 of screen, 80 of colour */
 #define REPLAY 0x1e4000ul
 #define REPLAY_END 0x1f0000ul
 #define STOP_AT 0x1fff00ul
 #define VIC_OUT 0x1f1000ul /* (GAME_REPLAY) the VIC-II state at the stop: u32 the tick, then LOOMVIC2 */
-typedef char reu_layout[BIG_SIZE - BIG_APIC <= HEAP_STAGE - 0x180000ul && HEAP_STAGE + HEAP_STAGE_SIZE <= UI_SAVE &&
+typedef char reu_layout[BIG_SIZE - BIG_APIC <= SPILL - 0x180000ul && HEAP_STAGE + HEAP_STAGE_SIZE <= UI_SAVE &&
                         UI_SAVE + 800 <= REPLAY ? 1 : -1];
 
 /* for a harness (the test builds' places, tools/vice/p3.py) */

@@ -6,11 +6,12 @@
 ;   3. the file "LOOM64.OVL" from disk 1's directory (track 40 from sector 3, the 1581's), read with the
 ;      fast loader: the overlay banks' REU image (the build's .ovl) as tools/ovlpack packs it: a byte,
 ;      the pieces; each piece a word unpacked, a word packed, then that many bytes of loom64 LZ
-;      (src/lib/unlz.s); piece k is unpacked to OVL_REU + k * $800 (2 KB: never across 64 KB).
+;      (src/lib/unlz.s, a copy of its own here: the game's is in a bank); piece k is unpacked to
+;      OVL_REU + k * $800 (2 KB: never across 64 KB).
 ; Interrupts stay off from here to main's irq_start: fl_buf ($0300) covers the KERNAL's vectors. A
 ; message stops the machine (with the KERNAL, before main). GPLv2+.
         .constructor ovl_boot, 6
-        .import _fl_status, _fl_read, _fl_buf, _unlz, _heap_start
+        .import _fl_status, _fl_read, _fl_buf, _once_unlz, _heap_start
         .importzp _fl_t, _fl_s, _lz_src, _lz_dst, ptr1, ptr2, tmp1, tmp2, tmp3, tmp4
 
 CHROUT  = $ffd2
@@ -126,7 +127,7 @@ load:   jsr first
         sta _lz_dst+1
         lda ulen
         ldx ulen+1
-        jsr _unlz
+        jsr _once_unlz
         lda #<UNP               ; into the REU
         sta REU+2
         lda #>UNP

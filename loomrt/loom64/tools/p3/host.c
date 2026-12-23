@@ -121,22 +121,17 @@ u8 big_same(u32 addr, const void *p, u16 len) {
 }
 u32 big_load(u8 type, u8 id, u32 addr, u8 *buf, u16 size, u8 *crcLo, u8 *crcHi) {
 	const Res *r = find(type, id);
-	u32 n = 0;
 	memset(buf, 0x5a, size); /* (the C64 unpacks through them: nothing may count on what they held) */
 	memset(crcLo, 0x5b, 256);
 	memset(crcHi, 0x5c, 256);
 	if (!r) return 0;
-	if (type == RT_ROOM_BG) { /* its header (in the stored form), then the columns */
-		if (r->storedSize < 5) return 0;
-		memcpy(big + addr, r->stored, 5);
-		n = 5;
-	}
-	if (addr + n + r->size > BIG_SIZE || (type != RT_ROOM_BG && addr + r->size > addr + 0x10000)) {
+	if (size < 1296 || addr + r->size > BIG_SIZE || (addr & 0xFFFF) + r->size > 0x10000 ||
+	    (addr >= BIG_VOBJ && addr + r->size > BIG_VOBJ + BIG_VOBJ_SIZE)) {
 		fprintf(stderr, "big_load %d/%d: %u bytes\n", type, id, r->size);
 		abort();
 	}
-	memcpy(big + addr + n, r->p, r->size);
-	return n + r->size;
+	memcpy(big + addr, r->p, r->size);
+	return r->size;
 }
 void disp_get(u8 row, Cell *cells) { memcpy(cells, disp[row], sizeof(disp[row])); }
 void disp_put(u8 row, const Cell *cells) { memcpy(disp[row], cells, sizeof(disp[row])); }

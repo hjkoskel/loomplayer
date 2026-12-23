@@ -143,26 +143,29 @@ static unsigned char check(const unsigned char *e) {
 	return crc16 == U16(e + 8) ? 0 : 4;
 }
 
+#define BLOCK 1280u /* (tools/mkdisks blocked) */
+
 /* unpacks the resource in STORED into OUT and adds it to the CRC; returns 0 or 3 (runs with no ROM or
  * I/O: it must not call the KERNAL) */
 static unsigned char unpack(const unsigned char *e, unsigned stored, unsigned unpacked) {
 	unsigned total, n;
-	unsigned char b, nb, cols, wc;
-	if (e[0] == RT_ROOM_BG) {
-		/* u8 wc, hc, bg, columns per block, blocks, u16 offsets[blocks+1], the blocks */
-		wc = STORED[0], cols = STORED[3], nb = STORED[4];
+	unsigned char b, nb;
+	if (e[0] == RT_ROOM_BG || e[0] == RT_ROOM_OBJ) {
+		/* u8 blocks, u16 offsets[blocks+1], each block BLOCK bytes packed (the last one the rest); the CRC
+		 * is of the stored form */
+		nb = STORED[0];
 		total = 0;
 		for (b = 0; b < nb; b++) {
-			n = (wc - b * cols < cols ? wc - b * cols : cols) * STORED[1] * 18u;
-			lz_src = STORED + U16(STORED + 5 + 2 * b);
+			n = unpacked - total < BLOCK ? unpacked - total : BLOCK;
+			lz_src = STORED + U16(STORED + 1 + 2 * b);
 			lz_dst = OUT;
 			unlz(n);
-			if (lz_src != STORED + U16(STORED + 7 + 2 * b)) return 3;
-			crc16_ptr = OUT;
-			crc16_add(n);
+			if (lz_src != STORED + U16(STORED + 3 + 2 * b)) return 3;
 			total += n;
 		}
-		if (total != unpacked) return 3;
+		if (total != unpacked || U16(STORED + 1 + 2 * nb) != stored) return 3;
+		crc16_ptr = STORED;
+		crc16_add(stored);
 	} else if (e[0] == RT_COSTUME) {
 		/* u16 tables length, u16 packed length, the packed tables, then the cel area as it is */
 		total = U16(STORED);
@@ -175,21 +178,6 @@ static unsigned char unpack(const unsigned char *e, unsigned stored, unsigned un
 		memcpy(OUT + total, STORED + 4 + n, unpacked - total);
 		crc16_ptr = OUT;
 		crc16_add(unpacked);
-	} else if (e[0] == RT_ROOM_OBJ) {
-		/* u8 blocks, u16 offsets[blocks+1], each block 1,024 bytes packed (the last one the rest) */
-		nb = STORED[0];
-		total = 0;
-		for (b = 0; b < nb; b++) {
-			n = unpacked - total < 1024 ? unpacked - total : 1024;
-			lz_src = STORED + U16(STORED + 1 + 2 * b);
-			lz_dst = OUT;
-			unlz(n);
-			if (lz_src != STORED + U16(STORED + 3 + 2 * b)) return 3;
-			crc16_ptr = OUT;
-			crc16_add(n);
-			total += n;
-		}
-		if (total != unpacked || U16(STORED + 1 + 2 * nb) != stored) return 3;
 	} else if (e[0] == RT_ROOM_LOCALS) {
 		/* per script: u16 length, u16 packed length, u16 CRC-16, packed (the chain's CRC: all of them) */
 		total = 0;

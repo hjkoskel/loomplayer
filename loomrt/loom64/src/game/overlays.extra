@@ -22,6 +22,8 @@ resget _res_read
 resget _res_reu_at
 resget _refill
 resget _unpack
+resget _unlz
+resget _unlz_stream
 resalloc _rh_init
 rescompact _compact
 resalloc _rh_alloc
@@ -82,8 +84,13 @@ rareops _o_saveLoadGame
 rareops _o_saveLoadVars
 resload _res_load
 bigload _big_load
+bigload _stored
+copy _unlz
+copy _unlz_stream
 textprep _text_prepare
 textprep _marks_resolve
+textprep _frame_rows
+textprep _rows_mark
 muxprep _av_fill
 muxprep _mux_prepare
 muxprep _mp_scan

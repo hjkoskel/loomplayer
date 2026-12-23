@@ -279,18 +279,20 @@ Built in phase 1; how it ended up (the formats are in the sources named):
      image copied, for both whole-game playthroughs.
 2. **Convert to C64 forms** (`mkdisks/forms.go`):
    - room logic: unchanged (the scripts, objects, boxes);
-   - room background: column blocks (4 columns, each LZ-packed on its own): per column the cells'
-     bitmap, screen and colour bytes and the z-plane rows. Scrolling decodes only the columns coming
-     into view, and the room stays packed in memory;
-   - room objects: the object images (cells), their own z-planes, and the room's verb images;
+   - room background (since 2026-12-23; column blocks before): as the game keeps it in the REU, so nothing
+     is sorted at a room's entry: a 10-byte header (width and height in cells, background colour, zeros),
+     the cells row by row (10 bytes each: bitmap, screen, colour), then the z-plane column by column;
+   - room objects: the object images (cells), their own z-planes, and the room's verb images. Backgrounds and
+     objects are packed in blocks of 1,280 bytes unpacked (`blocked`: u8 blocks, u16 offsets, the blocks), and
+     their CRC is that of the packed bytes (every other resource's: of the unpacked);
    - costumes: the original structure, its frame entries pointing at loom64 cels. A cel is the original
      12-byte header (positions stay in game pixels) plus the half-width slots, column-major RLE;
    - verb images: Loom shows the picture of any object the player picks, so all 595 are kept. The 9
      that several rooms share (the distaff's) are resources; the rest go with their room;
    - sounds: relocatable blobs. The driver, font, colours and global object table are resident, loaded
      at boot.
-3. **Compress**: loom64's own byte-oriented LZ (`tools/lz`; 6502 decoder `src/lib/unlz.s`, 160
-   bytes). Its tokens are literal runs, near matches (1-byte offset) and far matches (2-byte offset),
+3. **Compress**: loom64's own byte-oriented LZ (`tools/lz`; 6502 decoder `src/lib/unlz.s`, 175
+   bytes; the game's, which copies runs of 6 bytes and more by the REU, 412). Its tokens are literal runs, near matches (1-byte offset) and far matches (2-byte offset),
    chosen by an optimal parse.
 4. **Lay out the disks** (`mkdisks/layout.go`):
    1. The practice playthrough is cut **in time**: each disk holds everything a run of consecutive room
@@ -1204,7 +1206,8 @@ slow; without an REU (phase 9) each local script loaded is a disk read.
   (`big_load` takes the buffer; the PC build fills it with garbage, so the picture check would see a
   conflict): backgrounds were already in blocks; **room objects are now packed in 1 KB blocks too**
   (`tools/mkdisks` `blocked`; the disk checks read the form). That costs 377 disk blocks (disk 2 has
-  439 free, one swap per playthrough as before).
+  439 free, one swap per playthrough as before). (Since 2026-12-23 both have blocks of 1,280 bytes, unpacked
+  in place in `celBuf`.)
 - **Its overlay plan** (`make ovlplan-p4`, `src/engine/overlays-p4.plan`): the compose's calls made the
   search's input 1 GB (hours); the plan is made from every 16th tick (`ovlplan.py` EVERY), 65 MB. The
   heap's compaction has a bank of its own (`src/p4/overlays.extra`). Function addresses always go
@@ -1297,7 +1300,7 @@ slow; without an REU (phase 9) each local script loaded is a disk read.
     only then).
   - The room's cells are kept by rows too (`BIG_BGR`, made at the room's load): `gfx_room_background`
     copies each window row in one transfer (it was a transfer and a 32-bit multiply per cell). Engine
-    alone, ticks 1–3000: 4,828 → 4,091 s.
+    alone, ticks 1–3000: 4,828 → 4,091 s. (Since 2026-12-23 the disk has them by rows: no `BIG_BGR`.)
   - `processActors`' exchange sort computes each actor's key once (it multiplied in `long`s for every
     comparison): 4,091 → 3,575 s (1.19 s a tick).
   - `dp_build`: each hardware sprite's users are listed once (the use just above is looked for among

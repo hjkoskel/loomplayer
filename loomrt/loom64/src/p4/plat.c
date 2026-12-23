@@ -111,9 +111,25 @@ static void crc_table(void) {
 	} while (++i);
 }
 
-/* a background (u8 wc, hc, bg, columns per block, blocks, u16 offsets[blocks+1], the blocks) or an
- * objects resource (u8 blocks, u16 offsets[blocks+1], blocks of 1,024 bytes: tools/mkdisks blocked),
- * block by block through buf; the CRC of the whole is checked (crc_block, its table in crcLo, crcHi) */
+/* a resource in blocks (u8 blocks, u16 offsets[blocks+1], the blocks, each of BLOCK bytes unpacked, the last one
+ * the rest: tools/mkdisks blocked) into big memory, block by block through buf. The first time, the CRC of its
+ * stored form is checked (crc_block, its table in crcLo, crcHi). A block is unpacked in place, its packed bytes
+ * at buf's end: what is left of them is never longer than what is left to write and a byte a 128 of it (all as
+ * literals would be that), so 16 bytes more than a block are enough. (No other bank is copied in for a
+ * block: the unpacker has a copy in this one, src/game/overlays.extra.) */
+#define BLOCK 1280u
+extern unsigned char *lz_src, *lz_dst;
+#pragma zpsym("lz_src")
+#pragma zpsym("lz_dst")
+void __fastcall__ unlz(unsigned len);
+static const u8 *blE;
+static u32 blAt; /* its stored form's place in the REU (0: not there) */
+/* len bytes of it from off */
+static u8 stored(u16 off, u16 len, u8 *to) {
+	if (!blAt) return res_read(blE, off, len, to);
+	res_fetch(blAt + off, len, to);
+	return 1;
+}
 #if defined(CTIME) && defined(__CC65__) /* (a measurement: src/gfx/compose.c ctLoad) */
 static u32 big_load_(u8 type, u8 id, u32 addr, u8 *buf, u16 size, u8 *crcLo, u8 *crcHi);
 void __fastcall__ ct_load(u8 end);
@@ -128,16 +144,13 @@ u32 big_load(u8 type, u8 id, u32 addr, u8 *buf, u16 size, u8 *crcLo, u8 *crcHi) 
 static
 #endif
 u32 big_load(u8 type, u8 id, u32 addr, u8 *buf, u16 size, u8 *crcLo, u8 *crcHi) {
-	static u8 h[6], hdr[5], o[4];
-	const u8 *e;
-	u16 unpacked, total = 0, n, head;
-	u8 b, nb, checked;
-	if (type != RT_ROOM_BG && type != RT_ROOM_OBJ) return 0;
-	e = res_need(type, id);
-	if (!e || !res_head(e, h)) return 0;
+	static u8 h[6], nb;
+	static u16 at, n, left, len;
+	blE = res_need(type, id);
+	if (!blE || !res_head(blE, h)) return 0;
+	blAt = res_reu_at(blE);
 	/* (checked once from the REU's chain: the same bytes again, no CRC, no table for it) */
-	checked = res_checked(e, 0);
-	if (!checked) {
+	if (!res_checked(blE, 0)) {
 		ctl = crcLo, cth = crcHi;
 		if (crcMade) { /* (made once, kept in big memory) */
 			big_get(BIG_CRCT, ctl, 256);
@@ -148,33 +161,32 @@ u32 big_load(u8 type, u8 id, u32 addr, u8 *buf, u16 size, u8 *crcLo, u8 *crcHi) 
 			big_put(BIG_CRCT + 256, cth, 256);
 			crcMade = 1;
 		}
-	}
-	unpacked = U16(h + 2);
-	if (type == RT_ROOM_BG) {
-		if (!res_read(e, 0, 5, hdr)) return 0;
-		big_put(addr, hdr, 5);
-		addr += 5;
-		nb = hdr[4], head = 5;
-	} else {
-		if (!res_read(e, 0, 1, hdr)) return 0;
-		nb = hdr[0], head = 1;
-	}
-	crc16 = 0xFFFF;
-	for (b = 0; b < nb; b++) {
-		if (!res_read(e, head + 2 * b, 4, o)) return 0;
-		if (type == RT_ROOM_BG) n = (hdr[0] - b * hdr[3] < hdr[3] ? hdr[0] - b * hdr[3] : hdr[3]) * hdr[1] * 18u;
-		else n = unpacked - total < 1024 ? unpacked - total : 1024;
-		if (n > size || !res_unpack(e, U16(o), U16(o + 2) - U16(o), buf, n)) return 0;
-		if (!checked) {
+		crc16 = 0xFFFF;
+		for (at = 0, left = U16(h); left; at += n, left -= n) {
+			n = size;
+			if (left < n) n = left;
+			if (!stored(at, n, buf)) return 0;
 			cp = buf, cn = n;
 			crc_block();
 		}
-		big_put(addr + total, buf, n);
-		total += n;
+		if (crc16 != U16(h + 4)) return 0;
+		res_checked(blE, 1);
 	}
-	if (total != unpacked || (!checked && crc16 != U16(h + 4))) return 0;
-	if (!checked) res_checked(e, 1);
-	return type == RT_ROOM_BG ? 5ul + total : total;
+	if (!stored(0, 1, &nb) || nb > 127 || !stored(1, 2 * nb + 2, crcLo)) return 0;
+	for (left = U16(h + 2); nb; nb--, crcLo += 2) { /* (crcLo: the offsets now) */
+		n = BLOCK;
+		if (left < n) n = left;
+		at = U16(crcLo), len = U16(crcLo + 2) - at;
+		if (len > size) return 0;
+		lz_src = buf + size - len, lz_dst = buf;
+		if (!stored(at, len, lz_src)) return 0;
+		unlz(n);
+		if (lz_src != buf + size) return 0;
+		big_put(addr, buf, n);
+		addr += n, left -= n;
+	}
+	if (left) return 0;
+	return U16(h + 2);
 }
 
 /* disp_put, disp_get: src/p4/disp.s */

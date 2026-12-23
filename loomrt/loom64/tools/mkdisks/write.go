@@ -23,9 +23,18 @@ func crc16(b []byte) uint16 {
 }
 
 // chainHeader: the 6 bytes before a resource's stored form in its chain: u16 stored length, u16 unpacked
-// length, u16 CRC-16 of the unpacked data (rtRoomBG: unpacked is its blocks one after another). Offsets
+// length, u16 CRC-16 of the unpacked data (rtRoomBG, rtRoomObj: of the stored form, a third as long: the
+// C64 checks it before it unpacks them; the others it unpacks into its heap and checks there). Offsets
 // inside a stored form (background blocks, costume cels) count from after the header.
 const chainHeader = 6
+
+// crc: the CRC in a resource's chain header
+func (r *resource) crc() uint16 {
+	if r.typ == rtRoomBG || r.typ == rtRoomObj {
+		return crc16(r.stored)
+	}
+	return crc16(r.unpacked)
+}
 
 // writeDisk writes the disk's resources as chains (chainHeader, then the stored form) and its index,
 // a chain from 17/0, which the engine keeps in memory:
@@ -44,7 +53,7 @@ func writeDisk(img *d64.Image, d *disk, l *layout, where map[resID]uint16, index
 		var data []byte
 		data = put16(data, len(r.stored))
 		data = put16(data, len(r.unpacked))
-		data = put16(data, int(crc16(r.unpacked)))
+		data = put16(data, int(r.crc()))
 		data = append(data, r.stored...)
 		pos, _, err := img.Chain(data, d64.Pos{})
 		if err != nil {

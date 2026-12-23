@@ -2235,6 +2235,47 @@ assembly between them.
     stretches' traces equal through 28,608, 49,314 and 63,946 and their pictures equal (30 each), in the usual build to
     loomrt's, at the game's pace to the PC's.
 
+- **Faster room entry (2026-12-23, `src/gfx/compose.c` `room_ready`, `frame_rows`, `src/p4/plat.c` `big_load`,
+  `src/lib/unlz.s`, `tools/mkdisks`).**
+  - **Why:** in ticks 1–1500 (386.2 s) the nine room changes took 108 s, 5 ticks each: the disk 22 s, the first full
+    picture 21 s, unpacking 14 s, checksums 8 s, sorting the room's cells by rows 8 s, the rest scripts and loading.
+  - **The first picture redraws only what changed.** A room change made all 25 rows again, though the 7 under the room stay
+    the same. Now another background colour marks the room's rows, another palette the rows with a box or a letter
+    of a changed colour; only another layout marks them all.
+  - **The disk has the background as the game keeps it** (cells by rows, then the z-plane by columns): nothing is sorted
+    at the entry. **The disks changed: the program and both disks belong together.** Still two, with one swap a
+    playthrough; free blocks 469 → 471 and 249 → 412.
+  - **The checksum of backgrounds and objects is of the packed bytes** (about a third as many).
+  - **The last four rooms stay unpacked in the REU:** of the 177 room entries of Practice 83 are to one of them. No load at
+    all then, nor for a verb picture from one of them.
+  - **The unpacker copies runs of 6 bytes and more by the REU:** 24.5 → 14.2 cycles a byte for backgrounds. It is in the
+    resource loader's bank, with a copy in `big_load`'s; the start-up has one of its own. The disk checks and the browser
+    keep plain loops. A block is unpacked in place, without the detour through the scratch buffer.
+  - **C64, ticks 1–1500: 386.2 → 342.9 s** (the redraw −16.1, the disk format, checksum and kept rooms −22.5, the unpacker
+    −4.7). The nine room changes 107.7 → 66.4 s: back to a room known 8.1–9.0 → 2.5–3.8 s, a new one
+    9.7–19.4 → 6.3–15.2 s.
+  - **Late in the game**, 300 ticks each without a room change: about as before. At the game's pace and skips 77.8 / 115.0 /
+    161.0 → 78.0 / 111.8 / 161.1 s; the usual test build 117.9 / 179.2 / 234.3 → 117.9 / 179.2 / 236.9 s (the last 1% slower:
+    not looked into).
+  - **The heap grew by 174 bytes:** game 11,439 → 11,613, gametest 10,986 → 11,160, p4 13,621 → 13,795.
+  - **What is left of a new room's time:** the disk (22 s over the nine), the scripts (14 s), the bitmap (4 s),
+    unpacking (4 s), checksums (3 s).
+  - **Checks:** every picture of both playthroughs equal to the code before it on the PC, at the game's pace (5,537 and
+    5,279) and composing each tick (70,160 and 70,071); the traces too; `p4-host-check` and `full-host-check` equal. 38
+    random games of 70,000 ticks, with the palette or the layout changed alone about 9,000 times each, 32 of them also
+    with a banner's colours changed and verb pictures of the last rooms drawn: all equal. Of 20 deliberate errors 15
+    found; the other 5 show nothing (the room's rows are marked twice over; four only change which place a room is
+    loaded into). The unpacker in a 6502 and REU simulator: 11,124 streams, each packed resource of the disks among
+    them, equal in both versions, nothing written outside. `disks-check` and `loader-check`: 764 resources fine; the
+    browser's screenshots show the rooms as before (three name the other disk; else only the raster's timing, as between
+    two runs of one browser). On the C64 0 pixels differ at 151, 355 and 1495; 458 at 1331, the same ones as before; the
+    VIC-II states equal. 5 of 5 live presses drawn in the next tick; `game-disk-check` as before (its 7 pixels are
+    older); the 6502 stack 62 bytes free to tick 4,900, the C stack 319 of 512 used at most. The late stretches' traces
+    equal through 28,608, 49,314 and 63,946 and their pictures equal (30 each), in the usual build to loomrt's, at the
+    game's pace to the PC's.
+  - **Found on the way:** the phase 3 test program (`p3.prg`) has not built since the bank copies' change of
+    2026-12-22 (its older plan lacks functions, and `vars.s` is there twice). Its PC check passes. Not repaired.
+
 ### 9. Real hardware
 
 1. **The machine:** a PAL C64 (or C64C) with:

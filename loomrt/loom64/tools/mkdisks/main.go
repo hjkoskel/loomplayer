@@ -485,19 +485,26 @@ func run(l64src, pakPath, sndPath string, usePaths []string, outDir, bootPath st
 	fmt.Printf("%-16s %5d %9d %9d (%2.0f%%)\n", "total", tot[0], tot[1], tot[2], 100*float64(tot[2])/float64(tot[1]))
 	fmt.Printf("verb images: %d shared, %d with their room (objects that can show one: %d seen in the playthroughs)\n", len(vimgOrder), ownVerbs, seenVerbs)
 	fmt.Printf("costume cels the C64 pack lacks: %d\n", missingCels)
-	maxStored, maxUnpacked, maxBlock := 0, 0, 0
+	maxStored, maxUnpacked, maxRoom := 0, 0, 0
 	for _, r := range res {
 		maxStored = max(maxStored, len(r.stored))
 		if r.typ == rtRoomBG {
-			nb := int(r.stored[4])
-			for b := 0; b < nb; b++ {
-				maxBlock = max(maxBlock, int(le.Uint16(r.stored[5+2*b+2:]))-int(le.Uint16(r.stored[5+2*b:])))
+			n := len(r.unpacked)
+			if o := res[resID{rtRoomObj, r.id}]; o != nil {
+				n += len(o.unpacked)
 			}
+			maxRoom = max(maxRoom, n)
 		} else {
 			maxUnpacked = max(maxUnpacked, len(r.unpacked))
 		}
+		if r.typ == rtRoomObj && len(r.unpacked) > maxObjects {
+			return fmt.Errorf("%v: %d bytes, more than its place in the REU (src/gfx/compose.h BIG_VOBJ)", r.resID, len(r.unpacked))
+		}
 	}
-	fmt.Printf("largest resource on disk %d bytes, unpacked %d (background blocks: up to %d bytes packed)\n", maxStored, maxUnpacked, maxBlock)
+	fmt.Printf("largest resource on disk %d bytes, unpacked %d (a room's background and objects: %d)\n", maxStored, maxUnpacked, maxRoom)
+	if maxRoom > 0x10000 {
+		return fmt.Errorf("a room's background and objects take %d bytes: the C64 keeps them in 64 KB of its REU", maxRoom)
+	}
 	fmt.Printf("spare (no playthrough uses them): %d resources, %d blocks\n", len(every), everyBlocks)
 	if len(otherRooms) > 0 {
 		fmt.Printf("rooms read while in another room (not bundled): %v\n", sortedInts(otherRooms))

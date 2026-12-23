@@ -276,7 +276,7 @@ static u8 paintAny;       /* a row has painted sprites in it (fx FX_P) */
 static u8 paintN;         /* the leftover sprites it painted (their records in BIG_PAINTSIG) */
 static u8 scrDirty[ROWS]; /* screen rows: verb cells (1 changed; 2 cells cleared: changed if the row's cells
                            * are not those shown, BIG_VSHOWN; text_prepare decides) */
-static u8 allDirty;       /* everything (gfx_load, gfx_reset, a change in the frame's layout or palette) */
+static u8 allDirty;       /* everything (gfx_load, gfx_reset, a change in the frame's layout) */
 
 /* ---- the room under the camera ---- */
 
@@ -284,7 +284,6 @@ static int rcRoom = -1, winX0, maskH;
 static u8 apN[2]; /* (compose_sprites: the actors kept in each buffer) */
 static u16 maskGen; /* goes up with each change to the z-plane under the camera (BIG_WMASK, winX0, maskH) */
 static u8 rcW, rcH, rcBg, haveRc;
-static u32 objLen;
 
 
 /* Work memory, shared by what is never in use at the same time:
@@ -298,10 +297,11 @@ typedef struct {
 	u8 i, j;
 	int start;
 } Run;
-/* the layout of the frame: a change means every row is composed again */
+/* the frame: its layout, the room's background colour, the palette */
 typedef struct {
 	int screenB, screenH;
-	u8 roomShown, room0, haveRc, rcBg, rcH, pal[16];
+	u8 roomShown, room0, haveRc, rcH; /* (up to here: a change means every row; the rest: frame_rows) */
+	u8 rcBg, pal[16];
 } Frame;
 /* an actor's cel and the actor (gfx_actor_cel, gfx_actor_end) */
 typedef struct {
@@ -471,6 +471,7 @@ enum { PG_RC = offsetof(union compose_w, t.pgr), PG_RD = offsetof(union compose_
 #define baseD W.a.baseD
 #define PD W.a.pd
 typedef char cell_is_10_bytes[sizeof(Cell) == 10 ? 1 : -1]; /* (gfx_room_background: bm, scr, col) */
+typedef char block_fits[CEL_BUF >= 1280 + 16 ? 1 : -1]; /* (big_load's, its blocks) */
 typedef char crc_tables_fit[SPR_H * PIC_W >= 256 && AP_KEY >= 256 ? 1 : -1]; /* (big_load's: pic, kbuf) */
 #define dOrd W.d.ord
 #define dNx W.d.nx
@@ -527,129 +528,60 @@ u16 rbN; /* (a measurement: the backgrounds loaded) */
 #else
 #define TCE(i)
 #endif
-void gfx_room_background(void) {
-	static u8 hdr[5];
-	static u8 k, kn, *cs, *o, *out;
+/* The rooms kept unpacked in big memory, each in 64 KB of its own: its background (tools/mkdisks roomBG: a
+ * header as long as a cell, the cells row by row, the z-plane column by column), then its objects. A door
+ * often leads back (a playthrough enters 177 rooms, 83 of them one of the four before): such a room is
+ * ready at once. rmOrd: the places, the one used last first; a new room takes the last one. */
+static const u8 rmBanks[RM_N] = RM_BANKS;
+static u8 rmRoom[RM_N]; /* (0: none) */
+static u16 rmObj[RM_N]; /* its objects' offset (0: they could not be read) */
+static u8 rmOrd[RM_N] = { 0, 1, 2, 3 };
+static u8 rmBank;  /* rcRoom's */
+static u16 objAt;
 #ifdef __CC65__
-	static u8 *tSo, *tCo;
+#define ROOM_GET(off, dst, len) (bigBank = rmBank, big_getb(off, dst, len))
 #else
-	static u8 j;
+#define ROOM_GET(off, dst, len) big_get(big16((u32)rmBank << 16, off), dst, len)
 #endif
-	static u16 so, co;
-	static u8 *col, *zero; /* (statics: cc65 reaches them without its stack helpers) */
+static void room_ready(void) {
+	static u8 i, s;
+	static u32 at, n;
+	for (i = 0; i < RM_N - 1 && rmRoom[rmOrd[i]] != (u8)rcRoom; i++) ;
+	s = rmOrd[i];
+	for (; i; i--) rmOrd[i] = rmOrd[i - 1];
+	rmOrd[0] = s;
+	rmBank = rmBanks[s];
+#ifndef __CC65__
+	if (pclog()) fprintf(pcl, "R %d %u %u %d %d\n", rcRoom, rcW, rcH, pclTick, rmRoom[s] == (u8)rcRoom);
+#endif
+	if (rmRoom[s] != (u8)rcRoom) {
+		rmRoom[s] = 0, rmObj[s] = 0;
+		at = (u32)rmBank << 16;
+		n = big_load(RT_ROOM_BG, (u8)rcRoom, at, celBuf, CEL_BUF, pic, kbuf);
+		if (n && big_load(RT_ROOM_OBJ, (u8)rcRoom, at + n, celBuf, CEL_BUF, pic, kbuf)) rmObj[s] = (u16)n, rmRoom[s] = (u8)rcRoom;
+	}
+	objAt = rmObj[s];
+}
+void gfx_room_background(void) {
+	static u8 hdr[3];
+	static u16 so, co, colBytes, rowBytes; /* (statics: cc65 reaches them without its stack helpers) */
+	static u8 *col, *zero;
 	static u8 wc, hc, c, ry;
-	static u16 colBytes, rowBytes;
-	static u32 src, dst;
 	static int rx, lo, hi;
 	col = celBuf, zero = pic;
 	wc = (u8)DIV8(G.roomWidth), hc = (u8)DIV8(G.roomHeight);
 	if (rcRoom != G.roomResource || rcW != wc || rcH != hc) {
 		rcW = wc, rcH = hc, rcRoom = G.roomResource;
-#ifndef __CC65__
-		if (pclog()) fprintf(pcl, "R %d %u %u %d\n", rcRoom, wc, hc, pclTick);
-#endif
 		haveRc = 1;
 #if defined(CTIME) && defined(__CC65__)
 		rbN++;
 #endif
 		rcBg = 0;
 		maskH = G.roomHeight;
-		if (big_load(RT_ROOM_BG, (u8)rcRoom, BIG_BG, celBuf, CEL_BUF, pic, kbuf)) {
-			big_get(BIG_BG, hdr, 5);
-			if (hdr[0] == wc && hdr[1] == hc) rcBg = hdr[2] & 15;
-			else gfx_st.missing++;
-		} else {
-			gfx_st.missing++;
-		}
-		objLen = big_load(RT_ROOM_OBJ, (u8)rcRoom, BIG_OBJ, celBuf, CEL_BUF, pic, kbuf);
-		/* its cells by rows (BIG_BGR): a window row is then one transfer. kn columns at a time in the
-		 * scratch union (all free now: one transfer), each row's part of them made after them (one) */
-		colBytes = hc * 18;
-		rowBytes = (u16)wc * sizeof(Cell);
-		if (hc <= 25 && (u32)wc * hc * sizeof(Cell) <= 0x10000UL) {
-			kn = (u8)(sizeof(W) / (colBytes + sizeof(Cell)));
-			for (rx = 0, src = BIG_BG + 5; rx < wc; rx += k, src += (u16)k * colBytes) {
-				k = wc - rx < kn ? (u8)(wc - rx) : kn;
-				big_get(src, (u8 *)&W, (u16)k * colBytes);
-				out = (u8 *)&W + (u16)k * colBytes;
-				for (ry = 0, dst = BIG_BGR + (u32)rx * sizeof(Cell); ry < hc; ry++, dst += rowBytes) {
-					so = hc * 8 - ry * 7, co = so + hc; /* (a column's screen and colour byte of row ry, from its bitmap's) */
-					cs = (u8 *)&W + ry * 8, o = out;
-#ifdef __CC65__
-					/* (each of the k cells: its 8 bitmap bytes, then cs[so] and cs[co]; the three
-					 * pointers step a column, colBytes, and o a cell) */
-					tSo = cs + so, tCo = cs + co;
-					__asm__("lda %v", cs);
-					__asm__("sta ptr1");
-					__asm__("lda %v+1", cs);
-					__asm__("sta ptr1+1");
-					__asm__("lda %v", o);
-					__asm__("sta ptr2");
-					__asm__("lda %v+1", o);
-					__asm__("sta ptr2+1");
-					__asm__("lda %v", tSo);
-					__asm__("sta ptr3");
-					__asm__("lda %v+1", tSo);
-					__asm__("sta ptr3+1");
-					__asm__("lda %v", tCo);
-					__asm__("sta ptr4");
-					__asm__("lda %v+1", tCo);
-					__asm__("sta ptr4+1");
-					__asm__("lda %v", k);
-					__asm__("sta tmp1");
-					__asm__("@cell: ldy #7");
-					__asm__("@b: lda (ptr1),y");
-					__asm__("sta (ptr2),y");
-					__asm__("dey");
-					__asm__("bpl @b");
-					__asm__("iny");
-					__asm__("lda (ptr3),y");
-					__asm__("ldy #8");
-					__asm__("sta (ptr2),y");
-					__asm__("ldy #0");
-					__asm__("lda (ptr4),y");
-					__asm__("ldy #9");
-					__asm__("sta (ptr2),y");
-					__asm__("clc");
-					__asm__("lda ptr1");
-					__asm__("adc %v", colBytes);
-					__asm__("sta ptr1");
-					__asm__("lda ptr1+1");
-					__asm__("adc %v+1", colBytes);
-					__asm__("sta ptr1+1");
-					__asm__("clc");
-					__asm__("lda ptr3");
-					__asm__("adc %v", colBytes);
-					__asm__("sta ptr3");
-					__asm__("lda ptr3+1");
-					__asm__("adc %v+1", colBytes);
-					__asm__("sta ptr3+1");
-					__asm__("clc");
-					__asm__("lda ptr4");
-					__asm__("adc %v", colBytes);
-					__asm__("sta ptr4");
-					__asm__("lda ptr4+1");
-					__asm__("adc %v+1", colBytes);
-					__asm__("sta ptr4+1");
-					__asm__("clc");
-					__asm__("lda ptr2");
-					__asm__("adc #10");
-					__asm__("sta ptr2");
-					__asm__("bcc @n");
-					__asm__("inc ptr2+1");
-					__asm__("@n: dec tmp1");
-					__asm__("bne @cell");
-#else
-					for (j = 0; j < k; j++, cs += colBytes, o += sizeof(Cell)) {
-						memcpy(o, cs, 8);
-						o[8] = cs[so];
-						o[9] = cs[co];
-					}
-#endif
-					big_put(dst, out, (u16)k * sizeof(Cell));
-				}
-			}
-		}
+		room_ready();
+		if (objAt) ROOM_GET(0, hdr, 3);
+		if (objAt && hdr[0] == wc && hdr[1] == hc) rcBg = hdr[2] & 15;
+		else gfx_st.missing++;
 	}
 #if defined(CTIME) && defined(__CC65__)
 	ce(24);
@@ -657,27 +589,22 @@ void gfx_room_background(void) {
 	winX0 = G.screenStartStrip;
 	if (!++maskGen) pcOk = 0; /* (the cache's keys of masked pictures have it) */
 	memset(winDirty, 1, sizeof(winDirty));
-	colBytes = hc * 18;
-	rowBytes = (u16)wc * sizeof(Cell);
 	if (hc > 25) return;
-	if ((u32)wc * hc * sizeof(Cell) > 0x10000UL) { /* (cannot be: BIG_BG holds 18 bytes a cell) */
-		over_limit();
-		return;
-	}
-	/* the z-plane: each column's (column after column in BIG_BG, after its cells) */
+	colBytes = hc * 8;
+	rowBytes = (u16)wc * sizeof(Cell);
+	/* the z-plane's columns, after the header and the cells */
 	memset(zero, 0, 200);
 	lo = winX0 < 0 ? 0 : winX0;
 	hi = winX0 + COLS > wc ? wc : winX0 + COLS;
-	/* (16-bit offsets: BIG_BG is big memory's first 64 KB, BIG_WMASK in one 64 KB: no 32-bit sums) */
-	so = 5 + hc * 10 + (u16)lo * colBytes; /* (column lo's) */
+	so = sizeof(Cell) + hc * rowBytes + (u16)lo * colBytes; /* (column lo's) */
 	for (c = 0, co = 0; c < COLS; c++, co += MASK_STRIDE) {
 		rx = winX0 + c;
 		if (rx >= 0 && rx < wc) {
-			BIG_GET16(BIG_BG, so, col, hc * 8);
-			BIG_PUT16(BIG_WMASK, co, col, hc * 8);
+			ROOM_GET(so, col, colBytes);
+			BIG_PUT16(BIG_WMASK, co, col, colBytes);
 			so += colBytes;
 		} else {
-			BIG_PUT16(BIG_WMASK, co, zero, hc * 8);
+			BIG_PUT16(BIG_WMASK, co, zero, colBytes);
 		}
 	}
 #if defined(CTIME) && defined(__CC65__)
@@ -691,10 +618,10 @@ void gfx_room_background(void) {
 	} else {
 		memset(rowbuf, 0, sizeof(rowbuf));
 	}
-	src = BIG_BGR + (u32)lo * sizeof(Cell);
-	for (ry = 0, dst = BIG_WIN; ry < hc; ry++, src += rowBytes, dst += COLS * sizeof(Cell)) {
-		if (lo < hi) big_get(src, rowbuf + (lo - winX0), (u16)(hi - lo) * sizeof(Cell));
-		big_put(dst, rowbuf, sizeof(rowbuf));
+	so = sizeof(Cell) + (u16)lo * sizeof(Cell);
+	for (ry = 0, co = 0; ry < hc; ry++, so += rowBytes, co += COLS * sizeof(Cell)) {
+		if (lo < hi) ROOM_GET(so, rowbuf + (lo - winX0), (u16)(hi - lo) * sizeof(Cell));
+		BIG_PUT16(BIG_WIN, co, rowbuf, sizeof(rowbuf));
 	}
 }
 
@@ -716,16 +643,16 @@ typedef char gro_in_e[sizeof(struct gro) <= 14 ? 1 : -1]; /* (gfx_room_object's 
 void gfx_room_object(u16 objNr, int x, int y, int w, int h) {
 	static u8 e[14], was8[32];
 	u8 n, k, cy, xc, yc, wc, hc, mx, mw, my, mh, s;
-	u16 cellsOff, maskOff, L, ro, wo; /* (ro, wo: a row's run in BIG_OBJ's and BIG_WIN's 64 KB) */
+	u16 cellsOff, maskOff, L, ro, wo; /* (ro, wo: a row's run in the room's and BIG_WIN's 64 KB) */
 	int c, cx0, cx1;
 	(void)x, (void)y, (void)w, (void)h;
-	if (rcRoom != G.roomResource || !objLen) {
+	if (rcRoom != G.roomResource || !objAt) {
 		gfx_st.missing++;
 		return;
 	}
-	big_get(BIG_OBJ, &n, 1);
+	ROOM_GET(objAt, &n, 1);
 	for (k = 0; k < n; k++) {
-		big_get(BIG_OBJ + 1 + k * 14, e, 14);
+		ROOM_GET(objAt + 1 + k * 14, e, 14);
 		if (RD16(e) == objNr) break;
 	}
 	if (k == n) {
@@ -746,7 +673,7 @@ void gfx_room_object(u16 objNr, int x, int y, int w, int h) {
 		if (my + G_.nL > maskH) G_.nL = maskH > my ? maskH - my : 0;
 		for (G_.L0 = 0; G_.L0 < G_.nL; G_.L0 += G_.nb) {
 			G_.nb = G_.nL - G_.L0 < G_.bl ? G_.nL - G_.L0 : G_.bl;
-			big_get(BIG_OBJ + maskOff + (u32)G_.L0 * mw, celBuf, G_.nb * mw);
+			ROOM_GET(objAt + maskOff + G_.L0 * mw, celBuf, G_.nb * mw);
 			for (s = 0; s < mw; s++) {
 				c = mx + s - winX0;
 				if (c < 0 || c >= COLS || mx + s >= rcW) continue;
@@ -778,11 +705,11 @@ void gfx_room_object(u16 objNr, int x, int y, int w, int h) {
 	if (c + COLS < cx1) cx1 = c + COLS;
 	if (cx0 >= cx1) return;
 	L = (u16)(cx1 - cx0) * sizeof(Cell);
-	ro = cellsOff + (u16)cx0 * sizeof(Cell);
+	ro = objAt + cellsOff + (u16)cx0 * sizeof(Cell);
 	wo = (u16)(xc + cx0 - winX0) * sizeof(Cell) + (u16)yc * (COLS * sizeof(Cell));
 	for (cy = 0; cy < hc; cy++, ro += (u16)wc * sizeof(Cell), wo += COLS * sizeof(Cell)) {
 		if (yc + cy >= rcH) continue;
-		BIG_GET16(BIG_OBJ, ro, celBuf, L);
+		ROOM_GET(ro, celBuf, L);
 		BIG_GET16(BIG_WIN, wo, pic, L);
 		if (memcmp(pic, celBuf, L) == 0) continue; /* (the same: the row stays as it is) */
 		BIG_PUT16(BIG_WIN, wo, celBuf, L);
@@ -1191,8 +1118,9 @@ void gfx_verb_image(int x, int y, u8 room, u16 objNr, u8 widthStrips, int height
 	int sx, sy, x0 = x / 8, y0 = y / 8;
 	u32 base, at = 0;
 	gfx_layer_clear(0, x, y, x + wc * 8 - 1, y + height - 1);
-	if (room == rcRoom && objLen) {
-		base = BIG_OBJ;
+	for (k = 0; k < RM_N && (rmRoom[k] != room || !room); k++) ;
+	if (k < RM_N) {
+		base = ((u32)rmBanks[k] << 16) + rmObj[k];
 	} else {
 		if (vobjRoom != room) {
 			vobjRoom = room;
@@ -3734,6 +3662,13 @@ static void dirty_all(void) {
 }
 
 static Frame lastFrame;
+#ifdef __CC65__
+#pragma bss-name(push, "LOWBSS") /* (not from the heap) */
+#endif
+static u16 ccGen; /* (the cell cache's: another palette, another number) */
+#ifdef __CC65__
+#pragma bss-name(pop)
+#endif
 static u8 rowClash[ROWS], covStart[ROWS], covN[ROWS], covFull;
 
 /* the bitmap: the rows of cells, and what covers each cell (cov) */
@@ -3760,7 +3695,45 @@ static void marks_resolve(void) {
 		}
 	}
 }
+/* the frame's changes since the last compose (compose_bitmap's W.t.bm.fr, lastFrame): another layout: every row;
+ * another background colour: the room's rows (a new room: they are all written anyway); another palette: the
+ * rows with a rectangle or a glyph of a changed colour (all else is stored in C64 colours). The rows under
+ * the room stay on the display at a room's change. */
+static void rows_mark(int y1, int y2) { /* (lines y1 to y2, cut to the screen) */
+	static u8 k, e;
+	if (y2 < 0 || y1 >= SCREEN_H) return;
+	k = 0, e = ROWS - 1;
+	if (y1 > 0) k = (u8)y1 >> 3;
+	if (y2 < SCREEN_H) e = (u8)y2 >> 3;
+	for (; k <= e; k++) scrDirty[k] = 1;
+}
+static void frame_rows(void) {
+	static u8 i, any, ch[16];
+	static const Rect *q;
+	static const Glyph *g;
+#define FR W.t.bm.fr
+	if (covFull || memcmp(&FR, &lastFrame, offsetof(Frame, rcBg)) != 0) allDirty = 1;
+	covFull = 0;
+	for (i = any = 0; i < 16; i++) {
+		ch[i] = FR.pal[i] ^ lastFrame.pal[i];
+		any |= ch[i];
+	}
+	if ((any || allDirty) && !++ccGen) ccGen = 1; /* (the cell cache's entries made before: not found again) */
+	if (!allDirty) {
+		if (FR.rcBg != lastFrame.rcBg) rows_mark(G.screenB, G.screenH - 1);
+		if (any) {
+			if (G.paused || G.restartQuery) allDirty = 1; /* (the banner's colours) */
+			for (i = 0, q = rects; i < nrects; i++, q++)
+				if (q->color != TRANSP && ch[q->color & 15]) rows_mark(q->y1, q->y2);
+			for (i = 0, g = glyphs; i < nglyphs; i++, g++)
+				if (ch[g->color & 15] || (ch[0] && GL_SHADOW(g))) rows_mark(g->y - 1, g->y + 10); /* (as paint_band) */
+		}
+	}
+	lastFrame = FR;
+#undef FR
+}
 static void text_prepare(void) {
+	frame_rows();
 	marks_resolve();
 	TCE(27)
 	laid = 0;
@@ -3832,7 +3805,7 @@ FRAME_MAKE(frame_make_k)
 #ifdef __CC65__
 #pragma bss-name(push, "LOWBSS") /* (not from the heap) */
 #endif
-static u16 ccGen, ccOff; /* (ccOff: the entry's, in BIG_CCACHE's 64 KB) */
+static u16 ccOff; /* (the entry's, in BIG_CCACHE's 64 KB) */
 static const Cell *ccCl; /* (the C64's cc_find and cc_put: the cell; the background; found, or the clash made) */
 static u8 ccBg, ccHit;
 #if defined(CTIME) && defined(__CC65__)
@@ -3842,10 +3815,8 @@ extern u16 ctr[3];
 #pragma bss-name(pop)
 #endif
 typedef char mask_stride_256[MASK_STRIDE == 256 ? 1 : -1]; /* (gfx_room_object: c * MASK_STRIDE as c << 8) */
-typedef char wmask_one_bank[(BIG_WMASK >> 16) == ((BIG_WMASK + COLS * MASK_STRIDE - 1) >> 16) && !(BIG_BG >> 16) &&
-                            BIG_OBJ - BIG_BG <= 0x10000UL ? 1 : -1]; /* (gfx_room_background's z-plane) */
-typedef char win_one_bank[(BIG_WIN >> 16) == ((BIG_WIN + ROWS * COLS * sizeof(Cell) - 1) >> 16) &&
-                          !((u16)BIG_OBJ) && BIG_WIN - BIG_OBJ <= 0x10000UL ? 1 : -1]; /* (gfx_room_object's) */
+typedef char wmask_one_bank[(BIG_WMASK >> 16) == ((BIG_WMASK + COLS * MASK_STRIDE - 1) >> 16) ? 1 : -1]; /* (gfx_room_background's z-plane) */
+typedef char win_one_bank[(BIG_WIN >> 16) == ((BIG_WIN + ROWS * COLS * sizeof(Cell) - 1) >> 16) ? 1 : -1]; /* (gfx_room_object's) */
 typedef char vcells_one_bank[(BIG_VCELLS >> 16) == ((BIG_VCELLS + ROWS * COLS * sizeof(Cell) - 1) >> 16) ? 1 : -1];
 typedef char cc_one_bank[(BIG_CCACHE >> 16) == ((BIG_CCACHE + 127 * 64 + 63) >> 16) && !(BIG_CCACHE & 63) ? 1 : -1];
 #ifdef __CC65__
@@ -4067,11 +4038,6 @@ static u16 compose_bitmap(void) {
 	memcpy(&BM.fr, &W, sizeof(Frame)); /* (key_make's frame_make_k: as it is now) */
 	roomShown = BM.fr.roomShown;
 	if (roomShown && winX0 != G.screenStartStrip) over_limit(); /* (the window was built elsewhere) */
-	if (memcmp(&BM.fr, &lastFrame, sizeof(Frame)) != 0 || covFull) allDirty = 1;
-	if (allDirty && !++ccGen) ccGen = 1; /* (the cell cache's entries made before: not found again) */
-#if defined(CTIME) && defined(__CC65__)
-	if (allDirty) ctr[2]++;
-#endif
 #ifndef __CC65__
 	{ /* (the PC build's check of this: P4_FULL=1 composes every row every time) */
 		static int full = -1;
@@ -4079,11 +4045,12 @@ static u16 compose_bitmap(void) {
 		if (full) allDirty = 1;
 	}
 #endif
-	lastFrame = BM.fr;
-	covFull = 0;
 	ncov = 0;
 	BCE(0xFF)
 	text_prepare();
+#if defined(CTIME) && defined(__CC65__)
+	if (allDirty) ctr[2]++;
+#endif
 	BCE(30)
 	for (r = 0; r < ROWS; r++) {
 		L = r * 8;
@@ -4263,7 +4230,7 @@ static u8 pcFree[2], pcBig; /* (pics_find: the entries it freed, 0xFF none; the 
 #define pcH1 (pic + 2 * PC_N)
 #define pcSl (pic + 3 * PC_N)
 #define pcSh (pic + 4 * PC_N)
-typedef char pc_fits[PCI_SIZE <= sizeof(pic) && PC_N * (u32)PC_DATA <= BIG_BGR - BIG_PCACHE && !(PC_N & (PC_N - 1)) &&
+typedef char pc_fits[PCI_SIZE <= sizeof(pic) && PC_N * (u32)PC_DATA <= 0x20000UL && !(PC_N & (PC_N - 1)) &&
                      PC_N * AP_KEY <= BIG_PCIDX - BIG_PCKEYS && PCI_SIZE <= BIG_UNFIX - BIG_PCIDX && AP_CNT + 32 <= PC_PAIR ? 1 : -1];
 #define PC_BANK (u8)(0x10000UL / PC_DATA) /* (the entries of one 64 KB) */
 

@@ -163,40 +163,51 @@ void ui_wait(void) {
 }
 
 /* --- the room --- */
-static unsigned char hdr[5];              /* wc, hc, bg, columns per block, blocks */
-static unsigned char offs[2 * 80];        /* block offsets */
-static unsigned char packed[1024];        /* a block as stored */
-static unsigned char block[4 * 18 * 18];  /* a block unpacked (4 columns, 18 cells high) */
+#define BLOCK 1280u /* (tools/mkdisks blocked) */
+#define CELL 10
+#define BLOCK_CELLS (BLOCK / CELL)
+static unsigned char hdr[3];              /* wc, hc, bg */
+static unsigned char nblocks;
+static unsigned char offs[2 * 41];        /* block offsets */
+static unsigned char packed[BLOCK + 16];  /* a block as stored (at worst a little longer than unpacked) */
+static unsigned char block[BLOCK];        /* a block unpacked: BLOCK_CELLS cells, the first one of all the header */
 static int curBlock;
+static unsigned bgSize; /* the background unpacked */
 static const unsigned char *bgEntry;
 
 static unsigned char load_block(unsigned char b) {
-	unsigned from, to, cols;
+	unsigned from, to, n;
 	if (curBlock == b) return 1;
 	curBlock = -1;
 	from = offs[2 * b] | offs[2 * b + 1] << 8;
 	to = offs[2 * b + 2] | offs[2 * b + 3] << 8;
-	if (to - from > sizeof(packed) || !res_read(bgEntry, from, to - from, packed)) return 0;
-	cols = hdr[0] - b * hdr[3];
-	if (cols > hdr[3]) cols = hdr[3];
+	if (b >= nblocks || to - from > sizeof(packed) || !res_read(bgEntry, from, to - from, packed)) return 0;
+	n = bgSize - b * BLOCK;
+	if (n > BLOCK) n = BLOCK;
 	lz_src = packed;
 	lz_dst = block;
-	unlz(cols * hdr[1] * 18u);
+	unlz(n);
 	if (lz_src != packed + (to - from)) return 0;
 	curBlock = b;
 	return 1;
 }
 
-/* room column c to screen column x: bitmap, screen RAM and colour RAM of its cells */
-static unsigned char draw_column(unsigned char c, unsigned char x) {
-	unsigned char b = c / hdr[3], r, hc = hdr[1];
-	const unsigned char *col;
-	if (!load_block(b)) return 0;
-	col = block + (c - b * hdr[3]) * hc * 18u;
-	for (r = 0; r < hc; ++r) {
-		memcpy(BITMAP + (ROW0 + r) * 320u + x * 8, col + r * 8, 8);
-		SCREEN[(ROW0 + r) * 40 + x] = col[hc * 8 + r];
-		COLRAM[(ROW0 + r) * 40 + x] = col[hc * 9 + r];
+/* n of the room's columns from c on, to screen column x: bitmap, screen RAM and colour RAM of their cells
+ * (row by row, as they are stored: every block once) */
+static unsigned char draw_columns(unsigned char c, unsigned char n, unsigned char x) {
+	unsigned char r, k;
+	unsigned at, s; /* the cell's place in the background, on the screen */
+	const unsigned char *p;
+	for (r = 0; r < hdr[1]; ++r) {
+		at = (unsigned)r * hdr[0] + c + 1;
+		s = (ROW0 + r) * 40 + x;
+		for (k = 0; k < n; ++k, ++at, ++s) {
+			if (!load_block(at / BLOCK_CELLS)) return 0;
+			p = block + at % BLOCK_CELLS * CELL;
+			memcpy(BITMAP + s * 8, p, 8);
+			SCREEN[s] = p[8];
+			COLRAM[s] = p[9];
+		}
 	}
 	return 1;
 }
@@ -253,7 +264,8 @@ static void fail(unsigned char why, unsigned char room) {
 }
 
 static unsigned char show(unsigned char room) {
-	unsigned char cam, max, x, r;
+	static unsigned char h[6];
+	unsigned char cam, max, r;
 	unsigned t0 = display_frames;
 	char *p;
 	bgEntry = res_need(RT_ROOM_BG, room);
@@ -269,12 +281,15 @@ static unsigned char show(unsigned char room) {
 	/* its logic and cel list into the heap (checked; this browser does not use them) */
 	if (!res_get(RT_ROOM_LOGIC, room)) fail(1, room);
 	if (!res_get(RT_CEL_LIST, room)) fail(2, room);
-	if (!res_read(bgEntry, 0, 5, hdr) || hdr[1] > 18 || hdr[3] > 4 || hdr[4] > 79 ||
-	    !res_read(bgEntry, 5, 2 * (hdr[4] + 1u), offs)) {
+	curBlock = -1;
+	if (res_head(bgEntry, h)) bgSize = h[2] | h[3] << 8;
+	else bgSize = 0;
+	if (!bgSize || !res_read(bgEntry, 0, 1, &nblocks) || nblocks > sizeof(offs) / 2 - 1 ||
+	    !res_read(bgEntry, 1, 2 * (nblocks + 1u), offs) || !load_block(0) || block[1] > 18) {
 		fail(3, room);
 		return 0;
 	}
-	curBlock = -1;
+	memcpy(hdr, block, 3);
 	display_lines = 0; /* the old room's colour must not show over the new one */
 	for (r = ROW0; r < ROW0 + 18; ++r) {
 		memset(BITMAP + r * 320u, 0, 320);
@@ -283,11 +298,10 @@ static unsigned char show(unsigned char room) {
 	}
 	display_bg = hdr[2];
 	display_lines = hdr[1] * 8;
-	for (x = 0; x < 40; ++x)
-		if (!draw_column(x, x)) {
-			fail(4, room);
-			return 0;
-		}
+	if (!draw_columns(0, 40, 0)) {
+		fail(4, room);
+		return 0;
+	}
 	R_FRAMES += display_frames - t0;
 	clear_row(1);
 	loading = 40; /* no bar while scrolling */
@@ -296,7 +310,7 @@ static unsigned char show(unsigned char room) {
 	for (cam = 1; cam <= max; ++cam) {
 		t0 = display_frames;
 		shift_left();
-		if (!draw_column(cam + 39, 39)) {
+		if (!draw_columns(cam + 39, 1, 39)) {
 			fail(4, room);
 			return 0;
 		}

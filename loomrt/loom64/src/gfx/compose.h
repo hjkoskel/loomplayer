@@ -14,8 +14,9 @@ typedef struct {
 } Cell;
 
 /* "big memory": what does not fit beside the engine (the REU on the C64) */
-#define BIG_BG 0x00000UL    /* the room's background, unpacked: 5-byte header, then its columns */
-#define BIG_OBJ 0x10000UL   /* the room's objects resource, unpacked */
+/* (64 KB from 0x00000, 0x10000, 0x30000 and 0x80000: the last rooms' backgrounds and objects: compose.c room_ready) */
+#define RM_N 4
+#define RM_BANKS { 0, 1, 3, 8 }
 #define BIG_WIN 0x20000UL   /* the room's cells under the camera: rows of 40 cells */
 #define BIG_WMASK 0x22800UL  /* its z-plane under the camera: 40 columns of 256 lines */
 #define BIG_VCELLS 0x25000UL /* verb image cells, by screen cell (25 x 40) */
@@ -23,7 +24,6 @@ typedef struct {
 #define BIG_VSHOWN 0x27C00UL /* the verb cells the last compose showed (vbits then: 25 rows of 5 bytes) */
 #define BIG_RECTS 0x27C80UL  /* the rectangles the paint lists were last made from: nrects, then rects */
 #define BIG_PL 0x28000UL     /* each screen row's paint list from the last compose: 1280 bytes a row */
-#define BIG_VOBJ 0x30000UL   /* another room's objects resource (a verb image from there) */
 #define BIG_APIC 0x40000UL  /* the actors' pictures: two buffers of 32 KB (this compose's, the last's), */
 #define BIG_APIC_SIZE 0x8000UL /* then each one's actors' keys (compose_sprites) */
 #define BIG_APKEYS (BIG_APIC + 2 * BIG_APIC_SIZE)
@@ -42,9 +42,10 @@ typedef struct {
 #define BIG_TLAY (BIG_MUXKEY + 0x80UL) /* the last text layout (compose.c layout_text): order, then runs */
 #define TLAY_SIZE 0x1000U /* (the PC build's Run, Glyph: larger) */
 #define BIG_PCACHE 0x60000UL /* the actor picture cache's pictures: 64 of 2 KB (each in one 64 KB) */
-#define BIG_BGR 0x80000UL    /* the room's cells by rows (row after row of its width), made at its load */
 #define BIG_CCACHE 0x90000UL /* the cell cache (compose.c cc_find): 128 entries of 64 bytes */
-#define BIG_SIZE (BIG_CCACHE + 0x2000UL)
+#define BIG_VOBJ (BIG_CCACHE + 0x2000UL) /* another room's objects resource (a verb image from there) */
+#define BIG_VOBJ_SIZE 0x7000UL /* (the largest is 28,506 bytes: tools/mkdisks checks it) */
+#define BIG_SIZE (BIG_VOBJ + BIG_VOBJ_SIZE)
 typedef char big_below_pcache[BIG_TLAY + TLAY_SIZE <= BIG_PCACHE ? 1 : -1];
 typedef char big_under_16m[BIG_SIZE <= 0x1000000UL ? 1 : -1]; /* (src/p4/big.s reads 24 address bits) */
 void big_get(u32 addr, void *dst, u16 len);
@@ -68,10 +69,10 @@ u32 big16(u32 region, u32 off);
 u8 big_same(u32 addr, const void *p, u16 len);
 #define BIG_SAME16(region, off, p, len) big_same(big16(region, off), p, len)
 #endif
-/* a resource, unpacked, into big memory at addr (RT_ROOM_BG: its header first); its length, 0 if
- * there is none. buf (size bytes, at least 1,296: a background block) and crcLo, crcHi (256 bytes
- * each) are the caller's, free until it returns: the C64 unpacks through buf and makes the CRC's
- * table in the others */
+/* a resource in blocks (RT_ROOM_BG, RT_ROOM_OBJ), unpacked, into big memory at addr (in one 64 KB); its length,
+ * 0 if there is none. buf (size bytes, at least a block and 16, 1,296) and crcLo, crcHi (256 bytes each) are the
+ * caller's, free until it returns: the C64 unpacks through buf and has the CRC's table and the blocks' offsets
+ * in the others */
 u32 big_load(u8 type, u8 id, u32 addr, u8 *buf, u16 size, u8 *crcLo, u8 *crcHi);
 
 /* the picture: rows of 40 cells */

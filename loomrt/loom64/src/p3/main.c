@@ -46,7 +46,8 @@
  * upper part (src/p4/plat.c BIG_REU2), below gfx_st */
 #define HEAP_STAGE 0xfecd00ul
 #define HEAP_STAGE_SIZE 0x3300u
-typedef char heap_stage_after_big[0xf90000ul + BIG_SIZE - BIG_APIC <= HEAP_STAGE &&
+#define LZ_COPY 0xfecc00ul /* the unpacker's copies, 128 bytes (src/lib/unlz.s; the Makefile's LZ_REU) */
+typedef char heap_stage_after_big[0xf90000ul + BIG_SIZE - BIG_APIC <= LZ_COPY && LZ_COPY + 128 <= HEAP_STAGE &&
                                   HEAP_STAGE + HEAP_STAGE_SIZE <= GFX_ST_REU ? 1 : -1];
 #else
 #define CACHE_BANKS 0x14

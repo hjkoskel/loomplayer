@@ -408,10 +408,6 @@ unsigned char res_head(const unsigned char *e, unsigned char *h) {
 	return chain_read(e, 0, 6, h);
 }
 
-unsigned char res_unpack(const unsigned char *e, unsigned off, unsigned stored, unsigned char *dst, unsigned unpacked) {
-	return unpack(e, off, stored, dst, unpacked);
-}
-
 /* (the mark: the unpacked copies' table entry with no address and the length $C5C5, which res_load,
  * looking at the address only, takes for none) */
 unsigned char res_checked(const unsigned char *e, unsigned char set) {

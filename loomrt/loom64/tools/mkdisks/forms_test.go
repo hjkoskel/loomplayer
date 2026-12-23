@@ -26,7 +26,7 @@ func TestRLE(t *testing.T) {
 	}
 }
 
-// the background container unpacks, block by block, to the cells and z-plane column by column
+// the background unpacks, block by block, to its header, the cells row by row and the z-plane column by column
 func TestRoomBG(t *testing.T) {
 	r := rand.New(rand.NewSource(3))
 	c := &cells{wc: 13, hc: 3, bg: 6}
@@ -43,27 +43,25 @@ func TestRoomBG(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := res.stored
-	if s[0] != 13 || s[1] != 3 || s[2] != 6 || int(s[3]) != bgColsPerBlock || s[4] != 4 {
-		t.Fatalf("header % x", s[:5])
-	}
 	var all []byte
-	for b := 0; b < int(s[4]); b++ {
-		from, to := int(le.Uint16(s[5+2*b:])), int(le.Uint16(s[7+2*b:]))
-		cols := min(bgColsPerBlock, c.wc-b*bgColsPerBlock)
-		u, err := lz.Unpack(s[from:to], cols*c.hc*18)
+	for b := 0; b < int(s[0]); b++ {
+		from, to := int(le.Uint16(s[1+2*b:])), int(le.Uint16(s[3+2*b:]))
+		u, err := lz.Unpack(s[from:to], min(blockSize, len(res.unpacked)-b*blockSize))
 		if err != nil {
 			t.Fatal(err)
 		}
 		all = append(all, u...)
 	}
-	if !bytes.Equal(all, res.unpacked) {
+	if !bytes.Equal(all, res.unpacked) || len(all) != bgHeader+13*3*18 {
 		t.Fatal("blocks differ from the unpacked form")
 	}
-	// column 5: bitmap of cell (5,1), then screen and colour bytes, then the z-plane
-	col := all[5*c.hc*18:]
-	if !bytes.Equal(col[8:16], c.data[(1*13+5)*10:][:8]) || col[24+2] != c.data[(2*13+5)*10+8] ||
-		col[27+1] != c.data[(1*13+5)*10+9] || col[30+7] != m.data[7*13+5] {
-		t.Fatal("column layout")
+	if !bytes.Equal(all[:bgHeader], []byte{13, 3, 6, 0, 0, 0, 0, 0, 0, 0}) {
+		t.Fatalf("header % x", all[:bgHeader])
+	}
+	// cell (5,1), and column 5 of the z-plane
+	if !bytes.Equal(all[bgHeader+(1*13+5)*10:][:10], c.data[(1*13+5)*10:][:10]) ||
+		all[bgHeader+13*3*10+5*24+7] != m.data[7*13+5] {
+		t.Fatal("layout")
 	}
 }
 
@@ -193,7 +191,7 @@ func TestIndex(t *testing.T) {
 		}
 		got := chain(e[2], e[3])
 		if !bytes.Equal(got[chainHeader:], r.stored) || int(le.Uint16(got)) != len(r.stored) ||
-			int(le.Uint16(got[2:])) != len(r.unpacked) || le.Uint16(got[4:]) != crc16(r.unpacked) {
+			int(le.Uint16(got[2:])) != len(r.unpacked) || le.Uint16(got[4:]) != r.crc() {
 			t.Fatalf("entry %d", i)
 		}
 	}
@@ -253,7 +251,7 @@ func TestRoomSplit(t *testing.T) {
 }
 
 func TestBlocked(t *testing.T) {
-	b := make([]byte, 2*objBlock+300)
+	b := make([]byte, 2*blockSize+300)
 	for i := range b {
 		b[i] = byte(i * 7 / 5)
 	}
@@ -269,9 +267,9 @@ func TestBlocked(t *testing.T) {
 	var got []byte
 	for i := 0; i < nb; i++ {
 		a, e := int(st[1+2*i])|int(st[2+2*i])<<8, int(st[3+2*i])|int(st[4+2*i])<<8
-		n := objBlock
+		n := blockSize
 		if i == nb-1 {
-			n = len(b) - i*objBlock
+			n = len(b) - i*blockSize
 		}
 		u, err := lz.Unpack(st[a:e], n)
 		if err != nil {

@@ -184,6 +184,7 @@ paintlist _gfx_load
 12 _gfx_reset
 17 _gfx_resume
 40 _gfx_room_background
+40 _room_ready
 roomobj _gfx_room_object
 41 _gfx_verb_image
 49 _gfx_vic_dump
