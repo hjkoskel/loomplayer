@@ -11,7 +11,7 @@
  *   $000000-$0FFFFF  the resource cache (src/lib/res.c)
  *   $100000-$13FFFF  big memory below BIG_APIC (src/p4/plat.c)
  *   $140000-$17FFFF  the overlay banks (src/game/boot.s loads them)
- *   $180000-$1DB3FF  big memory from BIG_APIC on (the cell cache last)
+ *   $180000-$1D1FFF  big memory from BIG_APIC on (the cell cache last)
  *   $1DB400-$1DFBFF  the resource cache's spill area (src/lib/res.c res_spill)
  *   $1E0000-$1E32FF  the heap's compaction stage (src/lib/resheap.c rh_stash)
  *   $1E3400-$1E371F  the screen's rows 0-1 under a disk request or the load bar (ui_cover)

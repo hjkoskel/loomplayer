@@ -2,25 +2,25 @@
 ; the PC build). Written as cc65 writes a module, so tools/ovl/ovlsplit.py puts it in a bank with its
 ; caller (src/p4/overlays.extra). GPLv2+.
 ;   u8 paint_px(void): pixel i = y * 4 + x of the cell: keep[i] = bit i of pm (the cover); where it is 0
-;   and y is in cy0 .. cy1 and x in cx0 .. cx1, the slice's pixel rp[x] (rp: line cy0's, advanced by rpw
-;   a line) unless TRANSP ($FF): px[i] = it, keep[i] = 1. Returns 1 if one was painted.
+;   and y is in cy0 .. cy1 and x in cx0 .. cx1, the sprite's pixel rp[x * 21] (rp: line cy0's, advanced by
+;   1 a line) unless PX_T: px[i] = it, keep[i] = 1. Returns 1 if one was painted.
 ; Its places in W: compose.c checks them (pp_places).
 
 	.importzp	ptr1, tmp1, tmp2, tmp3, tmp4
 	.import		_compose_W
 	.export		_paint_px
 
-px	= _compose_W + 1032
-keep	= _compose_W + 1064
-pm	= _compose_W + 1096
-rp	= _compose_W + 1100
-cy0	= _compose_W + 1102
-cy1	= _compose_W + 1103
-cx0	= _compose_W + 1104
-cx1	= _compose_W + 1105
-rpw	= _compose_W + 1106
+px	= _compose_W + 12
+keep	= _compose_W + 44
+pm	= _compose_W + 76
+rp	= _compose_W + 80
+cy0	= _compose_W + 82
+cy1	= _compose_W + 83
+cx0	= _compose_W + 84
+cx1	= _compose_W + 85
+PX_T	= 16
 
-q	= ptr1		; the slice's pixels of the line
+q	= ptr1		; the sprite's pixels of the line
 line	= tmp1
 bits	= tmp2		; the cover's bits left of this line pair
 e	= tmp3		; painted
@@ -59,8 +59,11 @@ lx:	lsr	bits
 	lda	cx1
 	cmp	xc
 	bcc	none
+	lda	col21,y
+	tay
 	lda	(q),y
-	cmp	#$FF
+	ldy	xc
+	cmp	#PX_T
 	beq	none
 	sta	px,x
 	lda	#1
@@ -75,13 +78,10 @@ nx:	inx
 	iny
 	cpy	#4
 	bne	lx
-	clc			; (the slice's next line)
-	lda	q
-	adc	rpw
-	sta	q
-	bcc	next
+	inc	q		; (the sprite's next line)
+	bne	next
 	inc	q+1
-	bcs	next
+	bne	next		; (always)
 outl:	ldy	#4		; (a line without the sprite: the cover's bits only)
 lo:	lda	#0
 	lsr	bits
@@ -97,5 +97,6 @@ next:	inc	line
 	lda	e
 	ldx	#0
 	rts
+col21:	.byte	0, 21, 42, 63
 
 .endproc

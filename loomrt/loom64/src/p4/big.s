@@ -7,6 +7,10 @@
 ; void big_put(u32 addr, const void *src, u16 len);
 ; void big_getb(u16 off, void *dst, u16 len); void big_putb(u16 off, const void *src, u16 len): at
 ; bigBank's 64 KB of big memory (address bits 16-23), offset off (no 32-bit address made by the caller)
+; u8 big_sameb(u16 off, const void *p, u16 len): 1 if the len bytes there are p's (the REU's verify command:
+; its fault bit; the display's interrupt leaves that as it is)
+; bigapic, bigwmask: the REU banks of BIG_APIC and BIG_WMASK; bigdelta: what a bank of big memory from BIG_APIC
+; on is less than its REU bank (src/p4/apic.s, src/p4/spx.s)
 
 	.importzp	sp, ptr1, ptr2, ptr3, ptr4, tmp1, tmp2
 	.import		incsp2, incsp4
@@ -14,7 +18,9 @@
 	.export		_big_put
 	.export		_big_getb
 	.export		_big_putb
+	.export		_big_sameb
 	.export		_bigBank
+	.export		bigapic, bigwmask, bigdelta
 
 REC	= $DF00
 APIC2	= $04		; BIG_APIC ($40000) >> 16
@@ -24,6 +30,9 @@ REU2	= $14		; (BIG_REU2 - BIG_APIC) ($180000 - $40000) >> 16: the game's 2 MB RE
 .else
 REU2	= $F5		; (BIG_REU2 - BIG_APIC) ($F90000 - $40000) >> 16
 .endif
+bigapic	= <(APIC2 + REU2)
+bigwmask = REU1 + 2
+bigdelta = <REU2
 
 len	= ptr1
 c64	= ptr2
@@ -57,6 +66,18 @@ a3:	sta	tmp2
 	dey
 	lda	(sp),y
 	sta	c64
+	rts
+
+_big_sameb:
+	bit	REC		; (reading the status clears it)
+	ldy	#$93		; (verify)
+	jsr	_big_getb+2
+	lda	REC
+	and	#$20
+	eor	#$20		; (the fault bit: a byte differs)
+	beq	:+
+	lda	#1
+:	ldx	#0
 	rts
 
 _big_put:

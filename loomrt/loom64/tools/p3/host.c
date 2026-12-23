@@ -115,6 +115,10 @@ void big_put(u32 addr, const void *src, u16 len) {
 	if (addr + len > BIG_SIZE) { fprintf(stderr, "big_put %lx+%u\n", (unsigned long)addr, len); abort(); }
 	memcpy(big + addr, src, len);
 }
+u8 big_same(u32 addr, const void *p, u16 len) {
+	if (addr + len > BIG_SIZE) { fprintf(stderr, "big_same %lx+%u\n", (unsigned long)addr, len); abort(); }
+	return !memcmp(big + addr, p, len);
+}
 u32 big_load(u8 type, u8 id, u32 addr, u8 *buf, u16 size, u8 *crcLo, u8 *crcHi) {
 	const Res *r = find(type, id);
 	u32 n = 0;

@@ -11,11 +11,7 @@ NAMES = {
     22: 'gfx actor 22', 23: 'gfx actor 23', 24: 'compose 24', 25: 'compose 25',
     26: 'paint_band rects', 27: 'text marks_resolve', 28: 'text layout', 29: 'paint_band glyphs',
     30: 'bitmap: text_prepare', 31: 'bitmap: row fetch', 32: 'bitmap: layout_text', 33: 'bitmap: paint_band',
-    34: 'bitmap: bm_gather', 35: 'bitmap: cc_find', 36: 'bitmap: decode/merge/encode', 37: 'bitmap: rows same',
-    38: 'ab_setup clear', 39: 'ab_setup colours/rows', 40: 'sprites: ap_key+hash', 41: 'sprites: key search',
-    42: 'sprites: reuse copy', 43: 'sprites: key store', 44: 'sprites: pc_make', 45: 'sprites: records',
-    46: 'ab_setup rest', 48: 'slices 48', 49: 'slices 49', 50: 'slices 50', 51: 'actor_band whole cel',
-    52: 'slices 52', 53: 'actor_band cel read', 54: 'actor_band entry', 55: 'actor_band slice cols'}
+    34: 'bitmap: bm_gather', 35: 'bitmap: cc_find', 36: 'bitmap: decode/merge/encode', 37: 'bitmap: rows same',}
 L = open(sys.argv[1]).read().split('\n')
 
 

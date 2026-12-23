@@ -356,7 +356,7 @@ $(OBJ)/p4/cc/plat.s: src/p4/plat.c src/gfx/compose.h src/lib/res.h src/lib/reu.h
 	$(CC65LINT) $<
 	$(CC65) -o $@ $<
 # (the assembly modules split into banks with their callers: the plan's search reads their sizes too)
-P4_ASM := src/p4/cwalk.s src/p4/big.s src/p4/paint.s src/p4/cenc.s src/p4/bmg.s
+P4_ASM := src/p4/apic.s src/p4/spx.s src/p4/big.s src/p4/paint.s src/p4/cenc.s src/p4/bmg.s
 P4_S := $(ENGINE_S) $(GFX_S) $(OBJ)/p4/cc/main.s $(OBJ)/p3/cc/res.s $(OBJ)/p3/cc/resheap.s $(OBJ)/p3/cc/reu.s \
 	$(OBJ)/p4/cc/plat.s $(P4_ASM)
 # The search plans around src/p4/overlays.extra's placements. The heap pays for resident code and 5
@@ -409,7 +409,7 @@ $(OBJ)/p4/asm/spx.o: src/p4/spx.s
 	ca65 -t c64 -o $@ $<
 P4_OBJ := $(addprefix $(OBJ)/p4/split/,$(notdir $(P4_S:.s=.o))) $(OBJ)/p4/split/stubs.o $(OBJ)/p4/asm/ovl.o \
 	$(OBJ)/lib/rhfind.o $(OBJ)/lib/heap.o $(OBJ)/lib/unlz.o $(OBJ)/lib/crc16.o $(OBJ)/lib/fastload.o $(OBJ)/p3/once/d1581bin.o \
-	$(OBJ)/p3/once/flonce.o $(OBJ)/p4/asm/iofont.o $(OBJ)/p4/asm/spr.o $(OBJ)/p4/asm/disp.o $(OBJ)/p4/asm/spx.o
+	$(OBJ)/p3/once/flonce.o $(OBJ)/p4/asm/iofont.o $(OBJ)/p4/asm/spr.o $(OBJ)/p4/asm/disp.o
 .PRECIOUS: $(OBJ)/p4/split/%.s
 $(BUILD)/p4.prg: $(P4_OBJ)
 	$(CL65) -C $(OBJ)/p4/p4.cfg -m $(BUILD)/p4.map -Ln $(BUILD)/p4.lbl -o $@ $(P4_OBJ)
@@ -475,7 +475,7 @@ $$(OBJ)/$(1)/cc/main.s: src/game/main.c $$(ENGINE_H) src/gfx/compose.h src/lib/f
 	$$(CC65LINT) $$<
 	$$(CC65) -DGAME $(2) -o $$@ $$<
 $(1)_S := $$(ENGINE_S) $$(OBJ)/game/cc/compose.s $$(OBJ)/$(1)/cc/main.s $$(OBJ)/p3/cc/res.s $$(OBJ)/p3/cc/resheap.s \
-	$$(OBJ)/p3/cc/reu.s $$(OBJ)/game/cc/plat.s src/p4/cwalk.s $$(OBJ)/game/big.s src/p4/paint.s src/p4/cenc.s src/p4/bmg.s \
+	$$(OBJ)/p3/cc/reu.s $$(OBJ)/game/cc/plat.s src/p4/apic.s src/p4/spx.s $$(OBJ)/game/big.s src/p4/paint.s src/p4/cenc.s src/p4/bmg.s \
 	src/game/diskmsg.s
 $$(OBJ)/$(1)/split/stubs.s: $$($(1)_S) $$(P4_OVL_PLAN) $$(GAME_EXTRA) cfg/p4.cfg.in tools/ovl/ovlsplit.py
 	mkdir -p $$(OBJ)/$(1)/split
@@ -488,7 +488,7 @@ $$(OBJ)/$(1)/split/%.o: $$(OBJ)/$(1)/split/%.s
 $(1)_OBJ := $$(addprefix $$(OBJ)/$(1)/split/,$$(notdir $$($(1)_S:.s=.o))) $$(OBJ)/$(1)/split/stubs.o $$(OBJ)/lib/ovl.o \
 	$$(OBJ)/lib/rhfind.o $$(OBJ)/lib/heap.o $$(OBJ)/lib/unlz.o $$(OBJ)/lib/crc16.o $$(OBJ)/lib/fastload.o \
 	$$(OBJ)/p3/once/d1581bin.o $$(OBJ)/p3/once/flonce.o $$(OBJ)/p4/asm/iofont.o $$(OBJ)/p4/asm/spr.o \
-	$$(OBJ)/p4/asm/disp.o $$(OBJ)/p4/asm/spx.o $$(OBJ)/game/asm/irq.o $$(OBJ)/game/asm/boot.o \
+	$$(OBJ)/p4/asm/disp.o $$(OBJ)/game/asm/irq.o $$(OBJ)/game/asm/boot.o \
 	$$(OBJ)/game/asm/sid.o
 $$(BUILD)/$(1)/$(1).prg: $$($(1)_OBJ)
 	mkdir -p $$(dir $$@)

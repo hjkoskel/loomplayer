@@ -1,13 +1,10 @@
 # loom64 overlay plan, phase 4 (make ovlplan-p4; tools/ovl): bank and function, bank 0 resident
 0 _BYTE
 0 _WORD
-slices _ab_setup
 1 _abortCutscene
 2 _actorFollowCamera
 3 _actorTalk
 walkstep _actorWalkStep
-actorpic _actor_band
-slices _actor_slices
 asprites _actor_sprites
 4 _actor_xy
 actors _actors_animate
@@ -19,7 +16,6 @@ asort _actors_sort
 8 _animateActor
 actors _animateCostume
 32 _animateCursor
-actorkey _ap_key
 0 _area_bg
 9 _arena_alloc
 10 _arena_free
@@ -28,13 +24,10 @@ actorkey _ap_key
 12 _arena_reset
 asprites _as_actor
 actordraw _as_aend
-asprites _as_band
 drawactors _as_celext
 asprites _as_count_cv
 glyphclr _as_gclear
 asprites _as_get_srec
-actorkey _as_hash
-apslices _as_hash_p
 actors _as_ianims
 drawactors _as_limbs
 asprites _as_load
@@ -43,8 +36,6 @@ painttext _as_pgrow
 asprites _as_put1
 asprites _as_putrec
 asort _as_sort
-asprites _as_spr_put
-asprites _as_spxp
 asprites _as_vsp
 muxprep _av_fill
 painttext _band_clear
@@ -60,11 +51,7 @@ actorkey _c64col
 cbitmap _cc_find
 cbitmap _cc_put
 drawactors _cd_setup
-actorpic _cel_col
-actorpic _cel_cols
-actorpic _cel_mask
 resget _cel_read
-actorpic _cel_walk
 0 _cell_decode
 cbitmap _cell_encode
 paint _cell_encode_p
@@ -79,7 +66,6 @@ rng _charset_set_cur
 18 _checkAndRunSentenceScript
 14 _checkExecVerbs
 19 _checkXYInBoxBounds
-slices _cl_clamp
 20 _classChanged
 21 _class_bit
 5 _clearClassData
@@ -105,7 +91,6 @@ drawactors _costume_limbs
 actors _costume_load
 drawactors _costume_load_draw
 slices _covered
-actorpic _cst_put
 2 _currentScriptSlotIs
 13 _cursor_define_from_char
 ccompose _cursor_get
@@ -372,10 +357,7 @@ csplits _paint_refix
 csplits _paint_restore
 textprep _paint_same
 47 _panCameraTo
-apslices _pc_back
-apslices _pc_copy
 apslices _pc_key
-apslices _pc_make
 paintlist _pl_flush
 paintlist _pl_glyph
 paintlist _pl_item

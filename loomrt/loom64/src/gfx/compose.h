@@ -24,28 +24,28 @@ typedef struct {
 #define BIG_RECTS 0x27C80UL  /* the rectangles the paint lists were last made from: nrects, then rects */
 #define BIG_PL 0x28000UL     /* each screen row's paint list from the last compose: 1280 bytes a row */
 #define BIG_VOBJ 0x30000UL   /* another room's objects resource (a verb image from there) */
-#define BIG_APIC 0x40000UL  /* the actors' picture slices: two buffers of 32 KB (this compose's, the last's), */
+#define BIG_APIC 0x40000UL  /* the actors' pictures: two buffers of 32 KB (this compose's, the last's), */
 #define BIG_APIC_SIZE 0x8000UL /* then each one's actors' keys (compose_sprites) */
 #define BIG_APKEYS (BIG_APIC + 2 * BIG_APIC_SIZE)
-#define BIG_BGR (BIG_APKEYS + 0x2000UL) /* the room's cells by rows (row after row of its width), made at its load */
-#define BIG_UNFIX (BIG_BGR + 0x10000UL) /* the rows the background splits fix, as composed (25 rows of 40 cells) */
-#define BIG_CST (BIG_UNFIX + 0x2800UL) /* each actor cel's columns: where actor_band's walk of each is */
-#define BIG_CST_SIZE 0x7d00UL           /* (40 cels of 160 columns, 5 bytes each) */
-#define BIG_CALLS (BIG_CST + BIG_CST_SIZE) /* the tick's gfx_actor_draw calls, until gfx_actors_done */
+#define BIG_CALLS (BIG_APKEYS + 0x2000UL) /* the tick's gfx_actor_draw calls, until gfx_actors_done */
 #define BIG_CALLS_SIZE 0x800UL
-#define BIG_PCACHE (BIG_CALLS + BIG_CALLS_SIZE) /* the actor picture cache (compose.c pc_make): 64 pictures of */
-#define BIG_PCKEYS (BIG_PCACHE + 0x20000UL)      /* 2 KB, then their keys (256 bytes each), */
-#define BIG_PCIDX (BIG_PCKEYS + 0x4000UL)         /* then its index */
-#define BIG_UNPAINT (BIG_PCIDX + 0x200UL) /* the rows compose_paint paints in, as they were (25 rows of 40 cells) */
+#define BIG_PCKEYS (BIG_CALLS + BIG_CALLS_SIZE) /* the actor picture cache's keys (compose.c pics_find): 64 of 256 bytes, */
+#define BIG_PCIDX (BIG_PCKEYS + 0x4000UL)       /* then its index */
+#define BIG_UNFIX (BIG_PCIDX + 0x200UL) /* the rows the background splits fix, as composed (25 rows of 40 cells) */
+#define BIG_UNPAINT (BIG_UNFIX + 0x2800UL) /* the rows compose_paint paints in, as they were (25 rows of 40 cells) */
 #define BIG_PAINTSIG (BIG_UNPAINT + 0x2800UL) /* the leftover sprites compose_paint painted (MAX_VS records) */
-#define BIG_LAST (BIG_PAINTSIG + 0x5300UL) /* the last compose's inputs (compose.c key_make) */
+#define BIG_PAINTSIG_SIZE 0x2A00UL
+#define BIG_LAST (BIG_PAINTSIG + BIG_PAINTSIG_SIZE) /* the last compose's inputs (compose.c key_make) */
 #define BIG_LAST_SIZE 0x800UL
 #define BIG_CRCT (BIG_LAST + BIG_LAST_SIZE) /* the CRC's table for big_load (src/p4/plat.c): 256 low bytes, 256 high */
-#define BIG_CCACHE (BIG_CRCT + 0x200UL) /* the cell cache (compose.c cc_find): 128 entries of 64 bytes */
-#define BIG_MUXKEY (BIG_CCACHE + 0x2000UL) /* the multiplexer's last inputs (compose.c mux_same): MUX_KEY bytes */
+#define BIG_MUXKEY (BIG_CRCT + 0x200UL) /* the multiplexer's last inputs (compose.c mux_same): MUX_KEY bytes */
 #define BIG_TLAY (BIG_MUXKEY + 0x80UL) /* the last text layout (compose.c layout_text): order, then runs */
 #define TLAY_SIZE 0x1000U /* (the PC build's Run, Glyph: larger) */
-#define BIG_SIZE (BIG_TLAY + TLAY_SIZE)
+#define BIG_PCACHE 0x60000UL /* the actor picture cache's pictures: 64 of 2 KB (each in one 64 KB) */
+#define BIG_BGR 0x80000UL    /* the room's cells by rows (row after row of its width), made at its load */
+#define BIG_CCACHE 0x90000UL /* the cell cache (compose.c cc_find): 128 entries of 64 bytes */
+#define BIG_SIZE (BIG_CCACHE + 0x2000UL)
+typedef char big_below_pcache[BIG_TLAY + TLAY_SIZE <= BIG_PCACHE ? 1 : -1];
 typedef char big_under_16m[BIG_SIZE <= 0x1000000UL ? 1 : -1]; /* (src/p4/big.s reads 24 address bits) */
 void big_get(u32 addr, void *dst, u16 len);
 void big_put(u32 addr, const void *src, u16 len);
@@ -57,11 +57,16 @@ void big_getb(u16 off, void *dst, u16 len);
 void big_putb(u16 off, const void *src, u16 len);
 #define BIG_GET16(region, off, dst, len) (bigBank = (u8)((region) >> 16), big_getb((u16)(region) + (off), dst, len))
 #define BIG_PUT16(region, off, src, len) (bigBank = (u8)((region) >> 16), big_putb((u16)(region) + (off), src, len))
+/* 1: the len bytes there are p's (the REU compares) */
+u8 big_sameb(u16 off, const void *p, u16 len);
+#define BIG_SAME16(region, off, p, len) (bigBank = (u8)((region) >> 16), big_sameb((u16)(region) + (off), p, len))
 #else
 /* (the PC build: the address, checked to stay in the region's 64 KB) */
 u32 big16(u32 region, u32 off);
 #define BIG_GET16(region, off, dst, len) big_get(big16(region, off), dst, len)
 #define BIG_PUT16(region, off, src, len) big_put(big16(region, off), src, len)
+u8 big_same(u32 addr, const void *p, u16 len);
+#define BIG_SAME16(region, off, p, len) big_same(big16(region, off), p, len)
 #endif
 /* a resource, unpacked, into big memory at addr (RT_ROOM_BG: its header first); its length, 0 if
  * there is none. buf (size bytes, at least 1,296: a background block) and crcLo, crcHi (256 bytes

@@ -31,12 +31,14 @@
 #define MAX_COV 254
 #define MAX_VS 41 /* sprite blocks $D000-$DA3F (cfg/loom64.cfg): the most either playthrough wants */
 #define MAX_CELS 40   /* the cels of all actors in a frame (the game has up to 21) */
+#define MAX_PIC_W 240 /* an actor's picture's columns */
 #define CEL_BUF 1320  /* one cel's data: the pack's largest is 1306 bytes (mkdisks -sizes) */
 #define FONT_MAX 128  /* the C64 font's characters */
 #define AV_LINES 320 /* (compose_mux: past these, a line has all 63 cycles: no DMA, no bad line) */
 typedef char av_lines_fit[AV_LINES > 256 && AV_LINES <= 512 ? 1 : -1]; /* (dp_build reads dAv by a line's two bytes) */
-#define AP_KEY 256 /* (compose_sprites: an actor's key, its counts and overflows) */
-#define PIC_W 24      /* an actor's picture is built in slices this many multicolour pixels wide (one sprite: its buffer, with a cel's, then fits the bitmap pass's) */
+#define AP_KEY 256 /* (compose_sprites: an actor's key and its colour counts) */
+#define PIC_W 24      /* (W.a.pic: this many columns of a sprite's lines) */
+#define PX_T 16       /* a transparent pixel of an actor's picture (the others: C64 colours) */
 
 GfxStats gfx_st;
 
@@ -51,7 +53,7 @@ u8 fontN; /* (and fw: the game's disk request, src/game/main.c, writes with the 
 #endif
 u8 fw[FONT_MAX];
 static u8 ega[16];
-static u8 pcOk; /* (compose_sprites' picture cache: its index is made: pc_make) */
+static u8 pcOk; /* (compose_sprites' picture cache: its index is made: pics_find) */
 #ifdef __CC65__
 #pragma bss-name(pop)
 void __fastcall__ font_rows(u8 chr, u8 *dst);       /* dst: 8 bytes */
@@ -289,7 +291,7 @@ static u32 objLen;
  *  - the bitmap pass of gfx_compose: the 8 lines of text and boxes being painted (band), the glyphs'
  *    paint order and their runs (layout_text), a row of cells (rowbuf: also the background splits'
  *    fixes after it, and gfx_vic_dump);
- *  - the sprite pass after it: one cel's data (celBuf) and a slice of an actor's picture (pic);
+ *  - the sprite pass after it: one cel's data (celBuf), a column of an actor's picture or a sprite of it (pic);
  *  - outside gfx_compose, while the engine draws the room: one column of the room (25 x 18 bytes at
  *    most) and a line of zeros, in celBuf and pic. */
 typedef struct {
@@ -310,9 +312,10 @@ typedef struct {
 } CelRef;
 
 typedef struct {
-	u8 pal[16], masked, cel0, ncels; /* its cels: cels[cel0 ..] */
+	u8 pal[16], masked, ncels; /* its cels: cels[cel0 ..] */
 	int xstart, mainH, screenB;
 	int ox, oy, w, h, miny, maxy; /* game pixel x of column 0, screen y; the picture's size */
+	u8 cel0; /* (last: compose_sprites' key is what is before it) */
 } ActorRef;
 /* (compose_W: src/p4/spx.s finds its tables, W.a.spxt, at its start) */
 #define W compose_W
@@ -341,21 +344,31 @@ union compose_w {
 	struct {
 		union {
 			u8 spxt[4 * 32]; /* (src/p4/spx.s: actor_sprites' pixel tables; first in W) */
-			struct { /* (compose_sprites' picture cache: pc_make, pc_key, pc_copy) */
-				u32 at, dst, src;
-				u16 size, ov, n, i, m;
-				ActorRef a;
-				CelRef c;
-				u8 kl, j, q, k, b, h0, h1;
+			struct { /* (compose_sprites' picture cache: pics_find, pc_key) */
+				const CelRef *f; /* (its first cel) */
+				u16 size, gen;   /* (maskGen) */
+				u8 kl, j, b, h0, h1;
 			} pc;
 		} sx;
 		u8 celBuf[CEL_BUF];
 		u8 pic[SPR_H * PIC_W];
-		u8 kbuf[AP_KEY], kold[34], mbuf[SPR_H], mxs[SPR_W]; /* (compose_sprites, actor_band, actor_sprites) */
-		u8 pcol[16]; /* (actor_band: the actor's colours as C64 ones, each band row's place in pic) */
-		u8 *rowAt[SPR_H]; /* (each band row's start in pic) */
+		u8 kbuf[AP_KEY]; /* (compose_sprites; the painter's columns are in pic and here: src/p4/apic.s) */
+		u8 kold[34];     /* (pic_sum) */
+		struct { /* (the actors' pictures: src/p4/apic.s, src/p4/spx.s) */
+			u16 at, end;    /* the picture's place in BIG_APIC's 64 KB, its sprites' blocks' (pic_fill) */
+			int ox, miny;   /* the actor's */
+			u8 w, h;        /* the picture's size */
+			u8 mask;        /* the actor's masked cels are under the z-plane, */
+			u8 mlo, mhi, mwb, ml; /* at screen cells mlo .. mhi - 1 (its column: the cell - mwb), in ml lines */
+			u8 first;       /* nothing is painted in it yet */
+			u8 pv[14];      /* (pic_cel's) */
+			struct { u16 at; u8 nx, ny, h; } blk; /* spx_block's sprite: its first pixel's place, its size, the picture's h */
+			struct { u16 src; u8 sb; u16 dst; u8 db; } mv; /* pic_copy's places and their 64 KBs */
+			u8 sn;          /* spr_fetch's sprite block */
+		} pd;
+		u8 mxs[SPR_W];  /* (actor_sprites) */
+		u8 pcol[16];    /* (the painter: the actor's colours as C64 ones; [0]: a transparent run's) */
 		u8 baseB[16], baseD[16]; /* (actor_sprites) */
-		u8 hc[2 * 16]; /* (a slice's halves' colour counts: actor_slices, actor_sprites) */
 	} a;
 	struct { /* (glyphs_clear's, on the C64: engine time, when W is free) */
 		u8 l, w;
@@ -386,48 +399,51 @@ union compose_w {
 #endif
 	} d;
 	struct { /* (compose_paint: after the bitmap pass, so over band only, never rowbuf) */
-		u8 hdr[10];           /* the sprite's record (paint_same): painted, x, y, ax0, ny, nx, pw, */
-		u8 sl[SPR_H * PIC_W]; /* then its slice of its actor's picture */
-		u8 old[10 + SPR_H * PIC_W]; /* (the last compose's record) */
+		u8 hdr[10];           /* the sprite's record (paint_same): painted, x, y, ax0, ny, nx; then its pixels (pic) */
 		u8 j, same;
-		u16 len;
 		u8 px[32], keep[32];  /* a cell's pixels, and those painted or drawn over */
 		u32 pm;               /* (paint_px: the cell's cover mask, */
-		const u8 *rp;         /* the slice's pixel at line cy0, the cell's column 0, */
-		u8 cy0, cy1, cx0, cx1, rpw; /* the cell's lines and columns the sprite is in, a slice line) */
+		const u8 *rp;         /* the sprite's pixel at line cy0, the cell's column 0 (a column: SPR_H bytes), */
+		u8 cy0, cy1, cx0, cx1; /* the cell's lines and columns the sprite is in) */
 		s8 n;
-		u8 k, ny, nx, pw, r, r0, r1, c, c0, c1, any, i, cr, e, fi;
-		int ax0, gy0, px0, g, x0, lo, sy, mx, y0, fy0, fy;
-		u16 at, sat;
+		u8 k, ny, nx, r, r0, r1, c, c0, c1, any, i, cr, e, fi;
+		int ax0, gy0, g, x0, lo, sy, mx, y0, fy0, fy;
+		u16 at;
 		u8 *col;
 		const ActorRef *a;
 		const void *vp; /* (the sprite: VSprite comes later) */
 		u32 m;
 	} p;
 } W;
-enum { W_PCOL = offsetof(union compose_w, a.pcol), W_PIC = offsetof(union compose_w, a.pic),
-       W_ROWAT = offsetof(union compose_w, a.rowAt), W_PCAPAL = offsetof(union compose_w, a.sx.pc.a.pal) };
-/* (ab_setup's and pc_key's assembly: before the names below) */
-#define PAINT_REC (10 + SPR_H * PIC_W)
+enum { W_PCOL = offsetof(union compose_w, a.pcol), W_PIC = offsetof(union compose_w, a.pic) };
+/* (the assembly's here: before the names below) */
+#define PAINT_REC (10 + SPR_H * SPR_W)
 #ifdef __CC65__
 /* (src/p4/paint.s: its places in W) */
-typedef char pp_places[offsetof(union compose_w, p.px) == 1032 && offsetof(union compose_w, p.pm) == 1096 &&
-                       offsetof(union compose_w, p.rp) == 1100 && offsetof(union compose_w, p.cy0) == 1102 &&
-                       offsetof(union compose_w, p.rpw) == 1106 ? 1 : -1];
+typedef char pp_places[offsetof(union compose_w, p.px) == 12 && offsetof(union compose_w, p.pm) == 76 &&
+                       offsetof(union compose_w, p.rp) == 80 && offsetof(union compose_w, p.cy0) == 82 ? 1 : -1];
 #endif
-typedef char paint_sig_fits[MAX_VS * (u32)PAINT_REC <= 0x5300 ? 1 : -1];
-typedef char paint_below_rowbuf[offsetof(union compose_w, t.rowbuf) >= sizeof(W.p) ? 1 : -1];
+typedef char paint_sig_fits[MAX_VS * (u32)PAINT_REC <= BIG_PAINTSIG_SIZE ? 1 : -1];
+typedef char paint_below_rowbuf[offsetof(union compose_w, t.rowbuf) >= offsetof(union compose_w, a.pic) + SPR_W * SPR_H &&
+                                offsetof(union compose_w, a.pic) >= sizeof(W.p) ? 1 : -1];
 typedef char spxt_first[offsetof(union compose_w, a.sx.spxt) == 0 && sizeof(W.a.sx) == 4 * 32 ? 1 : -1];
 #define PC W.a.sx.pc
 #ifdef __CC65__
-/* (src/p4/cwalk.s: its places in W and gfx_st) */
-typedef char cw_places[offsetof(union compose_w, a.kbuf) == 1952 && offsetof(union compose_w, a.kold) == 2208 &&
-                       offsetof(union compose_w, a.celBuf) == 128 && offsetof(union compose_w, a.mbuf) == 2242 && offsetof(union compose_w, a.pcol) == 2275 &&
-                       offsetof(union compose_w, a.rowAt) == 2291 && offsetof(GfxStats, overflow) == 34 ? 1 : -1];
+/* (src/p4/apic.s, src/p4/spx.s: their places in W and in the structures) */
+#define PDO(m) (offsetof(union compose_w, a.pd.m) - offsetof(union compose_w, a.pd))
+typedef char ap_places[offsetof(union compose_w, a.celBuf) == 128 && offsetof(union compose_w, a.pic) == 1448 &&
+                       offsetof(union compose_w, a.kold) == 2208 && offsetof(union compose_w, a.pd) == 2242 &&
+                       offsetof(union compose_w, a.pcol) == 2296 && offsetof(union compose_w, a.baseB) == 2312 &&
+                       offsetof(union compose_w, a.baseD) == 2328 ? 1 : -1];
+typedef char pd_places[PDO(end) == 2 && PDO(ox) == 4 && PDO(miny) == 6 && PDO(w) == 8 && PDO(h) == 9 && PDO(mask) == 10 &&
+                       PDO(mlo) == 11 && PDO(mhi) == 12 && PDO(mwb) == 13 && PDO(ml) == 14 && PDO(first) == 15 &&
+                       PDO(blk) == 30 && PDO(mv) == 35 && PDO(sn) == 41 ? 1 : -1];
+typedef char cel_places[offsetof(CelRef, w) == 1 && offsetof(CelRef, h) == 2 && offsetof(CelRef, zbuf) == 3 &&
+                        offsetof(CelRef, x0) == 8 && offsetof(CelRef, y0) == 10 && offsetof(CelRef, dir) == 12 ? 1 : -1];
 #endif
 #ifdef __CC65__
 /* (as_actor's places in W: before their names are macros) */
-enum { AS_PIC = offsetof(union compose_w, a.pic), AS_HC = offsetof(union compose_w, a.hc),
+enum { AS_CNT = offsetof(union compose_w, a.pic) + 256, AS_REC = offsetof(union compose_w, a.pic) + 280,
        AS_MXS = offsetof(union compose_w, a.mxs), AS_BASEB = offsetof(union compose_w, a.baseB),
        AS_BASED = offsetof(union compose_w, a.baseD), AS_KBUF = offsetof(union compose_w, a.kbuf) };
 /* (W members the inline assembly reaches: glyphs_clear's, paint_glyph's, the band's cells drawn in) */
@@ -449,16 +465,13 @@ enum { PG_RC = offsetof(union compose_w, t.pgr), PG_RD = offsetof(union compose_
 #define pic W.a.pic
 #define kbuf W.a.kbuf
 #define kold W.a.kold
-#define mbuf W.a.mbuf
 #define mxs W.a.mxs
 #define pcol W.a.pcol
-#define rowAt W.a.rowAt
 #define baseB W.a.baseB
 #define baseD W.a.baseD
-#define sHc W.a.hc
+#define PD W.a.pd
 typedef char cell_is_10_bytes[sizeof(Cell) == 10 ? 1 : -1]; /* (gfx_room_background: bm, scr, col) */
 typedef char crc_tables_fit[SPR_H * PIC_W >= 256 && AP_KEY >= 256 ? 1 : -1]; /* (big_load's: pic, kbuf) */
-#define cst kbuf /* (actor_band: columns' places; compose_sprites keeps no key in kbuf meanwhile) */
 #define dOrd W.d.ord
 #define dNx W.d.nx
 #define dLn W.d.ln
@@ -489,15 +502,14 @@ typedef char crc_tables_fit[SPR_H * PIC_W >= 256 && AP_KEY >= 256 ? 1 : -1]; /* 
 
 #ifndef __CC65__
 /* PCLOG (the PC build only, a measurement): each actor picture of each compose, how it was had (S as
- * the last compose's, H from the cache, M made and kept, U made and not kept), its size and slices,
- * whether it depends on its place (b 0) and its key; each compose's shared colours (C); each actor's
+ * the last compose's, H from the cache, M made and kept, U made and not kept, F a cel could not be read),
+ * its bytes and size, whether it depends on its place (b 0) and its key; each compose's shared colours (C); each actor's
  * sprites packed and of those covered (P); the packed records given back to the cache (W: size, the
  * pair they had, the pair now); each room background loaded (R: room, columns, rows, tick).
  * tools/p4/pclog.py reads it. */
 extern int pclTick; /* (tools/p3/host.c) */
 static FILE *pcl;
-static int pclInit, pclPath, pclB, pclKl, pclN;
-static u8 pclKey[AP_KEY];
+static int pclInit, pclN;
 static FILE *pclog(void) {
 	if (!pclInit) {
 		const char *f = getenv("PCLOG");
@@ -511,7 +523,7 @@ static FILE *pclog(void) {
 #if defined(CTIME) && defined(__CC65__)
 void __fastcall__ ce(u8 i);
 u16 rbN; /* (a measurement: the backgrounds loaded) */
-#define TCE(i) ce(i); /* (the timed build's finer marks: 26-29 the text, 38/39/46 ab_setup) */
+#define TCE(i) ce(i); /* (the timed build's finer marks: 26-29 the text) */
 #else
 #define TCE(i)
 #endif
@@ -2174,11 +2186,13 @@ void gfx_actors_done(void) {
 }
 #undef c
 
+#ifndef __CC65__
 /* game pixel x of the left half of multicolour pixel i of a placed cel */
 static int cel_left(const CelRef *c, int i) {
 	if (c->dir > 0) return c->x0 + 2 * i;
 	return c->x0 - 2 * i - 1;
 }
+#endif
 
 #ifdef __CC65__
 /* (gfx_actor_end's extent and its cels' walk: as_aend's too) */
@@ -2393,6 +2407,11 @@ static void gfx_actor_end(void) {
 	a->ox = minx;
 	a->oy = miny + a->screenB;
 	a->w = (int)((unsigned)(maxx - minx) >> 1) + 1; /* (maxx >= minx: / 2 in a shift) */
+	if (a->w > MAX_PIC_W) { /* (never: the game's widest is 69) */
+		over_limit();
+		ncels = a->cel0;
+		return;
+	}
 	a->h = maxy - miny + 1;
 #ifdef __CC65__ /* (the fields' names: not the macros) */
 #undef miny
@@ -2411,208 +2430,163 @@ static void gfx_actor_end(void) {
 #undef maxx
 #endif
 
-/* one cel's data (the costume's cel area, as stored): celBuf */
+/* ---- the actors' pictures ----
+ * A picture, in big memory (BIG_APIC): its w columns from the left, h pixels each from the top (C64
+ * colours, PX_T transparent), then its sprites' blocks, row after row of 12 x 21 pixels: SPR_BLK bytes
+ * each, the sprite's 16 colour counts, then its record (SPR_REC). A cel is stored as columns of runs: it
+ * is painted a column at a time in memory, each column one transfer (src/p4/apic.s; its C, a pixel at a
+ * time, is the PC build's). */
 
-/* The last costume read from: where its cels are in the REU (crAt), while its disk (crDisk) is in. Its
- * chain stays where it was copied (src/lib/res.c res_reu_at); crDisk 0: none (dirty_all: page 2 is not
- * cleared at the start). */
+/* where the costumes' cels are in the REU: the last ones painted from, by the costume's low bits (at 0:
+ * not in the REU, or none there). A costume's chain stays where it was copied (src/lib/res.c res_reu_at) while its
+ * disk (caDisk) is in and until a flush (caFl); caDisk 0: none (dirty_all: page 2 is not cleared at the
+ * start). */
+#define CA_N 16
+static struct {
+	u8 cost[CA_N];
+	u32 at[CA_N];
+} ca;
 #ifdef __CC65__
 #pragma bss-name(push, "PAGE2BSS")
 #endif
-static u8 crCost, crDisk, crFl; /* (crFl: res_flushes when crAt was found) */
-static u32 crAt;
+static u8 caDisk, caFl;
 #ifdef __CC65__
 #pragma bss-name(pop)
 #endif
+/* cost's place looked up (its chain read from the disk if it is not in the REU) */
+static void cel_where(u8 cost) {
+	static u8 hdr[4];
+	static const u8 *e;
+	static u8 i;
+	static u32 at;
+	i = cost & (CA_N - 1);
+	at = 0;
+	e = res_need(RT_COSTUME, cost);
+	if (e && res_read(e, 0, 4, hdr)) {
+		at = res_reu_at(e);
+		if (at) at += 4 + RD16(hdr + 2);
+	}
+	if (caDisk != res_disk || caFl != res_flushes) memset(&ca, 0, sizeof(ca)), caDisk = res_disk, caFl = res_flushes;
+	ca.cost[i] = cost, ca.at[i] = at;
+}
+
+/* one cel's data (the costume's cel area, as stored) into celBuf where its chain is not in the REU */
 static u8 cel_read(const CelRef *c) {
 	static u8 hdr[4];
-	const u8 *e;
-	if (c->cost != crCost || res_disk != crDisk || !crDisk || crFl != res_flushes) {
-		e = res_need(RT_COSTUME, c->cost);
-		if (!e || c->len > CEL_BUF || !res_read(e, 0, 4, hdr)) return 0;
-		if (c->len > gfx_st.maxCelBytes) gfx_st.maxCelBytes = c->len;
-		crAt = res_reu_at(e);
-		if (!crAt) { /* (not in the REU) */
-			crDisk = 0;
-			return res_read(e, 4 + RD16(hdr + 2) + c->off, c->len, celBuf);
-		}
-		crCost = c->cost, crDisk = res_disk, crFl = res_flushes, crAt += 4 + RD16(hdr + 2);
-	} else if (c->len > CEL_BUF) {
-		return 0;
-	} else if (c->len > gfx_st.maxCelBytes) {
-		gfx_st.maxCelBytes = c->len;
-	}
-	res_fetch(crAt + c->off, c->len, celBuf);
-	return 1;
+	const u8 *e = res_need(RT_COSTUME, c->cost);
+	return e && res_read(e, 0, 4, hdr) && res_read(e, 4 + RD16(hdr + 2) + c->off, c->len, celBuf);
 }
 
-/* lines [ay0, ay0 + n) and columns [px0, px0 + pw) of actor a's picture (rows of pw multicolour
- * pixels, C64 colours or TRANSP), the cels painted in order, each masked by the room's z-plane where it
- * says so */
-static int px0, pw; /* (pic) */
-static u8 celFail; /* a cel actor_band could not read */
-
-/* A cel's runs are walked whole once an actor (its first band and slice); where each column's walk
- * stopped is kept in big memory (BIG_CST: a cel's CST_COLS columns of 5 bytes: the data's place, v,
- * the run's lines left, the line), at the band's end in the slice's columns, at its start in the
- * others'. Each later band and slice walks only its own columns, from there to the band's end. */
-#define CST_COLS 160 /* (a wider cel is walked whole each time) */
-typedef char cst_16[(MAX_CELS - 1) * (u32)(CST_COLS * 5) < 0x10000ul ? 1 : -1]; /* (actor_band's cel offset) */
-typedef char cst_fits[MAX_CELS * CST_COLS * 5 <= BIG_CST_SIZE && PIC_W * 5 <= AP_KEY && PIC_W * 5 <= 255 ? 1 : -1];
-static u8 cstOk[(MAX_CELS + 7) / 8]; /* (a bit each cel: its columns' places are kept) */
-static const u8 bitOf[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
-/* (actor_band's walk; cel_walk's are global: src/p4/cwalk.s walks on the C64) */
-static const CelRef *bC;
-static const ActorRef *bA;
-const u8 *bS, *bEnd;
-u8 bV, bLen, bR, bColOk, bRlo, bRhi, bBoff, bOutWin, bHaveMask, bBit, bMrow, bPwb, bCbad, bI, bInS;
-static u8 bCw, bChh;
-static int bYlo, bYhi, bStrip;
-int bPx, bHx;
-/* (actor_band's columns of a slice: on the C64 src/p4/cwalk.s cel_cols walks them, from these, in kold
- * while it is free: the columns, the cel's masked flag, the band's masked rows, hx's step, and the
- * screen cells (hx >> 3) whose z-plane strip is in the room, and in the window; bMcol: the column's
- * strip in the window, for cel_mask) */
-#define clN kold[0]
-#define clM kold[1]
-#define clMrow kold[2]
-#define clStep kold[3]
-#define clLo kold[4]
-#define clHi kold[5]
-#define clWlo kold[6]
-#define clWhi kold[7]
-#define bMcol kold[8]
-#define clWb kold[9] /* (winX0 - xstart, a byte: bMcol is c less it) */
-#define clX0 (*(int *)(kold + 10)) /* (the cel's: hx of its column i is x0 + 2i, or x0 - 1 - 2i: this and step) */
-#define clPx0 (*(int *)(kold + 12)) /* (px of its column 0: px of column i is this + i, or - i) */
-
-/* column i: its pixel in the slice (px; inS: it is in the slice), its z-plane strip, its masked rows
- * (on the C64: src/p4/cwalk.s) */
+u16 spCount[16]; /* the actors' colours' pixel counts, together (mc_choose; src/p4/apic.s) */
+#define pic_sum ((u16 *)kold) /* (pic_count's: a picture's) */
+#define SPR_REC 65
+#define SPR_BLK (16 + SPR_REC)
 #ifdef __CC65__
-void cel_col(void);
+void pic_fill(void);
+void __fastcall__ pic_cel(const CelRef *c);
+void pic_count(void);
+void spc_add(void);
+void spx_block(void);
+void __fastcall__ pic_copy(u16 n);
 #else
-static void cel_col(void) {
-	bHx = cel_left(bC, bI);
-	bPx = ((bHx - bA->ox) >> 1) - px0; /* (hx >= ox: ox is the least of the cels' columns, gfx_actor_end) */
-	bInS = bPx >= 0 && bPx < pw;
-	bColOk = bInS && bHx >= 0 && bHx < SCREEN_W;
-	bHaveMask = 0, bMrow = 0;
-	if (bColOk && bC->zbuf && bA->masked) {
-		bStrip = bA->xstart + (bHx >> 3); /* (hx >= 0) */
-		if (bStrip >= 0 && bStrip < rcW) {
-			bOutWin = bStrip < winX0 || bStrip >= winX0 + COLS;
-			bMcol = (u8)(bStrip - winX0);
-			bBit = 0x80 >> (bHx & 7);
-			if (maskH > bYlo) { /* (masked: band rows below min(maskH, yhi)) */
-				bMrow = (u8)(bYhi - bYlo);
-				if (maskH < bYhi) bMrow = (u8)(maskH - bYlo);
+static u8 bigPx(u16 at) {
+	u8 v;
+	BIG_GET16(BIG_APIC, at, &v, 1);
+	return v;
+}
+static void pic_fill(void) {
+	static u8 t[MAX_PIC_W * 256];
+	u16 n = (u16)(PD.w * PD.h);
+	memset(t, PX_T, n);
+	if (n) BIG_PUT16(BIG_APIC, PD.at, t, n);
+	PD.end = PD.at + n;
+}
+static void pic_cel(const CelRef *c) {
+	const u8 *q = celBuf, *qe = celBuf + c->len;
+	u8 v = 0, len = 0, m;
+	int i, r, hx, x, y, s;
+	for (i = 0; i < c->w; i++)
+		for (r = 0; r < c->h; r++) {
+			if (!len) {
+				if (q < qe) v = *q >> 4, len = *q++ & 15;
+				if (!len && q < qe) len = *q++;
+				if (!len) { /* (the C64 does not look: tools/mkdisks makes each cel's runs whole) */
+					fprintf(stderr, "pic_cel: a cel of costume %u ends early\n", c->cost);
+					abort();
+				}
 			}
+			len--;
+			hx = cel_left(c, i), y = c->y0 + r - PD.miny;
+			if (!v || hx < 0 || hx >= SCREEN_W || y < 0 || y >= PD.h) continue;
+			x = (hx - PD.ox) >> 1;
+			if (hx < PD.ox || x >= PD.w) {
+				fprintf(stderr, "pic_cel: column %d is not in the picture\n", x);
+				abort();
+			}
+			s = hx >> 3;
+			if (PD.mask && c->zbuf && s >= PD.mlo && s < PD.mhi && PD.miny + y < PD.ml) {
+				BIG_GET16(BIG_WMASK, (u16)((s - (s8)PD.mwb) * MASK_STRIDE + PD.miny + y), &m, 1);
+				if (m & 0x80 >> (hx & 7)) continue;
+			}
+			BIG_PUT16(BIG_APIC, (u16)(PD.at + x * PD.h + y), &pcol[v], 1);
 		}
+	if (q != qe) {
+		fprintf(stderr, "pic_cel: a cel of costume %u has bytes left\n", c->cost);
+		abort();
 	}
 }
-#endif
-
-/* the column's band mask (cel_walk wants it first when a pixel is under it) */
-void cel_mask(void) {
-	BIG_GET16(BIG_WMASK, (u16)bMcol * MASK_STRIDE + bYlo, mbuf, bMrow);
-	bHaveMask = 1;
+static void pic_count(void) {
+	u8 n[16], v;
+	int gx, gy, x, y;
+	u16 rec = PD.end;
+	memset(pic_sum, 0, 32);
+	for (gy = 0; gy < PD.h; gy += SPR_H)
+		for (gx = 0; gx < PD.w; gx += SPR_W, rec += SPR_BLK) {
+			memset(n, 0, 16);
+			for (x = gx; x < PD.w && x < gx + SPR_W; x++)
+				for (y = gy; y < PD.h && y < gy + SPR_H; y++)
+					if ((v = bigPx((u16)(PD.at + x * PD.h + y))) != PX_T) n[v]++, pic_sum[v]++;
+			BIG_PUT16(BIG_APIC, rec, n, 16);
+		}
 }
-
-/* column i's runs from line r to line stop (the run: v, len lines left; len 0: the next is read at s),
- * its lines in the band painted (cbad: the data ended) */
-#ifdef __CC65__
-void cel_walk(u8 stop); /* (src/p4/cwalk.s) */
-void cel_cols(void);
-u8 __fastcall__ cl_clamp(int v);
-void __fastcall__ cst_put(u8 *q);
-#else
-static void cel_walk(u8 stop) {
-	static u8 seg, ra, re, brow, nl, nm, j, col;
-	static u8 *d;
-	while (bR < stop) {
-		if (!bLen) {
-			if (bS >= bEnd) break;
-			j = *bS++;
-			bV = j >> 4, bLen = j & 15;
-			if (!bLen) {
-				if (bS >= bEnd) break;
-				bLen = *bS++;
-			}
-			continue;
-		}
-		seg = stop - bR;
-		if (seg > bLen) seg = bLen;
-		if (bV && bColOk) {
-			ra = bR, re = bR + seg;
-			if (ra < bRlo) ra = bRlo;
-			if (re > bRhi) re = bRhi;
-			if (ra < re) {
-				col = pcol[bV];
-				brow = (u8)(ra + bBoff);
-				d = rowAt[brow] + (u8)bPx;
-				if (bMrow && !bOutWin && !bHaveMask) cel_mask();
-				/* rows brow .. brow + nl - 1, the first nm of them masked */
-				nl = re - ra, nm = 0;
-				if (bMrow > brow) {
-					nm = bMrow - brow;
-					if (nm > nl) nm = nl;
-				}
-				for (j = 0; j < nm; j++, brow++, d += bPwb) {
-					if (bOutWin) over_limit(); /* (the z-plane was built for another camera) */
-					else if (mbuf[brow] & bBit) continue;
-					*d = col;
-				}
-				for (; j < nl; j++, d += bPwb) *d = col;
-			}
-		}
-		bLen -= seg, bR += seg;
+static void spc_add(void) {
+	u8 c;
+	for (c = 0; c < 16; c++) spCount[c] += pic_sum[c];
+}
+static void spx_block(void) {
+	u8 x;
+	for (x = 0; x < PD.blk.nx; x++, PD.blk.at += PD.blk.h) BIG_GET16(BIG_APIC, PD.blk.at, pic + x * SPR_H, PD.blk.ny);
+}
+static void pic_copy(u16 n) {
+	static u8 t[0x10000];
+	if (PD.mv.src + (u32)n > 0x10000 || PD.mv.dst + (u32)n > 0x10000) {
+		fprintf(stderr, "pic_copy: %x -> %x + %x leaves its 64 KB\n", PD.mv.src, PD.mv.dst, n);
+		abort();
 	}
-	if (bR < stop) bCbad = 1; /* (the data ended) */
+	big_get((u32)PD.mv.sb << 16 | PD.mv.src, t, n);
+	big_put((u32)PD.mv.db << 16 | PD.mv.dst, t, n);
 }
 #endif
 
-/* column i's walk at q (5 bytes) (on the C64: src/p4/cwalk.s) */
-#ifndef __CC65__
-static void cst_put(u8 *q) {
-	q[0] = (u8)(bS - celBuf), q[1] = (u8)((u16)(bS - celBuf) >> 8), q[2] = bV, q[3] = bLen, q[4] = bR;
-}
-#endif
+static u8 celFail; /* a cel could not be read */
 
 #ifdef __CC65__
 #pragma codesize(push, 100) /* (as -O: its bank's functions fit with -Oi) */
 #endif
+/* actor a's picture made at at (BIG_APIC's 64 KB), its cels in order, each masked by the room's z-plane
+ * where it says so; its sprites' colours counted (pic_sum: together) */
+static void pic_paint(const ActorRef *a, u16 at) {
+	static const CelRef *c;
+	static u8 k, lo, hi;
+	static u32 base;
+	PD.at = at;
+#define A (*(ActorRef *)kbuf) /* (a, at fixed places: until its cels, ob is there) */
+	A = *a;
+	PD.ox = A.ox, PD.miny = A.miny, PD.w = (u8)A.w, PD.h = (u8)A.h, PD.first = 1, PD.mask = 0;
 #ifdef __CC65__
-#pragma bss-name(push, "LOWBSS") /* (not from the heap) */
-#endif
-static u8 abN; /* (ab_setup's n) */
-#ifdef __CC65__
-#pragma bss-name(pop)
-#endif
-/* actor_band's setup (once a band and slice; in actor_slices' bank: actor_band's is full) */
-static void ab_setup(const ActorRef *ap, int ay0, u8 n, int x0) {
-	abN = n;
-	/* Each cel's runs (column after column, v and a length) are walked; a run's part in one column is
-	 * a segment of lines, and only its lines in the band are visited. What depends on the column alone
-	 * (its pixel in the slice, its z-plane strip, the band's mask bytes there: one transfer) is found
-	 * once a column. Pixels are painted as one at a time would paint them. (In bytes: the cel's rows
-	 * rlo .. rhi - 1 are in the band, cel row r at band row r + boff (mod 256); the column's band rows
-	 * below mrow are under the mask.) */
-	bA = ap;
-	px0 = x0;
-	pw = bA->w - x0;
-	if (pw > PIC_W) pw = PIC_W;
-	bPwb = (u8)pw;
-	memset(pic, TRANSP, (u16)pw * n);
-	TCE(38)
-#ifdef __CC65__
-	/* (the two loops below, in assembly: pcol from bA->pal (at its start), y 15 .. 0; rowAt, n of them) */
-	__asm__("lda %v", bA);
-	__asm__("sta ptr1");
-	__asm__("lda %v+1", bA);
-	__asm__("sta ptr1+1");
-	__asm__("ldy #15");
-ab_pc:
-	__asm__("lda (ptr1),y");
+	__asm__("ldy #15"); /* (pcol[k] = C64COL(A.pal[k]) */
+pp_col:
+	__asm__("lda %v+%w,y", W, (unsigned)(AS_KBUF + offsetof(ActorRef, pal)));
 	__asm__("and #$0F");
 	__asm__("tax");
 	__asm__("lda %v+%w,x", G, (unsigned)offsetof(Engine, shadowPalette));
@@ -2621,177 +2595,52 @@ ab_pc:
 	__asm__("lda %v,x", ega);
 	__asm__("sta %v+%w,y", W, (unsigned)W_PCOL);
 	__asm__("dey");
-	__asm__("bpl %g", ab_pc);
-	__asm__("lda #16");
-	__asm__("sta %v", bI);
-	TCE(39)
-	__asm__("lda %v", abN);
-	__asm__("sta tmp1");
-	__asm__("lda #<(%v+%w)", W, (unsigned)W_PIC);
-	__asm__("ldx #>(%v+%w)", W, (unsigned)W_PIC);
-	__asm__("ldy #0");
-ab_ra:
-	__asm__("sta %v+%w,y", W, (unsigned)W_ROWAT);
-	__asm__("pha");
-	__asm__("txa");
-	__asm__("sta %v+%w+1,y", W, (unsigned)W_ROWAT);
-	__asm__("pla");
-	__asm__("dec tmp1");
-	__asm__("beq %g", ab_rd);
-	__asm__("bmi %g", ab_rd);
-	__asm__("iny");
-	__asm__("iny");
-	__asm__("clc");
-	__asm__("adc %v", bPwb);
-	__asm__("bcc %g", ab_ra);
-	__asm__("inx");
-	__asm__("jmp %g", ab_ra);
-ab_rd:
-	__asm__("lda %v", abN); /* (bI as the C leaves it: n, or 1 if n is 0) */
-	__asm__("bne %g", ab_rn);
-	__asm__("lda #1");
-ab_rn:
-	__asm__("sta %v", bI);
+	__asm__("bpl %g", pp_col);
 #else
-	for (bI = 0; bI < 16; bI++) pcol[bI] = C64COL(bA->pal[bI]); /* (the actor's colours as C64 ones) */
-	TCE(39)
-	rowAt[0] = pic;
-	for (bI = 1; bI < n; bI++) rowAt[bI] = rowAt[bI - 1] + bPwb;
+	for (k = 1; k < 16; k++) pcol[k] = C64COL(A.pal[k]);
 #endif
-	if (!ay0 && !x0) memset(cstOk, 0, sizeof(cstOk)); /* (the actor's first band and slice) */
-	TCE(46)
-	bYlo = bA->miny + ay0;
-	bYhi = bYlo + n;
-	if (bYhi > bA->maxy + 1) bYhi = bA->maxy + 1;
-#ifdef __CC65__
-	/* (cel_cols': the band's masked rows; strip = xstart + c, c = hx >> 3 in 0 .. COLS - 1, is in the
-	 * room if lo <= c < hi, in the window if wlo <= c < whi, the bounds clamped to 0 .. COLS) */
-	clMrow = 0;
-	if (maskH > bYlo) {
-		clMrow = (u8)(bYhi - bYlo);
-		if (maskH < bYhi) clMrow = (u8)(maskH - bYlo);
+	pcol[0] = PX_T;
+	if (A.masked && maskH > 0) {
+		/* the screen's cell c is the room's strip xstart + c, with a z-plane column if it is in the room and
+		 * in the window under the camera, whose first strip is at the screen's cell mwb (the two are the same
+		 * strip: gfx_load; and the room reaches the screen's right edge) */
+		lo = PD.mwb = (u8)((u8)winX0 - (u8)A.xstart);
+		hi = lo + COLS;
+		if (lo >= 0x80) lo = 0;
+		if (hi > COLS) hi = COLS;
+		k = rcW - (u8)A.xstart;
+		if (k < hi) hi = k;
+		PD.mlo = lo, PD.mhi = hi, PD.ml = (u8)maskH;
+		if (lo < hi) PD.mask = 1;
+#ifndef __CC65__
+		if (winX0 < 0 || A.xstart < 0 || A.xstart > rcW || winX0 - A.xstart >= COLS || A.xstart - winX0 >= COLS) {
+			fprintf(stderr, "pic_paint: window at strip %d, screen at %d, room %d\n", winX0, A.xstart, rcW);
+			abort();
+		}
+#endif
 	}
-	clLo = cl_clamp(-bA->xstart);
-	clHi = cl_clamp(rcW - bA->xstart);
-	bStrip = winX0 - bA->xstart;
-	clWb = (u8)bStrip;
-	clWlo = cl_clamp(bStrip);
-	clWhi = cl_clamp(bStrip + COLS);
-#endif
-}
-#if defined(CTIME) && defined(__CC65__)
-#define ABE(i) ce(i); /* (actor_band by part: 54 its entry, 53 the cel's read, 55 a slice's columns, 51 a whole cel) */
-#else
-#define ABE(i)
-#endif
-static void actor_band(void) {
-	static u8 k, j, ia, ib, nb, cel;
-	static int off, ilo, ihi;
-	static u8 *q;
-	static u32 at;
-	ABE(54)
-	for (k = 0; k < bA->ncels; k++) {
-		cel = bA->cel0 + k;
-		bC = &cels[cel];
-		if (bC->y0 + bC->h <= bYlo || bC->y0 >= bYlo + abN) continue;
-#ifdef __CC65__
-		if (bC->cost == crCost && res_disk == crDisk && crDisk && crFl == res_flushes && bC->len <= gfx_st.maxCelBytes) /* (cel_read's quick case, not in its bank) */
-			res_fetch(crAt + bC->off, bC->len, celBuf);
-		else
-#endif
-		if (!cel_read(bC)) {
+	pic_fill();
+	celFail = 0;
+	c = &cels[A.cel0];
+	lo = c->cost & (CA_N - 1); /* (its cels are all its costume's) */
+	if (ca.cost[lo] != c->cost || caDisk != res_disk || caFl != res_flushes) cel_where(c->cost);
+	base = ca.at[lo];
+	for (k = A.ncels; k; k--, c++) {
+#undef A
+		if (c->len > CEL_BUF) goto fail;
+		if (base) res_fetch(base + c->off, c->len, celBuf);
+		else if (!cel_read(c)) {
+fail:
 			celFail = 1;
 			continue;
 		}
-		ABE(53)
-		bCw = bC->w, bChh = bC->h;
-		off = bC->y0 - bYlo;
-		bRlo = 0;
-		if (off < 0) bRlo = (u8)-off; /* (< h: the cel reaches the band) */
-		off = bYhi - bC->y0;
-		if (off <= bRlo) continue; /* (no row in the band: nothing is painted) */
-		bRhi = bChh;
-		if (off < bChh) bRhi = (u8)off;
-		bBoff = (u8)(bC->y0 - bYlo);
-		bEnd = celBuf + bC->len;
-#ifdef __CC65__
-		clStep = 2, clX0 = bC->x0, clM = bC->zbuf && bA->masked;
-		if (bC->dir <= 0) clStep = 0xFE, clX0--;
-		clPx0 = ((clX0 - bA->ox) >> 1) - px0;
-#endif
-		at = BIG_CST + (u16)(cel * (u16)(CST_COLS * 5)); /* (16 bits: cst_16) */
-		if (cstOk[cel >> 3] & bitOf[cel & 7]) { /* the slice's columns, from where they were left */
-			/* (px of column i: off + i, or off - i if mirrored, less px0) */
-			if (bC->dir > 0) {
-				off = ((bC->x0 - bA->ox) >> 1) - px0;
-				ilo = -off, ihi = pw - 1 - off;
-			} else {
-				off = ((bC->x0 - 1 - bA->ox) >> 1) - px0;
-				ilo = off - pw + 1, ihi = off;
-			}
-			if (ilo < 0) ilo = 0;
-			if (ihi >= bCw) ihi = bCw - 1;
-			if (ilo > ihi) continue;
-			ia = (u8)ilo, ib = (u8)ihi;
 #ifndef __CC65__
-			for (off = ia - 1; off <= ib + 1; off += ib - ia + 2) /* (the columns beside: not the slice's) */
-				if (off >= 0 && off < bCw) {
-					bI = (u8)off;
-					cel_col();
-					if (bInS) {
-						fprintf(stderr, "actor_band: cel %u's column %u is in the slice too\n", cel, bI);
-						abort();
-					}
-				}
+		if (c->len > gfx_st.maxCelBytes) gfx_st.maxCelBytes = c->len;
 #endif
-			nb = (u8)(ib - ia + 1) * 5;
-			big_get(at + ia * 5, cst, nb);
-#ifdef __CC65__
-			bI = ia;
-			cel_col(); /* (column ia's px and hx: cel_cols steps from them) */
-			clN = ib - ia + 1;
-			cel_cols();
-#else
-			for (bI = ia, q = cst; ; bI++, q += 5) {
-				bS = celBuf + (q[0] | q[1] << 8), bV = q[2], bLen = q[3], bR = q[4];
-				cel_col();
-#ifndef __CC65__
-				if (!bInS || bR > bRlo) {
-					fprintf(stderr, "actor_band: column %u of cel %u is not where it was left\n", bI, cel);
-					abort();
-				}
-#endif
-				cel_walk(bRhi);
-				cst_put(q);
-				if (bI == ib) break;
-			}
-#endif
-			big_put(at + ia * 5, cst, nb);
-			ABE(55)
-			continue;
-		}
-		/* the whole cel, each column's place kept (in cst, PIC_W at a time) */
-		bS = celBuf, bLen = 0, bCbad = 0;
-		for (bI = 0, j = 0, q = cst; bI < bCw; bI++) {
-			cel_col();
-			bR = 0;
-			cel_walk(bInS ? bRhi : bRlo);
-			if (bCbad) break;
-			if (bCw <= CST_COLS) {
-				cst_put(q);
-				q += 5;
-				if (++j == PIC_W) {
-					big_put(at, cst, PIC_W * 5);
-					at += PIC_W * 5, j = 0, q = cst;
-				}
-			}
-			cel_walk(bChh);
-			if (bCbad) break;
-		}
-		if (j) big_put(at, cst, j * 5);
-		if (!bCbad && bCw <= CST_COLS) cstOk[cel >> 3] |= bitOf[cel & 7];
-		ABE(51)
+		pic_cel(c);
+		pcol[0] = 0x80, PD.first = 0; /* (over it: a transparent run leaves what is there) */
 	}
+	pic_count();
 }
 #ifdef __CC65__
 #pragma codesize(pop)
@@ -2804,22 +2653,24 @@ typedef struct {
 	u8 mc, own; /* multicolour sprite, its own colour */
 	s8 hw;      /* (its 63 bytes: spr_put / spr_get, by its index) */
 } VSprite;
-/* a sprite as actor_sprites keeps it (after its slice, SPR_REC bytes): its state (SR_NONE: not kept,
- * SR_EMPTY: no pixel, SR_PACKED), its own colour, its 63 bytes */
-#define SPR_REC 65
+/* a sprite's record (in its block, after its colours' counts): its state (SR_NONE: not kept, SR_EMPTY: no
+ * pixel, SR_PACKED), its own colour, its 63 bytes */
 enum { SR_NONE, SR_EMPTY, SR_PACKED };
+#ifdef __CC65__
+#define srec (pic + 280) /* (after the block's pixels and counts: src/p4/spx.s) */
+#else
 static u8 srec[SPR_REC];
+#endif
 #define sdata (srec + 2)
 static VSprite vs[MAX_VS];
-/* The actors' slices in big memory (BIG_APIC): this compose's buffer (apBase), where each actor's
- * begin and whether they all fit. An actor whose key (its ActorRef but cel0, its cels, the z-plane's
- * generation) is that of one in the last compose has the same slices, colour counts and overflows:
- * they are copied from the last buffer, not made again. The keys are in big memory (BIG_APKEYS:
- * AP_KEY bytes each: the key, then 16 counts and the overflows, u16 each). A slice: its pixels, its
- * halves' colour counts (32 bytes), each half's sprite (SPR_REC); the sprite, kept if no cover was
- * under it, is the same again while the actor and the shared colours are (actor_sprites). */
-static u32 apAt, apBase;
-static u16 apBase16; /* (apBase's offset in BIG_APIC's 64 KB) */
+/* The actors' pictures (BIG_APIC): this compose's buffer (apBase16), where each actor's begins and whether
+ * it fits. An actor whose key (its ActorRef but cel0, its cels, the z-plane's generation) is that of one
+ * in the last compose has the same picture: it is copied from the last buffer, not made again. The keys
+ * are in big memory (BIG_APKEYS: AP_KEY bytes each, the colour counts at AP_CNT). A sprite's record, kept if
+ * no cover was under it, is the same again while the actor and the shared colours are (actor_sprites). */
+#define AP_CNT 220
+#define AP_KA offsetof(ActorRef, cel0) /* (an actor's key: its ActorRef up to there, then its cels) */
+static u16 apBase16; /* (this compose's buffer in BIG_APIC's 64 KB) */
 typedef char apic_64k[(u16)BIG_APIC == 0 && 2 * BIG_APIC_SIZE <= 0x10000UL ? 1 : -1];
 #ifndef __CC65__
 u32 big16(u32 region, u32 off) {
@@ -2830,22 +2681,23 @@ u32 big16(u32 region, u32 off) {
 	return region + off;
 }
 #endif
-static u16 apOff[NUM_ACTORS];
-static u8 apKept[NUM_ACTORS], apSame[NUM_ACTORS]; /* (apSame: its slices and sprites copied from the last buffer;
+static u16 apOff[NUM_ACTORS], apPx[NUM_ACTORS]; /* (apPx: its pixels) */
+static u8 apKept[NUM_ACTORS], apSame[NUM_ACTORS]; /* (apSame: its picture copied from the last buffer;
  * 2: from the last compose's actor of the same index) */
 typedef struct {
-	u16 off, size, hash;
-	u8 len;
+	u16 off, size;
+	u8 hash, len;
 } ApRec;
 static ApRec apRec[2][NUM_ACTORS];
-static u8 apSet;
+static u8 apSet, spNs; /* (spNs: this compose's) */
 static u8 nvs, lastMc1, lastMc2;
 /* each actor's packed sprite records in this compose's buffer: the colour pair they were packed for
  * (mc1 | mc2 << 4; PAIR_NONE: none, as the two always differ), and the picture cache entry to give
- * them back to (pc_make; 0xFF none) */
+ * them back to (pics_find; 0xFF none) */
 #define PAIR_NONE 0xFF
 static u8 apPair[NUM_ACTORS];
-static u8 apEnt[NUM_ACTORS];
+static u8 apEnt[NUM_ACTORS], apGive; /* (apGive: some are to be given back, pc_back) */
+#define PC_GONE 0x80 /* (in apEnt: the entry is another actor's now, once its copy is made) */
 static u8 apVs[NUM_ACTORS]; /* each actor's first sprite in vs (actor_sprites; compose_paint) */
 /* The sprite blocks keep their bytes from compose to compose: while this compose's actors and their
  * sprites are, from the first, the last compose's again (the same number of actors, sprites before
@@ -2861,67 +2713,49 @@ static u8 sprSyncN, sprSyncF, sync; /* (sync: actor_sprites') */
 #pragma bss-name(pop)
 #endif
 
-/* the actors' multicolour sprites, front to back */
-typedef char pic_w_is_two_sprites[PIC_W == 2 * SPR_W ? 1 : -1]; /* (actor_sprites) */
-#ifdef __CC65__
-/* (actor_sprites' pixel loops on the C64: src/p4/spx.s) */
-extern u8 *spx_p, *spx_d;
-#pragma zpsym("spx_p")
-#pragma zpsym("spx_d")
-extern u8 spx_stride, spx_nx, spx_ny, spx_cnt[16], spx_bits[16];
-u8 spx_count(void);
-void spx_pack(void);
-void spx_tables(void);
-#define cnt spx_cnt
-#define bits spx_bits
-#endif
-
 #ifndef __CC65__
-static unsigned pclPacked[NUM_ACTORS], pclCovered[NUM_ACTORS]; /* (PCLOG: pc_make's) */
+static unsigned pclPacked[NUM_ACTORS], pclCovered[NUM_ACTORS]; /* (PCLOG: actor_sprites') */
 #endif
 
+/* the actors' multicolour sprites, front to back */
 #ifdef __CC65__
 /* actor_sprites on the C64: its sprite loops in assembly (as_actor, from its C below), the transfers
  * and the rare paths in C (as_*: no arguments, the state in these statics) */
+#define cnt (pic + 256) /* (the sprite's colour counts, [PX_T] its transparent pixels: src/p4/spx.s) */
+/* (src/p4/spx.s) */
+void __fastcall__ spx_tables(u8 own); /* the pixels' bits for this own colour */
+void spx_pack(void);                  /* the sprite in pic as its 63 bytes, sdata */
+void __fastcall__ spr_fetch(u16 at);  /* sprite block PD.sn's 63 bytes, from BIG_APIC's 64 KB */
 static const ActorRef *asA;
 static int asW, asH, asOx, asOy, asGy0, asAx0, asSy0, asLo, asHi;
-static u8 asGc, asNy, asNx, asCv, asSame, asLoaded, asHaveHc, asAny, asOwn, asBitsOwn, asKept, asMc1, asMc2,
-          asR0, asR1, asC0, asC1;
-static u16 asAt, asSat, asRat, asPwny;
-static u16 actor_slices(const ActorRef *a, u16 *acnt);
-static void as_band(void) {
-	actor_slices(asA, 0); /* (ab_setup) */
-	actor_band();
-	asHaveHc = 0, asLoaded = 1;
+static u8 asNy, asNx, asCv, asSame, asAny, asOwn, asBitsOwn, asMc1, asMc2, asR0, asR1, asC0, asC1;
+static u16 asAt, asSat, asRat, asStr; /* (the picture's place, the sprite's first pixel's, its block's; SPR_W columns) */
+static void as_get_srec(void) { BIG_GET16(BIG_APIC, asRat + 16, srec, 2); }
+static void as_get_cnt(void) { BIG_GET16(BIG_APIC, asRat, cnt, 16); }
+static void as_put1(void) { BIG_PUT16(BIG_APIC, asRat + 16, srec, 1); }
+static void as_putrec(void) { BIG_PUT16(BIG_APIC, asRat + 16, srec, SPR_REC); }
+static void as_show(void) { PD.sn = nvs, spr_fetch(asRat + 18); }
+static void as_load(void) { /* (its pixels into pic) */
+	PD.blk.at = asSat, PD.blk.nx = asNx, PD.blk.ny = asNy, PD.blk.h = (u8)asH;
+	spx_block();
 }
-static void as_get_srec(void) { BIG_GET16(BIG_APIC, apBase16 + asRat, srec, sync ? 2 : SPR_REC); }
-static void as_load(void) {
-	BIG_GET16(BIG_APIC, apBase16 + asSat, pic, asPwny);
-	BIG_GET16(BIG_APIC, apBase16 + asSat + asPwny, sHc, sizeof(sHc)); /* (its halves' counts) */
-	asHaveHc = 1, asLoaded = 1;
-}
-static void as_put1(void) { BIG_PUT16(BIG_APIC, apBase16 + asRat, srec, 1); }
-static void as_putrec(void) { BIG_PUT16(BIG_APIC, apBase16 + asRat, srec, SPR_REC); }
-static void as_spr_put(void) { spr_put(nvs, sdata); }
 static void as_count_cv(void) { /* (covered: each pixel looked at; those under text or a box made transparent) */
 	static u8 *vp, y, x, v;
 	static int sy;
-	memset(cnt, 0, sizeof(cnt));
+	memset(cnt, 0, 16);
 	asAny = 0;
-	vp = pic + asAx0 - px0;
-	for (y = 0; y < asNy; y++, vp += (u8)pw) {
-		sy = asSy0 + y;
-		for (x = 0; x < asNx; x++) {
-			v = vp[x];
-			if (v == TRANSP) continue;
+	for (x = 0, vp = pic; x < asNx; x++, vp += SPR_H)
+		for (y = 0; y < asNy; y++) {
+			v = vp[y];
+			if (v == PX_T) continue;
+			sy = asSy0 + y;
 			if (sy < SCREEN_H && mxs[x] != 0xFF && covered(sy, (asOx + 2 * (asAx0 + x)) >> 1)) {
-				vp[x] = TRANSP;
+				vp[y] = PX_T;
 				continue;
 			}
 			cnt[v]++;
 			asAny = 1;
 		}
-	}
 }
 #pragma optimize(push, off) /* (the optimizer rewrites inline assembly) */
 static void as_vsp(void) { /* (ptr1 = &vs[nvs], its x, y and mc set) */
@@ -2966,24 +2800,6 @@ static void as_vsp(void) { /* (ptr1 = &vs[nvs], its x, y and mc set) */
 	__asm__("lda #1");
 	__asm__("sta (ptr1),y");
 }
-static void as_spxp(void) { /* (spx_p = pic + ax0 - px0; spx_stride, spx_nx, spx_ny) */
-	/* spx_p = pic + ax0 - px0; spx_stride, spx_nx, spx_ny */
-	__asm__("sec");
-	__asm__("lda %v", asAx0);
-	__asm__("sbc %v", px0);
-	__asm__("clc");
-	__asm__("adc #<(%v+%w)", W, (unsigned)(AS_PIC + 0));
-	__asm__("sta %v", spx_p);
-	__asm__("lda #>(%v+%w)", W, (unsigned)(AS_PIC + 0));
-	__asm__("adc #0");
-	__asm__("sta %v+1", spx_p);
-	__asm__("lda %v", pw);
-	__asm__("sta %v", spx_stride);
-	__asm__("lda %v", asNx);
-	__asm__("sta %v", spx_nx);
-	__asm__("lda %v", asNy);
-	__asm__("sta %v", spx_ny);
-}
 static void as_actor(void) { /* (one actor's sprites) */
 	/* one actor's sprites (actor_sprites' loops; the state in the as* statics) */
 	__asm__("lda #0");
@@ -3000,36 +2816,11 @@ as_gy:
 as_gy1:
 	__asm__("bmi %g", as_gy2);
 	__asm__("jmp %g", as_done);
+	/* ny = min(ah - gy0, SPR_H) */
 as_gy2:
 	__asm__("lda #0");
-	__asm__("sta %v", asGc);
 	__asm__("sta %v", asAx0);
 	__asm__("sta %v+1", asAx0);
-	/* while (ax0 < aw) */
-as_gc:
-	__asm__("lda %v", asAx0);
-	__asm__("cmp %v", asW);
-	__asm__("lda %v+1", asAx0);
-	__asm__("sbc %v+1", asW);
-	__asm__("bvc %g", as_gc1);
-	__asm__("eor #$80");
-as_gc1:
-	__asm__("bmi %g", as_gc2);
-	__asm__("jmp %g", as_gynext);
-as_gc2:
-	__asm__("lda %v", asGc);
-	__asm__("and #1");
-	__asm__("beq %g", as_slice);
-	__asm__("clc");
-	__asm__("lda %v", asRat);
-	__asm__("adc #%b", (u8)(SPR_REC));
-	__asm__("sta %v", asRat);
-	__asm__("bcc %g", as_rt1);
-	__asm__("inc %v+1", asRat);
-as_rt1:
-	__asm__("jmp %g", as_nx);
-	/* a slice: ny = min(ah - gy0, SPR_H) */
-as_slice:
 	__asm__("sec");
 	__asm__("lda %v", asH);
 	__asm__("sbc %v", asGy0);
@@ -3044,83 +2835,25 @@ as_ny21:
 	__asm__("lda #%b", (u8)(SPR_H));
 as_ny1:
 	__asm__("sta %v", asNy);
-	__asm__("lda %v", asKept);
-	__asm__("bne %g", as_kept);
-	__asm__("jsr %v", as_band);
-	__asm__("jmp %g", as_nx);
-	/* px0 = ax0, pw = min(aw - px0, PIC_W), sat = at, pwny = pw * ny */
-as_kept:
-	__asm__("lda %v", asAx0);
-	__asm__("sta %v", px0);
-	__asm__("lda %v+1", asAx0);
-	__asm__("sta %v+1", px0);
-	__asm__("sec");
-	__asm__("lda %v", asW);
-	__asm__("sbc %v", asAx0);
-	__asm__("sta tmp1");
-	__asm__("lda %v+1", asW);
-	__asm__("sbc %v+1", asAx0);
-	__asm__("bne %g", as_pw24);
-	__asm__("lda tmp1");
-	__asm__("cmp #%b", (u8)(PIC_W));
-	__asm__("bcc %g", as_pw1);
-as_pw24:
-	__asm__("lda #%b", (u8)(PIC_W));
-as_pw1:
-	__asm__("sta %v", pw);
-	__asm__("lda #0");
-	__asm__("sta %v+1", pw);
+	/* sat = at + gy0 */
+	__asm__("clc");
 	__asm__("lda %v", asAt);
+	__asm__("adc %v", asGy0);
 	__asm__("sta %v", asSat);
 	__asm__("lda %v+1", asAt);
+	__asm__("adc %v+1", asGy0);
 	__asm__("sta %v+1", asSat);
-	__asm__("lda #0");
-	__asm__("sta %v", asPwny);
-	__asm__("sta %v+1", asPwny);
-	__asm__("ldx %v", asNy);
-	__asm__("beq %g", as_mul2);
-as_mul1:
-	__asm__("clc");
-	__asm__("lda %v", asPwny);
-	__asm__("adc %v", pw);
-	__asm__("sta %v", asPwny);
-	__asm__("bcc %g", as_mul3);
-	__asm__("inc %v+1", asPwny);
-as_mul3:
-	__asm__("dex");
-	__asm__("bne %g", as_mul1);
-	/* at += pwny + sizeof(sHc); rat = at; at += pw > SPR_W ? 2 SPR_REC : SPR_REC; loaded = 0 */
-as_mul2:
-	__asm__("clc");
-	__asm__("lda %v", asAt);
-	__asm__("adc %v", asPwny);
-	__asm__("sta %v", asAt);
-	__asm__("lda %v+1", asAt);
-	__asm__("adc %v+1", asPwny);
-	__asm__("sta %v+1", asAt);
-	__asm__("clc");
-	__asm__("lda %v", asAt);
-	__asm__("adc #%b", (u8)(sizeof(W.a.hc)));
-	__asm__("sta %v", asAt);
-	__asm__("sta %v", asRat);
-	__asm__("lda %v+1", asAt);
-	__asm__("adc #0");
-	__asm__("sta %v+1", asAt);
-	__asm__("sta %v+1", asRat);
-	__asm__("lda #%b", (u8)(SPR_REC));
-	__asm__("ldx %v", pw);
-	__asm__("cpx #%b", (u8)(SPR_W + 1));
-	__asm__("bcc %g", as_rec1);
-	__asm__("lda #%b", (u8)(2 * SPR_REC));
-as_rec1:
-	__asm__("clc");
-	__asm__("adc %v", asAt);
-	__asm__("sta %v", asAt);
-	__asm__("bcc %g", as_rec2);
-	__asm__("inc %v+1", asAt);
-as_rec2:
-	__asm__("lda #0");
-	__asm__("sta %v", asLoaded);
+	/* while (ax0 < aw) */
+as_gc:
+	__asm__("lda %v", asAx0);
+	__asm__("cmp %v", asW);
+	__asm__("lda %v+1", asAx0);
+	__asm__("sbc %v+1", asW);
+	__asm__("bvc %g", as_gc1);
+	__asm__("eor #$80");
+as_gc1:
+	__asm__("bmi %g", as_nx);
+	__asm__("jmp %g", as_gynext);
 	/* nx = min(aw - ax0, SPR_W) */
 as_nx:
 	__asm__("sec");
@@ -3350,7 +3083,7 @@ as_same:
 	__asm__("lda %v", asSame);
 	__asm__("beq %g", as_make);
 	__asm__("jsr %v", as_get_srec);
-	__asm__("lda %v", srec);
+	__asm__("lda %v+%w", W, (unsigned)AS_REC);
 	__asm__("cmp #%b", (u8)(SR_EMPTY));
 	__asm__("bne %g", as_sm1);
 	__asm__("jmp %g", as_next);
@@ -3367,68 +3100,42 @@ as_sm1:
 as_sm2:
 	__asm__("jsr %v", as_vsp);
 	__asm__("ldy #%b", (u8)(offsetof(VSprite, own)));
-	__asm__("lda %v+1", srec);
+	__asm__("lda %v+%w", W, (unsigned)(AS_REC + 1));
 	__asm__("sta (ptr1),y");
 	__asm__("lda %v", sync);
 	__asm__("bne %g", as_sm3);
-	__asm__("jsr %v", as_spr_put);
+	__asm__("jsr %v", as_show);
 as_sm3:
 	__asm__("inc %v", nvs);
 	__asm__("jmp %g", as_next);
-	/* made again (or not shown) */
+	/* made again (or not shown): its counts */
 as_make:
 	__asm__("lda #0");
 	__asm__("sta %v", sync);
-	__asm__("lda %v", asLoaded);
-	__asm__("bne %g", as_mk1);
-	__asm__("jsr %v", as_load);
-as_mk1:
 	__asm__("lda %v", asCv);
 	__asm__("bne %g", as_mk4);
-	__asm__("lda %v", asHaveHc);
-	__asm__("beq %g", as_mk3);
-	/* the half's counts, as actor_slices made them */
-	__asm__("lda %v", asGc);
-	__asm__("and #1");
-	__asm__("beq %g", as_mk2);
-	__asm__("lda #16");
-as_mk2:
-	__asm__("tax");
-	__asm__("ldy #0");
-	__asm__("sty tmp1");
+	__asm__("jsr %v", as_get_cnt);
+	__asm__("lda #0");
+	__asm__("ldx #15");
 as_mk5:
-	__asm__("lda %v+%w,x", W, (unsigned)(AS_HC + 0));
-	__asm__("sta %v,y", spx_cnt);
-	__asm__("ora tmp1");
-	__asm__("sta tmp1");
-	__asm__("inx");
-	__asm__("iny");
-	__asm__("cpy #16");
-	__asm__("bne %g", as_mk5);
-	__asm__("lda tmp1");
-	__asm__("sta %v", asAny);
-	__asm__("jmp %g", as_any);
-as_mk3:
-	__asm__("jsr %v", as_spxp);
-	__asm__("jsr %v", spx_count);
+	__asm__("ora %v+%w,x", W, (unsigned)AS_CNT);
+	__asm__("dex");
+	__asm__("bpl %g", as_mk5);
 	__asm__("sta %v", asAny);
 	__asm__("jmp %g", as_any);
 as_mk4:
+	__asm__("jsr %v", as_load);
 	__asm__("jsr %v", as_count_cv);
-	/* none: an empty record (kept) */
+	/* none: an empty record */
 as_any:
 	__asm__("lda %v", asAny);
 	__asm__("bne %g", as_lim);
-	__asm__("lda %v", asKept);
-	__asm__("bne %g", as_an1);
-	__asm__("jmp %g", as_next);
-as_an1:
 	__asm__("ldx #%b", (u8)(SR_EMPTY));
 	__asm__("lda %v", asCv);
 	__asm__("beq %g", as_an2);
 	__asm__("ldx #%b", (u8)(SR_NONE));
 as_an2:
-	__asm__("stx %v", srec);
+	__asm__("stx %v+%w", W, (unsigned)AS_REC);
 	__asm__("jsr %v", as_put1);
 	__asm__("jmp %g", as_next);
 as_lim:
@@ -3436,12 +3143,8 @@ as_lim:
 	__asm__("cmp #%b", (u8)(MAX_VS));
 	__asm__("bcc %g", as_own);
 	__asm__("jsr %v", over_limit);
-	__asm__("lda %v", asKept);
-	__asm__("bne %g", as_li1);
-	__asm__("jmp %g", as_next);
-as_li1:
 	__asm__("lda #%b", (u8)(SR_NONE));
-	__asm__("sta %v", srec);
+	__asm__("sta %v+%w", W, (unsigned)AS_REC);
 	__asm__("jsr %v", as_put1);
 	__asm__("jmp %g", as_next);
 	/* its own colour: the most counted of the others (the first of equals), else mc1 */
@@ -3454,12 +3157,12 @@ as_ow1:
 	__asm__("beq %g", as_ow3);
 	__asm__("cpx %v", asMc2);
 	__asm__("beq %g", as_ow3);
-	__asm__("lda %v,x", spx_cnt);
+	__asm__("lda %v+%w,x", W, (unsigned)AS_CNT);
 	__asm__("beq %g", as_ow3);
 	__asm__("ldy %v", asOwn);
 	__asm__("cpy #$FF");
 	__asm__("beq %g", as_ow2);
-	__asm__("cmp %v,y", spx_cnt);
+	__asm__("cmp %v+%w,y", W, (unsigned)AS_CNT);
 	__asm__("beq %g", as_ow3);
 	__asm__("bcc %g", as_ow3);
 as_ow2:
@@ -3473,69 +3176,50 @@ as_ow3:
 	__asm__("bne %g", as_ow4);
 	__asm__("lda %v", asMc1);
 	__asm__("sta %v", asOwn);
-	/* s = &vs[nvs]: x, y, mc, own; sdata cleared */
+	/* s = &vs[nvs]: x, y, mc, own */
 as_ow4:
 	__asm__("jsr %v", as_vsp);
 	__asm__("ldy #%b", (u8)(offsetof(VSprite, own)));
 	__asm__("lda %v", asOwn);
 	__asm__("sta (ptr1),y");
-	__asm__("ldx #62");
-	__asm__("lda #0");
-as_clr:
-	__asm__("sta %v+2,x", srec);
-	__asm__("dex");
-	__asm__("bpl %g", as_clr);
 	/* the colours' bits for this own colour */
-	__asm__("lda %v", asOwn);
 	__asm__("cmp %v", asBitsOwn);
 	__asm__("beq %g", as_pack);
-	__asm__("ldx #0");
-	__asm__("lda %v", asOwn);
-	__asm__("sta tmp1");
-as_bt1:
-	__asm__("lda %v+%w,x", W, (unsigned)(AS_BASEB + 0));
-	__asm__("sta %v,x", spx_bits);
-	__asm__("ldy tmp1");
-	__asm__("lda %v,y", cdist);
-	__asm__("cmp %v+%w,x", W, (unsigned)(AS_BASED + 0));
-	__asm__("bcs %g", as_bt2);
-	__asm__("lda #2");
-	__asm__("sta %v,x", spx_bits);
-as_bt2:
-	__asm__("clc");
-	__asm__("lda tmp1");
-	__asm__("adc #16");
-	__asm__("sta tmp1");
-	__asm__("inx");
-	__asm__("cpx #16");
-	__asm__("bne %g", as_bt1);
+	__asm__("sta %v", asBitsOwn);
 	__asm__("jsr %v", spx_tables);
 as_pack:
-	__asm__("lda %v", asOwn);
-	__asm__("sta %v", asBitsOwn);
-	__asm__("jsr %v", as_spxp);
-	__asm__("lda #<(%v+2)", srec);
-	__asm__("sta %v", spx_d);
-	__asm__("lda #>(%v+2)", srec);
-	__asm__("sta %v+1", spx_d);
+	__asm__("lda %v", asCv);
+	__asm__("bne %g", as_pk1);
+	__asm__("jsr %v", as_load);
+as_pk1:
 	__asm__("jsr %v", spx_pack);
-	__asm__("lda %v", asKept);
-	__asm__("beq %g", as_pk2);
 	__asm__("ldx #%b", (u8)(SR_PACKED));
 	__asm__("lda %v", asCv);
-	__asm__("beq %g", as_pk1);
+	__asm__("beq %g", as_pk2);
 	__asm__("ldx #%b", (u8)(SR_NONE));
-as_pk1:
-	__asm__("stx %v", srec);
-	__asm__("lda %v", asOwn);
-	__asm__("sta %v+1", srec);
-	__asm__("jsr %v", as_putrec);
 as_pk2:
-	__asm__("jsr %v", as_spr_put);
+	__asm__("stx %v+%w", W, (unsigned)AS_REC);
+	__asm__("lda %v", asOwn);
+	__asm__("sta %v+%w", W, (unsigned)(AS_REC + 1));
+	__asm__("jsr %v", as_putrec);
+	__asm__("jsr %v", as_show);
 	__asm__("inc %v", nvs);
 	/* the next sprite */
 as_next:
-	__asm__("inc %v", asGc);
+	__asm__("clc");
+	__asm__("lda %v", asRat);
+	__asm__("adc #%b", (u8)(SPR_BLK));
+	__asm__("sta %v", asRat);
+	__asm__("bcc %g", as_nx3);
+	__asm__("inc %v+1", asRat);
+as_nx3:
+	__asm__("clc");
+	__asm__("lda %v", asSat);
+	__asm__("adc %v", asStr);
+	__asm__("sta %v", asSat);
+	__asm__("lda %v+1", asSat);
+	__asm__("adc %v+1", asStr);
+	__asm__("sta %v+1", asSat);
 	__asm__("clc");
 	__asm__("lda %v", asAx0);
 	__asm__("adc #%b", (u8)(SPR_W));
@@ -3554,7 +3238,6 @@ as_gynext:
 as_gy3:
 	__asm__("jmp %g", as_gy);
 as_done:
-
 	;
 }
 #pragma optimize(pop)
@@ -3568,79 +3251,58 @@ static void actor_sprites(u8 mc1, u8 mc2) {
 	asMc1 = mc1, asMc2 = mc2;
 	asBitsOwn = 0xFF; /* (mc1 and mc2 are new) */
 	sync = nactors == sprSyncN && nvs == sprSyncF;
-	sprSyncN = nactors, sprSyncF = nvs;
+	sprSyncN = nactors, sprSyncF = nvs, apGive = 0;
 	for (k = nactors - 1; k >= 0; k--) {
 		asA = &actors[k];
 		asW = asA->w, asH = asA->h, asOx = asA->ox, asOy = asA->oy;
-		asAt = apOff[k];
+		asAt = apBase16 + apOff[k];
+		if (!apKept[k]) asAt = apBase16 ^ (u16)BIG_APIC_SIZE, pic_paint(asA, asAt); /* (pics_make's place for it) */
+		asRat = asAt + apPx[k];
+		asStr = (u16)(u8)asH * SPR_W;
 		apVs[k] = nvs;
 		asSame = apPair[k] == (mc1 | mc2 << 4); /* (its kept sprites are as they were) */
+		if (!asSame && apEnt[k] < PC_GONE) apGive = 1;
 		if (apSame[k] != 2 || !asSame) sync = 0;
-		asKept = apKept[k];
 		as_actor();
 	}
 #else
-	/* Each sprite's pixels are looked at once: those under text or a box made transparent in the
-	 * slice (its columns are this sprite's alone), the visible ones counted; then they are packed. covered() is asked only where the sprite's cells
-	 * have some cover. */
-#ifndef __CC65__
-	static u8 cnt[16], bits[16];
-#endif
+	/* A sprite whose record is not kept: its colours' counts give its own colour, then its pixels are packed;
+	 * under some cover (looked for by cells), each pixel is looked at first: those under text or a box made
+	 * transparent, the visible ones counted. */
+	static u8 n[16], bits[16];
 	static const u8 *dp, *cp;
 	static s8 k;
-	static int gc, gy0, sy, sy0, ax0, mx2;
-#define lo mx2 /* (the sprite's x: mx2 is free outside the cover's columns) */
-#define hi sy  /* (its last pixel's x: sy is free outside the covered pixels' loop) */
-	static u8 v, any, own, c, ny, nx, y, x, cv, bitsOwn, haveHc;
-#ifndef __CC65__
-	static u8 xb, xk, pk, *sd;
-#endif
-	static u16 at, sat, rat;
-	static u8 same, loaded;
-	static u8 *vp;
+	static int gy0, sy, sy0, ax0, lo, hi;
+	static u8 v, any, own, c, ny, nx, y, x, cv, bitsOwn, xb, xk, pk;
+	static u16 at, rat;
+	static u8 same;
 	static u8 r0, r1, c0, c1, rr, cc; /* (cover cells: rows and columns on the screen) */
 	static const ActorRef *a;
 	static VSprite *s;
-	static int aw, ah, aox, aoy; /* (a's, read once: cc65 reaches a's fields through its helpers) */
-	static u16 pwny; /* (pw * ny, the slice's pixel bytes) */
 	bitsOwn = 0xFF; /* (mc1 and mc2 are new) */
 	sync = nactors == sprSyncN && nvs == sprSyncF;
-	sprSyncN = nactors, sprSyncF = nvs;
+	sprSyncN = nactors, sprSyncF = nvs, apGive = 0;
 	for (k = nactors - 1; k >= 0; k--) {
 		a = &actors[k];
-		aw = a->w, ah = a->h, aox = a->ox, aoy = a->oy;
-		at = apOff[k];
+		at = apBase16 + apOff[k];
+		if (!apKept[k]) at = apBase16 ^ (u16)BIG_APIC_SIZE, pic_paint(a, at); /* (pics_make's place for it) */
+		rat = at + apPx[k];
 		apVs[k] = nvs;
 		same = apPair[k] == (mc1 | mc2 << 4); /* (its kept sprites are as they were) */
+		if (!same && apEnt[k] < PC_GONE) apGive = 1;
 		if (apSame[k] != 2 || !same) sync = 0;
-		for (gy0 = 0; gy0 < ah; gy0 += SPR_H)
-			for (gc = 0, ax0 = 0; ax0 < aw; gc++, ax0 += SPR_W) {
-				if (!(gc & 1)) { /* (a slice: PIC_W, two sprites) */
-					ny = (u8)(ah - gy0 < SPR_H ? ah - gy0 : SPR_H);
-					if (apKept[k]) { /* the slice the colour count made (read when a sprite is made) */
-						px0 = ax0;
-						pw = aw - px0 < PIC_W ? aw - px0 : PIC_W;
-						sat = at;
-						pwny = (u16)pw * ny;
-						at += pwny + sizeof(sHc);
-						rat = at; /* (its halves' sprites) */
-						at += pw > SPR_W ? 2 * SPR_REC : SPR_REC;
-						loaded = 0;
-					} else {
-						ab_setup(a, gy0, ny, ax0);
-						actor_band();
-						haveHc = 0, loaded = 1;
-					}
-				} else rat += SPR_REC;
-				nx = (u8)(aw - ax0 < SPR_W ? aw - ax0 : SPR_W); /* (ny: the slice's) */
-				sy0 = aoy + gy0;
-				/* the cover: any cell under the sprite's visible part with some? (its pixels' game x:
-				 * mx2 = lo, lo + 2 .. hi; those in 0 .. 2 MCW - 1 are seen, in cells mx2 >> 3: from
-				 * 0 or lo >> 3, to (2 MCW - 1) >> 3 or hi >> 3, as 2 MCW is even) */
+		for (gy0 = 0; gy0 < a->h; gy0 += SPR_H)
+			for (ax0 = 0; ax0 < a->w; ax0 += SPR_W, rat += SPR_BLK) {
+				ny = (u8)(a->h - gy0 < SPR_H ? a->h - gy0 : SPR_H);
+				nx = (u8)(a->w - ax0 < SPR_W ? a->w - ax0 : SPR_W);
+				sy0 = a->oy + gy0;
+				/* the cover: any cell under the sprite's visible part with some? (its pixels' game x: lo,
+				 * lo + 2 .. hi; those in 0 .. 2 MCW - 1 are seen, in cells x >> 3: from 0 or lo >> 3, to
+				 * (2 MCW - 1) >> 3 or hi >> 3, as 2 MCW is even) */
 				cv = 0;
-				lo = aox + 2 * ax0; /* (the sprite's x) */
+				lo = a->ox + 2 * ax0; /* (the sprite's x) */
 				hi = lo + 2 * (nx - 1);
-				if (sy0 < 0) cv = 1; /* (not seen: each pixel asked, as before) */
+				if (sy0 < 0) cv = 1; /* (not seen: each pixel asked) */
 				else if (sy0 < SCREEN_H && hi >= 0 && lo < 2 * MCW) {
 					r0 = (u8)(sy0 >> 3);
 					r1 = (u8)((sy0 + ny - 1 < SCREEN_H ? sy0 + ny - 1 : SCREEN_H - 1) >> 3);
@@ -3649,19 +3311,14 @@ static void actor_sprites(u8 mc1, u8 mc2) {
 					c1 = (2 * MCW - 1) >> 3;
 					if (hi < 2 * MCW) c1 = (u8)(hi >> 3);
 					for (rr = r0, cp = &cov[r0][0]; rr <= r1 && !cv; rr++, cp += COLS)
-							for (cc = c0; cc <= c1; cc++)
-								if (cp[cc]) {
-									cv = 1;
-									break;
-								}
+						for (cc = c0; cc <= c1; cc++)
+							if (cp[cc]) {
+								cv = 1;
+								break;
+							}
 				}
-				if (cv) /* (each pixel's cell column, for covered(): its game x in sy) */
-					for (x = 0, sy = lo; x < nx; x++, sy += 2) {
-						mxs[x] = 0xFF;
-						if (sy >= 0 && sy >> 1 < MCW) mxs[x] = (u8)(sy >> 3);
-					}
 				if (!cv && same) { /* as it was (in sync: its block has its bytes; its state and colour only) */
-					BIG_GET16(BIG_APIC, apBase16 + rat, srec, sync ? 2 : SPR_REC);
+					BIG_GET16(BIG_APIC, rat + 16, srec, SPR_REC);
 					if (srec[0] == SR_EMPTY) continue;
 					if (srec[0] == SR_PACKED) {
 						if (nvs >= MAX_VS) {
@@ -3677,62 +3334,45 @@ static void actor_sprites(u8 mc1, u8 mc2) {
 					}
 				}
 				sync = 0; /* (made again, or not shown: the blocks from here may differ) */
-				if (!loaded) {
-					BIG_GET16(BIG_APIC, apBase16 + sat, pic, pwny);
-					BIG_GET16(BIG_APIC, apBase16 + sat + pwny, sHc, sizeof(sHc)); /* (its halves' counts) */
-					haveHc = 1, loaded = 1;
-				}
-				if (!cv && haveHc) { /* (no cover: the half's counts, as actor_slices made them) */
-					memcpy(cnt, sHc + (gc & 1) * 16, 16);
-					any = 0;
-					for (c = 0; c < 16; c++) any |= cnt[c];
-				}
-#ifdef __CC65__
-				else if (!cv) {
-					spx_p = pic + ax0 - px0, spx_stride = (u8)pw, spx_nx = nx, spx_ny = ny;
-					any = spx_count();
-				}
-#endif
-				else {
-				memset(cnt, 0, sizeof(cnt));
+				PD.blk.at = (u16)(at + ax0 * a->h + gy0), PD.blk.nx = nx, PD.blk.ny = ny, PD.blk.h = (u8)a->h;
+				spx_block();
 				any = 0;
-				vp = pic + ax0 - px0;
-				for (y = 0; y < ny; y++, vp += (u8)pw) {
-					sy = sy0 + y;
-					for (x = 0; x < nx; x++) {
-						v = vp[x];
-						if (v == TRANSP) continue;
-						if (cv && sy < SCREEN_H && mxs[x] != 0xFF && covered(sy, (aox + 2 * (ax0 + x)) >> 1)) {
-							vp[x] = TRANSP; /* software masking: text and boxes drawn over the actors */
-							continue;
+				if (!cv) { /* (the counts as pic_count made them) */
+					BIG_GET16(BIG_APIC, rat, n, 16);
+					for (c = 0; c < 16; c++) any |= n[c];
+				} else {
+					memset(n, 0, sizeof(n));
+					for (x = 0, sy = lo; x < nx; x++, sy += 2) {
+						mxs[x] = 0xFF; /* (each pixel's cell column: whether it is seen) */
+						if (sy >= 0 && sy >> 1 < MCW) mxs[x] = (u8)(sy >> 3);
+						for (y = 0; y < ny; y++) {
+							v = pic[x * SPR_H + y];
+							if (v == PX_T) continue;
+							if (sy0 + y < SCREEN_H && mxs[x] != 0xFF && covered(sy0 + y, sy >> 1)) {
+								pic[x * SPR_H + y] = PX_T; /* software masking: text and boxes drawn over the actors */
+								continue;
+							}
+							n[v]++, any = 1;
 						}
-						cnt[v]++;
-						any = 1;
 					}
-				}
 				}
 				if (!any) {
-					if (apKept[k]) {
-						srec[0] = SR_EMPTY;
-						if (cv) srec[0] = SR_NONE;
-						BIG_PUT16(BIG_APIC, apBase16 + rat, srec, 1);
-					}
+					srec[0] = SR_EMPTY;
+					if (cv) srec[0] = SR_NONE;
+					BIG_PUT16(BIG_APIC, rat + 16, srec, 1);
 					continue;
 				}
 				if (nvs >= MAX_VS) {
 					over_limit();
-					if (apKept[k]) {
-						srec[0] = SR_NONE;
-						BIG_PUT16(BIG_APIC, apBase16 + rat, srec, 1);
-					}
+					srec[0] = SR_NONE;
+					BIG_PUT16(BIG_APIC, rat + 16, srec, 1);
 					continue;
 				}
 				own = 0xFF;
 				for (c = 0; c < 16; c++)
-					if (c != mc1 && c != mc2 && cnt[c] && (own == 0xFF || cnt[c] > cnt[own])) own = c;
+					if (c != mc1 && c != mc2 && n[c] && (own == 0xFF || n[c] > n[own])) own = c;
 				if (own == 0xFF) own = mc1;
 				s = &vs[nvs];
-				memset(sdata, 0, 63);
 				s->x = lo, s->y = sy0, s->mc = 1, s->own = own;
 				/* each colour's nearest of the three (mc1, mc2, own: the first of equals), as the
 				 * sprite's 2 bits: own's if nearer than the nearer shared one (baseB, baseD); as the
@@ -3743,32 +3383,22 @@ static void actor_sprites(u8 mc1, u8 mc2) {
 						bits[c] = baseB[c];
 						if (*dp < baseD[c]) bits[c] = 2;
 					}
-#ifdef __CC65__
-				if (bitsOwn != own) spx_tables();
-#endif
 				bitsOwn = own;
-#ifdef __CC65__
-				spx_p = pic + ax0 - px0, spx_d = sdata, spx_stride = (u8)pw, spx_nx = nx, spx_ny = ny;
-				spx_pack();
-#else
 				pclPacked[k]++;
 				if (cv) pclCovered[k]++;
-				vp = pic + ax0 - px0, sd = sdata;
-				for (y = 0; y < ny; y++, vp += (u8)pw, sd += 3) /* (a byte: 4 pixels, the first highest) */
+				memset(sdata, 0, 63);
+				for (y = 0; y < ny; y++) /* (a byte: 4 pixels, the first highest) */
 					for (x = 0, xb = 0; x < SPR_W; xb++) {
 						pk = 0;
 						for (xk = 0; xk < 4; xk++, x++) {
 							pk <<= 2;
-							if (x < nx && (v = vp[x]) != TRANSP) pk |= bits[v];
+							if (x < nx && (v = pic[x * SPR_H + y]) != PX_T) pk |= bits[v];
 						}
-						sd[xb] = pk;
+						sdata[y * 3 + xb] = pk;
 					}
-#endif
-				if (apKept[k]) {
-					srec[0] = SR_PACKED, srec[1] = own;
-					if (cv) srec[0] = SR_NONE;
-					BIG_PUT16(BIG_APIC, apBase16 + rat, srec, SPR_REC);
-				}
+				srec[0] = SR_PACKED, srec[1] = own;
+				if (cv) srec[0] = SR_NONE;
+				BIG_PUT16(BIG_APIC, rat + 16, srec, SPR_REC);
 				spr_put(nvs++, sdata);
 			}
 	}
@@ -3777,8 +3407,6 @@ static void actor_sprites(u8 mc1, u8 mc2) {
 #ifdef __CC65__
 #pragma codesize(pop)
 #endif
-#undef lo
-#undef hi
 
 /* --- the display program: the raster interrupt loom64 runs each frame, as a list of timed register
  * writes (loomrt c64.c). The multiplexer may reuse a hardware sprite only where the handler can
@@ -4100,7 +3728,7 @@ static void dirty_all(void) {
 	allDirty = 1;
 	muxOk = 0;
 	paintN = 0; /* (every row is composed again: FX_P goes) */
-	crDisk = 0, pcOk = 0;
+	caDisk = 0, pcOk = 0;
 	sprSyncN = 0xFF;
 	memset(plLen, 0xFF, sizeof(plLen));
 }
@@ -4599,305 +4227,259 @@ static void compose_splits(void) {
 	spBad = gfx_st.splitBad - bad0;
 }
 
-/* the sprites' pictures and colours */
-/* actor a's slices into this compose's buffer from apAt on (as far as they fit), its colours counted
- * into acnt: the slices' size (celFail: a cel could not be read) */
-static u16 actor_slices(const ActorRef *a, u16 *acnt) {
-	static u16 size, pn, lc[16];
-	static int L, top;
-	static u8 n, v, h, *q;
-#ifndef __CC65__
-	static u8 x, y;
-	static const u8 *pp;
-#else
-	if (!acnt) { /* as_band's: actor_band's setup (here: a function of its own called from as_band's bank
-	              * would need a stub, resident) */
-		ab_setup(asA, asGy0, asNy, asAx0);
-		return 0;
-	}
-#endif
-	BCE(48)
-	memset(lc, 0, sizeof(lc));
-	celFail = 0;
-	size = 0;
-	for (L = 0; L < a->h; L += SPR_H) {
-		n = a->h - L < SPR_H ? (u8)(a->h - L) : SPR_H;
-		for (top = 0; top < a->w; top += PIC_W) {
-			BCE(52)
-			ab_setup(a, L, n, top);
-			actor_band();
-			BCE(49)
-			/* each half's (a sprite's width) colour counts, kept after the slice's pixels for
-			 * actor_sprites: at most SPR_W * SPR_H, a byte */
-			memset(sHc, 0, sizeof(sHc));
-			for (h = 0, q = sHc; h < pw; h += SPR_W, q += 16) {
-#ifdef __CC65__
-				spx_p = pic + h, spx_stride = (u8)pw, spx_ny = n;
-				spx_nx = SPR_W;
-				if (pw - h < SPR_W) spx_nx = (u8)(pw - h);
-				spx_count();
-				memcpy(q, spx_cnt, 16);
-#else
-				for (y = 0, pp = pic + h; y < n; y++, pp += pw)
-					for (x = 0; x < SPR_W && h + x < pw; x++)
-						if ((v = pp[x]) != TRANSP) q[v]++;
-#endif
-				for (v = 0; v < 16; v++) lc[v] += q[v];
-			}
-			pn = (u16)pw * n;
-			if (apAt + size + pn + sizeof(sHc) <= BIG_APIC_SIZE) {
-				BIG_PUT16(BIG_APIC, apBase16 + (u16)apAt + size, pic, pn);
-				BIG_PUT16(BIG_APIC, apBase16 + (u16)apAt + size + pn, sHc, sizeof(sHc));
-			}
-			size += pn + sizeof(sHc) + (u8)(q - sHc) / 16 * SPR_REC; /* (then its halves' sprites: actor_sprites) */
-		}
-	}
-	memcpy(acnt, lc, sizeof(lc));
-	BCE(50)
-	return size;
-}
+/* ---- the pictures' passes ----
+ * compose_sprites looks for each actor's picture among the last compose's; for the others (apMake),
+ * pics_find looks in the cache and pics_make copies them from it or paints them: each in a bank of its own,
+ * copied in once a compose. */
+enum { AP_SAME, AP_CACHE, AP_PAINT };
+static u8 apHow[NUM_ACTORS], apMake; /* (1: some are not AP_SAME, 3: of PC_MIN pixels or more) */
 
-#ifdef __CC65__
-static u8 hsLen, hsC, hsJ; /* (as_hash's, as_hash_p's: below) */
-static void as_hash_p(void);
-#endif
-/* actor a's key in kbuf: its length (0: too long to keep) */
-static u8 ap_key(const ActorRef *a) {
-	u8 n;
-	if (sizeof(ActorRef) + (u16)a->ncels * sizeof(CelRef) + 2 + 34 > AP_KEY) return 0;
-	/* (the actor with cel0 0, then its cels, which are together in cels) */
-	memcpy(kbuf, a, sizeof(ActorRef));
-	kbuf[offsetof(ActorRef, cel0)] = 0;
-	n = (u8)(a->ncels * sizeof(CelRef));
-	memcpy(kbuf + sizeof(ActorRef), &cels[a->cel0], n);
-	n += sizeof(ActorRef);
-	memcpy(kbuf + n, &maskGen, 2);
-	return n + 2;
-}
-
-/* The picture cache: the last PC_N actor pictures made (their slices as actor_slices leaves them in the
- * buffer, PC_DATA bytes at most, or 2 PC_DATA in two entries: BIG_PCACHE), each with its key, colour counts and overflows (as
- * BIG_APKEYS': BIG_PCKEYS). An actor's cache key is ap_key's with its colours as shown, and its cels'
- * places from the picture's corner when nothing in the picture depends on its place on the screen,
- * else its place and the z-plane's generation as in ap_key. Animations repeat their cels, so an
- * actor's picture is often one it had a few steps before. The index (BIG_PCIDX, in pic while it is
- * looked at): each entry's key length (0: free), hash (2 bytes) and size (2 bytes), then the entry
- * replaced next (in turn); pcOk 0: not made yet (dirty_all, gfx_reset, and maskGen going round). */
+/* The picture cache: the last PC_N actor pictures made (as they are in the buffer, PC_DATA bytes at most, or
+ * 2 PC_DATA in two entries: BIG_PCACHE), each with its key and colour counts (as BIG_APKEYS': BIG_PCKEYS). An
+ * actor's cache key is its ActorRef and cels with its colours as shown, and its cels' places from the
+ * picture's corner when nothing in the picture depends on its place on the screen, else its place and
+ * the z-plane's generation too. Animations repeat their cels, so an actor's picture is often one it had
+ * a few steps before. The index (BIG_PCIDX, in pic while it is looked at): the entries' key lengths (0:
+ * free), hashes (2 bytes: PC_N first ones, then the second ones) and sizes (alike), then the entry
+ * replaced next (in turn); pcOk 0: not made yet
+ * (dirty_all, gfx_reset, and maskGen going round). */
 #define PC_N 64
 #define PC_DATA 0x800u
-#define PC_MIN 200 /* (a smaller picture is made again: it costs about what looking for it does) */
+#ifndef PC_MIN
+#define PC_MIN 100 /* (a smaller picture is made again: that costs about what looking for it does) */
+#endif
 #define PC_PAIR (AP_KEY - 1) /* (in an entry's key slot: the colour pair its sprite records are packed for) */
-static u8 pcPair, pcEnt, pcK; /* pc_make: the picture's records' colour pair (PAIR_NONE), its entry (0xFF
-                               * none); pcK: the actor, set by the caller */
 #ifdef __CC65__
 #pragma bss-name(push, "LOWBSS") /* (not from the heap) */
 #endif
-static u8 pcFree[2], pcBig; /* (pc_make: the entries it freed, 0xFF none; the picture takes two) */
+static u8 pcFree[2], pcBig; /* (pics_find: the entries it freed, 0xFF none; the picture takes two) */
 #ifdef __CC65__
 #pragma bss-name(pop)
 #endif
 #define PCI_NEXT (5 * PC_N)
 #define PCI_SIZE (5 * PC_N + 1)
-typedef char pc_fits[PCI_SIZE <= sizeof(pic) && PC_N * (u32)PC_DATA <= BIG_PCKEYS - BIG_PCACHE && !(PC_N & (PC_N - 1)) &&
-                     PC_N * AP_KEY <= BIG_PCIDX - BIG_PCKEYS && PCI_SIZE <= BIG_SIZE - BIG_PCIDX ? 1 : -1];
+#define pcLen pic
+#define pcH0 (pic + PC_N)
+#define pcH1 (pic + 2 * PC_N)
+#define pcSl (pic + 3 * PC_N)
+#define pcSh (pic + 4 * PC_N)
+typedef char pc_fits[PCI_SIZE <= sizeof(pic) && PC_N * (u32)PC_DATA <= BIG_BGR - BIG_PCACHE && !(PC_N & (PC_N - 1)) &&
+                     PC_N * AP_KEY <= BIG_PCIDX - BIG_PCKEYS && PCI_SIZE <= BIG_UNFIX - BIG_PCIDX && AP_CNT + 32 <= PC_PAIR ? 1 : -1];
+#define PC_BANK (u8)(0x10000UL / PC_DATA) /* (the entries of one 64 KB) */
 
-/* actor a's cache key in kbuf: its length (0: too long to keep), its hash in PC.h0, PC.h1 */
-static u8 pc_key(const ActorRef *a) {
-#ifndef __CC65__
-	register u8 *p;
-#endif
-	if (sizeof(ActorRef) + (u16)a->ncels * sizeof(CelRef) + 2 + 34 + 1 > AP_KEY) return 0; /* (+1: PC_PAIR) */
+#define PC_CELS ((AP_CNT - 2 - AP_KA) / sizeof(CelRef)) /* (an actor's with more: not kept) */
+#ifdef __CC65__
+/* (src/p4/apic.s) */
+u8 pc_rel(void);                 /* pc_key's end, from kbuf with the colours and the cels on */
+u8 __fastcall__ pc_look(u8 from); /* the last entry before this one with PC's length and hash (0xFF: none) */
+typedef char pc_places[offsetof(union compose_w, a.sx.pc.gen) == 4 && offsetof(union compose_w, a.sx.pc.kl) == 6 &&
+                       offsetof(union compose_w, a.sx.pc.b) == 8 && offsetof(union compose_w, a.sx.pc.h1) == 10 &&
+                       AS_KBUF == 1952 && offsetof(ActorRef, masked) == 16 &&
+                       offsetof(ActorRef, xstart) == 18 && offsetof(ActorRef, mainH) == 20 && offsetof(ActorRef, ox) == 24 &&
+                       offsetof(ActorRef, w) == 28 && offsetof(ActorRef, miny) == 32 && AP_KA == 36 && sizeof(CelRef) == 13 &&
+                       PC_N == 64 ? 1 : -1];
+#else
+static u8 pc_rel(void) {
+	ActorRef *a = (ActorRef *)kbuf;
+	CelRef c;
+	u8 k, n = (PC.kl - AP_KA) / sizeof(CelRef);
 	/* (PC.b: nothing in the picture depends on its place: no masked cel, none clipped, as gfx_actor_end
 	 * clips: its columns from ox (not clipped) on in the screen, its lines in 0 .. mainH - 1) */
 	PC.b = a->ox >= 0;
-	for (PC.k = 0; PC.k < a->ncels; PC.k++) {
-		PC.c = cels[a->cel0 + PC.k];
-		if ((PC.c.zbuf && a->masked) || PC.c.y0 < 0 || PC.c.y0 + (int)PC.c.h > a->mainH ||
-		    (PC.c.dir > 0 ? PC.c.x0 + 2 * (int)PC.c.w - 2 : PC.c.x0 - 1) >= SCREEN_W)
+	for (k = 0; k < n; k++) {
+		memcpy(&c, kbuf + AP_KA + k * sizeof(CelRef), sizeof(c));
+		if ((c.zbuf && a->masked) || c.y0 < 0 || c.y0 + (int)c.h > a->mainH ||
+		    (c.dir > 0 ? c.x0 + 2 * (int)c.w - 2 : c.x0 - 1) >= SCREEN_W)
 			PC.b = 0;
 	}
-	PC.a = *a;
-	PC.a.cel0 = 0;
+	if (PC.b) {
+		for (k = 0; k < n; k++) {
+			memcpy(&c, kbuf + AP_KA + k * sizeof(CelRef), sizeof(c));
+			c.x0 -= a->ox, c.y0 -= a->miny;
+			memcpy(kbuf + AP_KA + k * sizeof(CelRef), &c, sizeof(c));
+		}
+		a->masked |= 2; /* (keys with places and without differ) */
+		a->xstart = a->mainH = a->screenB = a->ox = a->oy = a->miny = a->maxy = 0;
+		PC.gen = 0;
+	}
+	memcpy(kbuf + PC.kl, &PC.gen, 2);
+	PC.kl += 2;
+	for (PC.h0 = PC.h1 = 0, k = PC.kl; k--;) PC.h0 += kbuf[k], PC.h1 += PC.h0;
+	return PC.kl;
+}
+static u8 pc_look(u8 from) {
+	while (from--)
+		if (pcH0[from] == PC.h0 && pcH1[from] == PC.h1 && pcLen[from] == PC.kl) return from;
+	return 0xFF;
+}
+#endif
+/* actor a's cache key in kbuf: its length, its hash in PC.h0, PC.h1 */
+static void pc_key(const ActorRef *a) {
+#ifndef __CC65__
+	u8 k;
+#endif
+	PC.f = &cels[a->cel0], PC.gen = maskGen;
+	PC.kl = a->ncels * sizeof(CelRef);
+	memcpy(kbuf + AP_KA, PC.f, PC.kl);
+	PC.kl += AP_KA;
+	memcpy(kbuf, a, AP_KA);
 #ifdef __CC65__
-	/* (the colours as C64 ones, in place: PC.a is a's copy) */
-	__asm__("ldy #15");
+	__asm__("ldy #15"); /* (the colours as C64 ones) */
 pk_pc:
-	__asm__("lda %v+%w,y", W, (unsigned)W_PCAPAL);
+	__asm__("lda %v+%w,y", W, (unsigned)AS_KBUF);
 	__asm__("and #$0F");
 	__asm__("tax");
 	__asm__("lda %v+%w,x", G, (unsigned)offsetof(Engine, shadowPalette));
 	__asm__("and #$0F");
 	__asm__("tax");
 	__asm__("lda %v,x", ega);
-	__asm__("sta %v+%w,y", W, (unsigned)W_PCAPAL);
+	__asm__("sta %v+%w,y", W, (unsigned)AS_KBUF);
 	__asm__("dey");
 	__asm__("bpl %g", pk_pc);
-	PC.k = 16;
 #else
-	for (PC.k = 0; PC.k < 16; PC.k++) PC.a.pal[PC.k] = C64COL(a->pal[PC.k]);
+	for (k = 0; k < 16; k++) kbuf[k] = C64COL(a->pal[k]);
 #endif
-	PC.a.masked |= PC.b << 1; /* (keys with places and without differ) */
-	if (PC.b) PC.a.xstart = PC.a.mainH = PC.a.screenB = PC.a.ox = PC.a.oy = PC.a.miny = PC.a.maxy = 0;
-	memcpy(kbuf, &PC.a, sizeof(ActorRef));
-	PC.n = sizeof(ActorRef);
-	for (PC.k = 0; PC.k < a->ncels; PC.k++, PC.n += sizeof(CelRef)) {
-		PC.c = cels[a->cel0 + PC.k];
-		if (PC.b) PC.c.x0 -= a->ox, PC.c.y0 -= a->miny;
-		memcpy(kbuf + PC.n, &PC.c, sizeof(CelRef));
-	}
-	kbuf[PC.n] = kbuf[PC.n + 1] = 0;
-	if (!PC.b) memcpy(kbuf + PC.n, &maskGen, 2);
-	PC.n += 2;
-#ifdef __CC65__
-	hsLen = (u8)PC.n;
-	as_hash_p();
-	PC.h0 = hsC, PC.h1 = hsJ;
-#else
-	for (PC.h0 = PC.h1 = 0, PC.q = (u8)PC.n, p = kbuf; PC.q; PC.q--, p++) PC.h0 += *p, PC.h1 = (PC.h1 << 1 | PC.h1 >> 7) ^ *p;
-#endif
-	return (u8)PC.n;
+	pc_rel();
 }
 
-#ifndef __CC65__
-static void pcl_key(const ActorRef *a) { /* (pc_key's, kept for the log) */
-	pclKl = pc_key(a);
-	pclB = PC.b;
-	memcpy(pclKey, kbuf, pclKl);
-}
-#endif
-
-/* PC.size bytes of big memory from PC.src to PC.dst (through pic) */
-static void pc_copy(void) {
-	for (PC.i = 0; PC.i < PC.size; PC.i += PC.m) {
-		PC.m = PC.size - PC.i;
-		if (PC.m > sizeof(pic)) PC.m = sizeof(pic);
-		big_get(PC.src + PC.i, pic, PC.m);
-		big_put(PC.dst + PC.i, pic, PC.m);
-	}
-}
-
-/* actor a's picture into this compose's buffer at apAt (actor_slices'): from the cache if it is there
- * and fits, else made and kept there; its colour counts into acnt, its overflows into gfx_st: its size */
 typedef char pcidx_one_bank[(BIG_PCIDX & 0xFFFFUL) + PCI_SIZE <= 0x10000UL ? 1 : -1]; /* (BIG_GET16) */
-/* (pc_make's) cache entry j freed, as pcFree[i] */
-static void pc_free(u8 i, u8 j) {
-	pcFree[i] = j;
-	pic[0] = 0;
-	BIG_PUT16(BIG_PCIDX, j * 5u, pic, 1);
-}
 #ifdef __CC65__
 #pragma codesize(push, 100) /* (as -O: its bank's functions fit with -Oi) */
 #endif
-static u16 pc_make(const ActorRef *a, u16 *acnt) {
-	register u8 *r;
-	if (!pcOk) {
-		memset(pic, 0, PCI_SIZE);
-		big_put(BIG_PCIDX, pic, PCI_SIZE);
-		pcOk = 1;
-	}
-	PC.ov = gfx_st.overflow;
-	PC.kl = 0;
-	pcPair = PAIR_NONE, pcEnt = 0xFF;
-	if ((u16)a->w * (u16)a->h >= PC_MIN) PC.kl = pc_key(a);
-	if (PC.kl) {
-		big_get(BIG_PCIDX, pic, PCI_SIZE);
-		for (PC.j = 0, r = pic; PC.j < PC_N; PC.j++, r += 5) {
-			if (r[0] != PC.kl || r[1] != PC.h0 || r[2] != PC.h1) continue;
-			PC.size = r[3] | r[4] << 8;
-			if (apAt + PC.size > BIG_APIC_SIZE) continue;
-			PC.at = BIG_PCKEYS + (u32)PC.j * AP_KEY;
-			for (PC.q = 0; PC.q < PC.kl; PC.q += PC.k) { /* (the key, 34 bytes at a time) */
-				PC.k = PC.kl - PC.q < 34 ? PC.kl - PC.q : 34;
-				big_get(PC.at + PC.q, kold, PC.k);
-				if (memcmp(kold, kbuf + PC.q, PC.k)) break;
-			}
-			if (PC.q < PC.kl) continue;
-			big_get(PC.at + PC.kl, kold, 34); /* (its counts and overflows) */
-			memcpy(acnt, kold, 32);
-			memcpy(&PC.ov, kold + 32, 2);
-			gfx_st.overflow += PC.ov;
-			gfx_st.picHits++;
-			big_get(PC.at + PC_PAIR, &pcPair, 1);
-			pcEnt = PC.j;
-#ifndef __CC65__
-			if (pclog()) pclPath = 'H', pclB = PC.b, pclKl = PC.kl, memcpy(pclKey, kbuf, PC.kl);
-#endif
-			celFail = 0;
-			PC.dst = apBase + apAt, PC.src = BIG_PCACHE + (u32)PC.j * PC_DATA;
-					pc_copy();
-			return PC.size;
+/* each picture compose_sprites did not find: the cache's entry it comes from (AP_CACHE), or the one it goes
+ * to (AP_PAINT, apEnt 0xFF: none). The entries are taken here in the actors' order, and pics_make copies in
+ * the same order: an entry taken after one copied from it is written after, and an actor may have the picture
+ * another of this compose is to leave. */
+static void pics_find(void) {
+	static u8 k, q, j;
+	static u16 key;
+	static const ActorRef *a;
+	if (pcOk) BIG_GET16(BIG_PCIDX, 0, pic, PCI_SIZE);
+	else memset(pic, 0, PCI_SIZE);
+	pcOk = 1;
+	for (k = 0, a = actors; k < nactors; k++, a++) {
+		if (apHow[k] == AP_SAME || !apKept[k] || apPx[k] < PC_MIN || a->ncels > PC_CELS) continue;
+		pc_key(a);
+		for (j = PC_N; (j = pc_look(j)) != 0xFF;) {
+			key = (u16)j * AP_KEY;
+			if (BIG_SAME16(BIG_PCKEYS, key, kbuf, PC.kl)) break;
 		}
+		if (j != 0xFF) {
+			gfx_st.picHits++;
+			BIG_GET16(BIG_PCKEYS, key + PC_PAIR, &apPair[k], 1);
+			apEnt[k] = j, apHow[k] = AP_CACHE;
+			continue;
+		}
+		PC.size = apRec[spNs][k].size;
+		if (PC.size > 2 * PC_DATA) continue;
+		j = pic[PCI_NEXT]; /* (the entries are replaced in turn) */
+		/* (a picture over PC_DATA bytes takes entries j and j + 1, its data in both: entry j + 1 is freed, and
+		 * entry j - 1 if it was such a picture, whose data reached into entry j; their records are not the
+		 * earlier actors' any more. The two are in one 64 KB.) */
+		pcBig = PC.size > PC_DATA;
+		if (pcBig && (j & (PC_BANK - 1)) == PC_BANK - 1) j = (j + 1) & (PC_N - 1);
+		pcFree[0] = pcFree[1] = 0xFF;
+		if (j) {
+			q = j - 1;
+			if (pcLen[q] && (pcSh[q] > PC_DATA >> 8 || (pcSh[q] == PC_DATA >> 8 && pcSl[q]))) pcLen[q] = 0, pcFree[0] = q;
+		}
+		if (pcBig) q = j + 1, pcLen[q] = 0, pcFree[1] = q;
+		pcLen[j] = PC.kl, pcH0[j] = PC.h0, pcH1[j] = PC.h1, pcSl[j] = (u8)PC.size, pcSh[j] = (u8)(PC.size >> 8);
+		pic[PCI_NEXT] = (j + 1 + pcBig) & (PC_N - 1);
+		key = (u16)j * AP_KEY;
+		BIG_PUT16(BIG_PCKEYS, key, kbuf, PC.kl);
+		BIG_PUT16(BIG_PCKEYS, key + PC_PAIR, &apPair[k], 1); /* (none yet: actor_sprites packs them) */
+		for (q = 0; q < k; q++) /* (an entry replaced: an earlier actor's records are not its any more) */
+			if (apEnt[q] == j || apEnt[q] == pcFree[0] || apEnt[q] == pcFree[1]) apEnt[q] |= PC_GONE;
+		apEnt[k] = j;
 	}
-	PC.size = actor_slices(a, acnt); /* (PC, but kl and ov, is not kept: spxt is actor_sprites') */
-	if (!PC.kl || celFail || PC.size > 2 * PC_DATA || apAt + PC.size > BIG_APIC_SIZE) {
+	BIG_PUT16(BIG_PCIDX, 0, pic, PCI_SIZE);
+}
+
+/* the cache's entry j as pic_copy's place m (mv.src, sb or mv.dst, db) */
+typedef char pc_place[PC_DATA == 8 << 8 && PC_N * PC_DATA <= 2 * 0x10000UL ? 1 : -1];
+#define PC_PLACE(j, at, bank) PD.mv.at = (u16)(u8)((j) << 3) << 8, PD.mv.bank = (u8)(BIG_PCACHE >> 16) + ((j) >> 5)
+
+/* actor k's picture had a cel that could not be read: not kept, so next time it is made again */
+static void pic_failed(u8 k) {
+	apRec[spNs][k].len = 0;
+	if (apEnt[k] < PC_GONE) {
+		pcFree[0] = 0;
+		BIG_PUT16(BIG_PCIDX, apEnt[k], pcFree, 1);
+		apEnt[k] = 0xFF;
+	}
+}
+
+/* the pictures compose_sprites did not find, into this compose's buffer: from the cache, or painted (then
+ * kept in the entry pics_find gave them), with their colours' counts. One that does not fit is painted in
+ * the last compose's buffer, which is free now, for its counts (and again for its sprites: actor_sprites). */
+static void pics_make(void) {
+	static u8 k, j;
+	static u16 at, key, ak;
+	static ApRec *r;
+	ak = (u16)(spNs * NUM_ACTORS) * AP_KEY + AP_CNT;
+	for (k = 0, r = apRec[spNs]; k < nactors; k++, r++, ak += AP_KEY) {
+		if (apHow[k] == AP_SAME) continue;
+		at = apBase16 + apOff[k];
+		if (!apKept[k]) at = apBase16 ^ (u16)BIG_APIC_SIZE;
+		j = apEnt[k] & (PC_N - 1);
+		key = (u16)j * AP_KEY + AP_CNT;
+		if (apHow[k] == AP_CACHE) {
+			PC_PLACE(j, src, sb);
+			PD.mv.dst = at, PD.mv.db = (u8)(BIG_APIC >> 16);
+			pic_copy(r->size);
+			BIG_GET16(BIG_PCKEYS, key, pic_sum, 32);
+		} else {
+			pic_paint(&actors[k], at);
+			if (apEnt[k] != 0xFF) {
+				PC_PLACE(j, dst, db);
+				PD.mv.src = at, PD.mv.sb = (u8)(BIG_APIC >> 16);
+				pic_copy(r->size);
+				BIG_PUT16(BIG_PCKEYS, key, pic_sum, 32);
+			}
+			if (celFail) pic_failed(k);
+		}
 #ifndef __CC65__
 		if (pclog()) {
-			u16 sz = PC.size;
-			pclPath = celFail ? 'F' : 'U';
-			pcl_key(a);
-			PC.size = sz;
+			int i, n, how = 'U';
+			pc_key(&actors[k]), n = PC.kl;
+			if (apEnt[k] != 0xFF) how = 'M';
+			if (celFail) how = 'F';
+			if (apHow[k] == AP_CACHE) how = 'H';
+			fprintf(pcl, "A %d %c %u %d %d %d ", k, how, r->size, actors[k].w, actors[k].h, PC.b);
+			for (i = 0; i < n; i++) fprintf(pcl, "%02x", kbuf[i]);
+			fputc('\n', pcl);
 		}
 #endif
-		return PC.size;
+		spc_add();
+		if (r->len) BIG_PUT16(BIG_APKEYS, ak, pic_sum, 32);
 	}
-	PC.ov = gfx_st.overflow - PC.ov;
-	pc_key(a); /* (kbuf was actor_band's) */
-#ifndef __CC65__
-	if (pclog()) pclPath = 'M', pclB = PC.b, pclKl = PC.kl, memcpy(pclKey, kbuf, PC.kl);
-#endif
-	big_get(BIG_PCIDX + PCI_NEXT, &PC.j, 1); /* (the entries are replaced in turn) */
-	/* (a picture over PC_DATA bytes takes entries j and j + 1, its data in both: entry j + 1 is freed, and
-	 * entry j - 1 if it was such a picture, whose data reached into entry j; their records are not the
-	 * earlier actors' any more) */
-	pcBig = PC.size > PC_DATA;
-	if (pcBig && PC.j == PC_N - 1) PC.j = 0;
-	pcFree[0] = pcFree[1] = 0xFF;
-	if (PC.j) {
-		BIG_GET16(BIG_PCIDX, (PC.j - 1) * 5u, pic, 5);
-		if (pic[0] && pic[4] >= PC_DATA >> 8 && (pic[3] || pic[4] > PC_DATA >> 8)) pc_free(0, PC.j - 1);
-	}
-	if (pcBig) pc_free(1, PC.j + 1);
-	pic[0] = PC.kl, pic[1] = PC.h0, pic[2] = PC.h1, pic[3] = (u8)PC.size, pic[4] = (u8)(PC.size >> 8);
-	pic[5] = (PC.j + 1 + pcBig) & (PC_N - 1);
-	big_put(BIG_PCIDX + PC.j * 5u, pic, 5);
-	big_put(BIG_PCIDX + PCI_NEXT, pic + 5, 1);
-	PC.at = BIG_PCKEYS + (u32)PC.j * AP_KEY;
-	big_put(PC.at, kbuf, PC.kl);
-	memcpy(kold, acnt, 32);
-	memcpy(kold + 32, &PC.ov, 2);
-	big_put(PC.at + PC.kl, kold, 34);
-	big_put(PC.at + PC_PAIR, &pcPair, 1); /* (none yet: actor_sprites packs them) */
-	pcEnt = PC.j;
-	for (PC.q = 0; PC.q < pcK; PC.q++) /* (an entry replaced: an earlier actor's records are not its any more) */
-		if (apEnt[PC.q] == PC.j || apEnt[PC.q] == pcFree[0] || apEnt[PC.q] == pcFree[1]) apEnt[PC.q] = 0xFF;
-	PC.dst = BIG_PCACHE + (u32)PC.j * PC_DATA, PC.src = apBase + apAt;
-	pc_copy();
-	return PC.size;
 }
 #ifdef __CC65__
 #pragma codesize(pop)
 #endif
 
-/* the actors' packed sprite records (in this compose's buffer, their sizes in rec) back to the cache
- * entries their pictures came from (or went to), with the colour pair pn they are packed for: a hit
- * with that pair copies them, and they are not packed again (actor_sprites) */
-static void pc_back(const ApRec *rec, u8 pn) {
-	for (PC.q = 0; PC.q < nactors; PC.q++) {
-		if (apEnt[PC.q] == 0xFF || apPair[PC.q] == pn) continue;
-		PC.src = apBase + apOff[PC.q], PC.dst = BIG_PCACHE + (u32)apEnt[PC.q] * PC_DATA;
-		PC.size = rec[PC.q].size;
-#ifndef __CC65__
-		if (pclog()) fprintf(pcl, "W %u %u %u\n", PC.size, apPair[PC.q], pn);
-#endif
-		pc_copy();
-		big_put(BIG_PCKEYS + (u32)apEnt[PC.q] * AP_KEY + PC_PAIR, &pn, 1);
+/* the actors' packed sprite records (in this compose's buffer) back to the cache entries their pictures
+ * came from (or went to), with the colour pair pn they are packed for: a hit with that pair copies them,
+ * and they are not packed again (actor_sprites) */
+static void pc_back(void) {
+	static u8 q, j, pn;
+	static u16 n;
+	pn = lastMc1 | lastMc2 << 4; /* (sprites_end's: this compose's) */
+	for (q = 0; q < nactors; q++) {
+		j = apEnt[q];
+		if (j >= PC_GONE || apPair[q] == pn) continue;
+		n = apPx[q]; /* (the sprites' blocks, after the pixels) */
+		PC_PLACE(j, dst, db);
+		PD.mv.dst += n, PD.mv.src = apBase16 + apOff[q] + n, PD.mv.sb = (u8)(BIG_APIC >> 16);
+		pic_copy(apRec[spNs][q].size - n);
+		BIG_PUT16(BIG_PCKEYS, (u16)j * AP_KEY + PC_PAIR, &pn, 1);
 	}
 }
 
 /* the actors' shared colours from their colours' pixel counts: the two most used; but the last
  * frame's pair stays, in its order, in the same room while it covers at least the best pair's pixels
  * less a quarter (src/c64.c): mc1 | mc2 << 8 */
-static u16 spCount[16];
 static u8 keepRoom = 0xFF; /* (mc_choose's room) */
 #ifdef __CC65__
 /* on the C64 in assembly, from spCount, with sprites_end's loop: baseB and baseD (each colour's nearer
@@ -5057,77 +4639,35 @@ static u16 mc_choose(const u16 *count) {
 #ifdef __CC65__
 #pragma codesize(push, 100) /* (as -O: -Oi makes it larger than a bank) */
 #endif
-#ifdef __CC65__
-/* (compose_sprites' key hash in assembly: hsLen bytes of kbuf; the sum in hsC, the EOR with a rotation in hsJ) */
-#pragma optimize(push, off) /* (the optimizer rewrites inline assembly) */
-static void as_hash(void) {
-	__asm__("lda #0");
-	__asm__("sta %v", hsC);
-	__asm__("sta %v", hsJ);
-	__asm__("ldx %v", hsLen);
-	__asm__("beq %g", hs_done);
-	__asm__("ldy #0");
-hs_byte:
-	__asm__("lda %v+%w,y", W, (unsigned)AS_KBUF);
-	__asm__("tax");
-	__asm__("clc");
-	__asm__("adc %v", hsC);
-	__asm__("sta %v", hsC);
-	__asm__("lda %v", hsJ);
-	__asm__("asl a");
-	__asm__("adc #0");
-	__asm__("stx %v", hsJ);
-	__asm__("eor %v", hsJ);
-	__asm__("sta %v", hsJ);
-	__asm__("iny");
-	__asm__("cpy %v", hsLen);
-	__asm__("bne %g", hs_byte);
-hs_done:
-	;
-}
-/* (the same in pc_key's bank: pc_make's cache key) */
-static void as_hash_p(void) {
-	__asm__("lda #0");
-	__asm__("sta %v", hsC);
-	__asm__("sta %v", hsJ);
-	__asm__("ldx %v", hsLen);
-	__asm__("beq %g", hp_done);
-	__asm__("ldy #0");
-hp_byte:
-	__asm__("lda %v+%w,y", W, (unsigned)AS_KBUF);
-	__asm__("tax");
-	__asm__("clc");
-	__asm__("adc %v", hsC);
-	__asm__("sta %v", hsC);
-	__asm__("lda %v", hsJ);
-	__asm__("asl a");
-	__asm__("adc #0");
-	__asm__("stx %v", hsJ);
-	__asm__("eor %v", hsJ);
-	__asm__("sta %v", hsJ);
-	__asm__("iny");
-	__asm__("cpy %v", hsLen);
-	__asm__("bne %g", hp_byte);
-hp_done:
-	;
-}
-#pragma optimize(pop)
-#endif
 /* the cursor as key_make got it (compose_sprites uses it: nothing between them changes it) */
 static const u16 *kcRows;
 static u8 kcHx, kcHy, kcCol, kcOn;
-/* compose_sprites' counts and set, for sprites_end */
-static u8 spNs;
+/* the bytes of actor a's picture: its pixels (picPx), its sprites' blocks */
+static u16 picPx;
+static u16 pic_size(const ActorRef *a) {
+	static u8 w, h;
+	static u16 n, row;
+	w = (u8)a->w, h = (u8)a->h;
+	picPx = n = (u16)w * h;
+	for (row = SPR_BLK; w > SPR_W; w -= SPR_W) row += SPR_BLK;
+	for (;;) {
+		n += row;
+		if (h <= SPR_H) return n;
+		h -= SPR_H;
+	}
+}
+/* (each compose's actors have the same maskGen: apGen) */
+static u16 apGen[2];
 static void compose_sprites(void) {
-	static u16 pn, acnt[16], ov, hash, size;
-	static u8 ns, os, klen, j, c, q, m;
-	static u16 at; /* (an offset in BIG_APKEYS' 64 KB) */
-	static ApRec *r;
+	static u16 at, size, nc;
+	static u8 ns, os, klen, j, hash;
+	static ApRec *r, *o;
+	static const ActorRef *a;
+	static const CelRef *f;
 	u8 y, k;
 	const u16 *rows;
 	u8 hx, hy, color;
 	VSprite *s;
-	u16 pi;
 	/* sprites: the cursor (hires), then the actors front to back (multicolour, 2 shared colours) */
 	nvs = 0;
 	rows = kcRows, hx = kcHx, hy = kcHy, color = kcCol; /* (key_make's cursor_get: the same now) */
@@ -5143,99 +4683,54 @@ static void compose_sprites(void) {
 	}
 	memset(spCount, 0, sizeof(spCount));
 	ns = apSet, os = apSet ^ 1;
-	apBase = BIG_APIC + ns * BIG_APIC_SIZE;
 	apBase16 = ns ? (u16)BIG_APIC_SIZE : 0; /* (ns: 0 or 1) */
-	apAt = 0;
-	BCE(0xFF)
-	for (k = 0; k < nactors; k++) {
-		const ActorRef *a = &actors[k];
-		apOff[k] = (u16)apAt; /* (its slices are kept for actor_sprites if they all fit) */
-		klen = ap_key(a);
-		BCE(40)
-		{ /* (its hash: the bytes' sum, and their EOR with a rotation) */
-#ifdef __CC65__
-			hsLen = klen;
-			as_hash();
-			hash = hsC | (u16)hsJ << 8;
-#else
-			register const u8 *p;
-			for (c = j = 0, q = klen, p = kbuf; q; q--, p++) c += *p, j = (j << 1 | j >> 7) ^ *p;
-			hash = c | (u16)j << 8;
-#endif
-		}
-		for (j = 0, r = apRec[os]; j < apN[os]; j++, r++) {
-			if (r->len != klen || r->hash != hash || apAt + r->size > BIG_APIC_SIZE) continue;
-			at = (u16)(os * NUM_ACTORS + j) * AP_KEY;
-			for (q = 0; q < klen; q += m) { /* (the key, 34 bytes at a time) */
-				m = klen - q < 34 ? klen - q : 34;
-				BIG_GET16(BIG_APKEYS, at + q, kold, m);
-				if (memcmp(kold, kbuf + q, m)) break;
-			}
-			if (q >= klen) {
-				BIG_GET16(BIG_APKEYS, at + klen, kold, 34); /* (its counts and overflows) */
-				break;
-			}
-		}
-		BCE(41)
-		apSame[k] = 0;
-		if (klen && j < apN[os]) {
-			apSame[k] = 1;
-			if (j == k) apSame[k] = 2;
-		}
-		if (apSame[k]) { /* as last time: its slices and sprites copied, its counts */
-			for (pi = 0; pi < r->size; pi += pn) {
-				pn = r->size - pi;
-				if (pn > sizeof(pic)) pn = sizeof(pic);
-				BIG_GET16(BIG_APIC, (os ? (u16)BIG_APIC_SIZE : 0) + r->off + pi, pic, pn);
-				BIG_PUT16(BIG_APIC, apBase16 + (u16)apAt + pi, pic, pn);
-			}
-			memcpy(acnt, kold, 32);
-			memcpy(&ov, kold + 32, 2);
-			gfx_st.overflow += ov;
-			gfx_st.actorsReused++;
-			BCE(42)
-			size = r->size;
-			apPair[k] = lastMc1 | lastMc2 << 4, apEnt[k] = 0xFF;
+	if (apGen[os] != maskGen) apN[os] = 0; /* (another z-plane: no picture is known to be the same) */
+	at = 0, apMake = 0;
+	for (k = 0, r = apRec[ns]; k < nactors; k++, r++) {
+		a = &actors[k], f = &cels[a->cel0];
+		size = pic_size(a);
+		apPx[k] = picPx;
+		apOff[k] = at;
+		apSame[k] = 0, apEnt[k] = 0xFF, apPair[k] = PAIR_NONE, apHow[k] = AP_PAINT;
+		apKept[k] = 0, r->len = 0, r->off = at, r->size = size;
+		if (size <= (u16)BIG_APIC_SIZE - at) {
+			apKept[k] = 1;
+			at += size;
+			if (a->ncels <= (AP_CNT - AP_KA) / sizeof(CelRef)) {
+				klen = a->ncels * sizeof(CelRef);
+				hash = (u8)(((u8)a->ox + (u8)f->off) ^ ((u8)a->oy + (u8)f->len));
+				r->hash = hash, r->len = klen;
+				nc = (u16)(os * NUM_ACTORS) * AP_KEY;
+				for (j = 0, o = apRec[os]; j < apN[os]; j++, o++, nc += AP_KEY)
+					if (o->hash == hash && o->len == klen && BIG_SAME16(BIG_APKEYS, nc, a, AP_KA) &&
+					    BIG_SAME16(BIG_APKEYS, nc + AP_KA, f, klen)) {
+						/* as last time: its picture and its sprites' records copied, its counts */
+						apHow[k] = AP_SAME, apSame[k] = 1;
+						if (j == k) apSame[k] = 2;
+						apPair[k] = lastMc1 | lastMc2 << 4;
+						PD.mv.src = (apBase16 ^ (u16)BIG_APIC_SIZE) + o->off, PD.mv.sb = PD.mv.db = (u8)(BIG_APIC >> 16);
+						PD.mv.dst = apBase16 + apOff[k];
+						pic_copy(size);
+						BIG_GET16(BIG_APKEYS, nc + AP_CNT, pic_sum, 32);
+						spc_add();
+						gfx_st.actorsReused++;
 #ifndef __CC65__
-			if (pclog()) fprintf(pcl, "A %d S %u %d %d\n", k, (unsigned)size, a->w, a->h);
+						if (pclog()) fprintf(pcl, "A %d S %u %d %d\n", k, (unsigned)size, a->w, a->h);
 #endif
-		} else {
-			/* (the key stored first: kbuf is actor_band's while the slices are made) */
-			if (klen) BIG_PUT16(BIG_APKEYS, (u16)(ns * NUM_ACTORS + k) * AP_KEY, kbuf, klen);
-			ov = gfx_st.overflow;
-			pcK = k;
-			BCE(43)
-			size = pc_make(a, acnt);
-			BCE(44)
-			apPair[k] = pcPair, apEnt[k] = pcEnt;
-#ifndef __CC65__
-			if (pclog()) {
-				int i;
-				fprintf(pcl, "A %d %c %u %d %d %d ", k, pclPath, (unsigned)size, a->w, a->h, pclB);
-				for (i = 0; i < pclKl; i++) fprintf(pcl, "%02x", pclKey[i]);
-				fputc('\n', pcl);
+						break;
+					}
+				nc = (u16)(ns * NUM_ACTORS + k) * AP_KEY;
+				BIG_PUT16(BIG_APKEYS, nc, a, AP_KA);
+				BIG_PUT16(BIG_APKEYS, nc + AP_KA, f, klen);
+				if (apSame[k]) BIG_PUT16(BIG_APKEYS, nc + AP_CNT, pic_sum, 32);
 			}
-#endif
-			ov = gfx_st.overflow - ov;
-			if (celFail) klen = 0; /* (not kept: next time it is made again) */
-			memcpy(kold, acnt, 32);
-			memcpy(kold + 32, &ov, 2);
 		}
-		for (c = 0; c < 16; c++) spCount[c] += acnt[c];
-		apAt += size;
-		apKept[k] = apAt <= BIG_APIC_SIZE;
-		if (!apKept[k]) apSame[k] = 0, apPair[k] = PAIR_NONE, apEnt[k] = 0xFF;
-		r = &apRec[ns][k];
-		if (!apKept[k]) klen = 0;
-		r->len = klen, r->hash = hash, r->off = apOff[k], r->size = (u16)size;
-		if (r->len) { /* (then its counts and overflows: kold) */
-			at = (u16)(ns * NUM_ACTORS + k) * AP_KEY;
-			if (apSame[k]) BIG_PUT16(BIG_APKEYS, at, kbuf, klen);
-			BIG_PUT16(BIG_APKEYS, at + klen, kold, 34);
+		if (apHow[k] != AP_SAME) {
+			apMake |= 1;
+			if (picPx >= PC_MIN) apMake |= 2;
 		}
-		BCE(45)
 	}
-	apN[ns] = nactors;
+	apN[ns] = nactors, apGen[ns] = maskGen;
 	apSet = os;
 	spNs = ns;
 }
@@ -5267,7 +4762,6 @@ static void sprites_end(void) {
 	memset(pclCovered, 0, sizeof(pclCovered));
 #endif
 	actor_sprites((u8)mc1, (u8)mc2);
-	pc_back(apRec[spNs], (u8)(mc1 | mc2 << 4));
 #ifndef __CC65__
 	if (pclog()) {
 		fprintf(pcl, "C %d %d %d %d\n", ++pclN, mc1, mc2, pclTick);
@@ -6467,20 +5961,25 @@ static void paint_refix(u8 r, Cell *cell) {
 #undef y
 
 /* The actor sprites the multiplexer has no hardware sprite for, into the bitmap, back to front
- * (src/c64.c paint_sprite): each one's pixels from its actor's picture as actor_slices kept it, where
+ * (src/c64.c paint_sprite): each one's pixels from its actor's picture as it is kept, where
  * nothing is drawn over them (cov), into the cells it touches, made again from what they show with its
  * pixels and the cover's winning their colours first; the background splits' lines fixed again there.
  * Each row it paints in is kept as it was (BIG_UNPAINT) and stays painted until composed again; when
  * the leftover sprites are as last time (paint_same), only rows composed again are painted in, else every
  * painted row is put back first (paint_restore). (Each sprite's actor: the last whose first sprite is at most
- * its index, apVs; its slice found as actor_sprites lays them out.) */
-typedef char paint_hc[sizeof(W.a.hc) == 2 * 16 ? 1 : -1];
+ * its index, apVs.) */
+/* (paint_find's, before the short names below) an actor's sprite into pic, all of it known */
+static void paint_block(u16 at, u8 nx, u8 ny, u8 h) {
+	if (ny < SPR_H || nx < SPR_W) memset(pic, PX_T, SPR_W * SPR_H);
+	PD.blk.at = at, PD.blk.nx = nx, PD.blk.ny = ny, PD.blk.h = h;
+	spx_block();
+}
+#define SPX ((u8 *)&W + W_PIC) /* (pic) */
 #define P(x) W.p.x
 #define n P(n)
 #define k P(k)
 #define ny P(ny)
 #define nx P(nx)
-#define pw P(pw)
 #define r P(r)
 #define r0 P(r0)
 #define r1 P(r1)
@@ -6493,7 +5992,6 @@ typedef char paint_hc[sizeof(W.a.hc) == 2 * 16 ? 1 : -1];
 #define e P(e)
 #define ax0 P(ax0)
 #define gy0 P(gy0)
-#define px0 P(px0)
 #define g P(g)
 #define x0 P(x0)
 #define lo P(lo)
@@ -6501,12 +5999,11 @@ typedef char paint_hc[sizeof(W.a.hc) == 2 * 16 ? 1 : -1];
 #define mx P(mx)
 #define y0 P(y0)
 #define at P(at)
-#define sat P(sat)
 #define col P(col)
 #define a P(a)
 #define v ((const VSprite *)P(vp))
 #define m P(m)
-/* sprite v's actor, the slice it is in (read into W.p.sl), its size and place: 0 if its actor's
+/* sprite v's actor and its pixels (in pic, SPR_H bytes a column), its size and place: 0 if its actor's
  * picture was not kept (it is not painted) */
 static u8 paint_find(void) {
 	for (k = 0; apVs[k] > (u8)n; k++)
@@ -6514,56 +6011,40 @@ static u8 paint_find(void) {
 	a = &actors[k];
 	if (!apKept[k]) return 0;
 	lo = v->x, ax0 = (lo - a->ox) >> 1, gy0 = v->y - a->oy;
-	px0 = ax0;
-	if ((ax0 / SPR_W) & 1) px0 -= SPR_W;
-	for (at = apOff[k], g = 0; g < a->h; g += SPR_H) {
-		ny = (u8)(a->h - g < SPR_H ? a->h - g : SPR_H);
-		for (x0 = 0; x0 < a->w; x0 += PIC_W) {
-			pw = (u8)(a->w - x0 < PIC_W ? a->w - x0 : PIC_W);
-			if (g == gy0 && x0 == px0) sat = at;
-			at += (u16)pw * ny + 2 * 16 + (pw > SPR_W ? 2 * SPR_REC : SPR_REC); /* (2 * 16: sHc) */
-		}
-	}
 	ny = (u8)(a->h - gy0 < SPR_H ? a->h - gy0 : SPR_H);
-	pw = (u8)(a->w - px0 < PIC_W ? a->w - px0 : PIC_W);
 	nx = (u8)(a->w - ax0 < SPR_W ? a->w - ax0 : SPR_W);
-	BIG_GET16(BIG_APIC, apBase16 + sat, W.p.sl, (u16)pw * ny);
-	col = W.p.sl + (ax0 - px0) - (lo >> 1); /* (the pixel at mx on a slice line: col[mx]) */
+	paint_block(apBase16 + apOff[k] + (u16)(u8)ax0 * (u8)a->h + (u8)gy0, nx, ny, (u8)a->h);
+	col = SPX - (lo >> 1) * SPR_H; /* (the pixel at mx on line 0: col[mx * SPR_H]) */
 	return 1;
 }
 
 /* the leftover sprites as last time (each one's record against its BIG_PAINTSIG one, which it then is)? */
 static u8 paint_same(void) {
-	P(same) = 1, P(j) = 0;
+	P(same) = 1, P(j) = 0, at = 0;
 	for (n = (s8)(nvs - 1); n >= (s8)firstActorSprite; n--) {
 		P(vp) = &vs[n];
 		if (v->hw >= 0) continue;
 		memset(W.p.hdr, 0, sizeof(W.p.hdr));
-		P(len) = sizeof(W.p.hdr);
 		if (paint_find()) {
 			W.p.hdr[0] = 1, W.p.hdr[1] = (u8)lo, W.p.hdr[2] = (u8)(lo >> 8);
 			W.p.hdr[3] = (u8)v->y, W.p.hdr[4] = (u8)(v->y >> 8), W.p.hdr[5] = (u8)ax0, W.p.hdr[6] = (u8)(ax0 >> 8);
-			W.p.hdr[7] = ny, W.p.hdr[8] = nx, W.p.hdr[9] = pw;
-			P(len) += (u16)pw * ny;
+			W.p.hdr[7] = ny, W.p.hdr[8] = nx;
 		} else over_limit(); /* (its actor's picture was not kept: not painted) */
-		at = 0; /* (at: the record differs) */
-		if (P(same) && P(j) < paintN) {
-			big_get(BIG_PAINTSIG + (u32)P(j) * PAINT_REC, W.p.old, P(len));
-			if (memcmp(W.p.old, W.p.hdr, P(len))) at = 1;
-		} else at = 1;
-		if (at) {
+		if (P(j) >= paintN || !BIG_SAME16(BIG_PAINTSIG, at, W.p.hdr, sizeof(W.p.hdr)) ||
+		    (W.p.hdr[0] && !BIG_SAME16(BIG_PAINTSIG, at + sizeof(W.p.hdr), SPX, SPR_W * SPR_H))) {
 			P(same) = 0;
-			big_put(BIG_PAINTSIG + (u32)P(j) * PAINT_REC, W.p.hdr, P(len));
+			BIG_PUT16(BIG_PAINTSIG, at, W.p.hdr, sizeof(W.p.hdr));
+			BIG_PUT16(BIG_PAINTSIG, at + sizeof(W.p.hdr), SPX, SPR_W * SPR_H);
 		}
-		P(j)++;
+		P(j)++, at += PAINT_REC;
 	}
 	if (P(j) != paintN) P(same) = 0;
 	paintN = P(j);
 	return P(same);
 }
 
-/* a cell's pixels (W.p.px, decoded) painted from the slice: kept where its cover mask's bit is set,
- * else, in lines cy0 .. cy1 and columns cx0 .. cx1, the slice's pixel where it is not TRANSP (W.p.keep:
+/* a cell's pixels (W.p.px, decoded) painted from the sprite: kept where its cover mask's bit is set,
+ * else, in lines cy0 .. cy1 and columns cx0 .. cx1, the sprite's pixel where it is not PX_T (W.p.keep:
  * kept or painted); 1 if one was painted (on the C64: src/p4/paint.s) */
 #ifdef __CC65__
 u8 paint_px(void);
@@ -6575,10 +6056,10 @@ static u8 paint_px(void) {
 	for (ii = 0, yy = 0, q = W.p.rp; yy < 8; yy++) {
 		for (xx = 0; xx < 4; xx++, ii++, W.p.pm >>= 1) {
 			W.p.keep[ii] = (u8)(W.p.pm & 1);
-			if (W.p.keep[ii] || yy < W.p.cy0 || yy > W.p.cy1 || xx < W.p.cx0 || xx > W.p.cx1 || q[xx] == TRANSP) continue;
-			W.p.px[ii] = q[xx], W.p.keep[ii] = 1, ee = 1;
+			if (W.p.keep[ii] || yy < W.p.cy0 || yy > W.p.cy1 || xx < W.p.cx0 || xx > W.p.cx1 || q[xx * SPR_H] == PX_T) continue;
+			W.p.px[ii] = q[xx * SPR_H], W.p.keep[ii] = 1, ee = 1;
 		}
-		if (yy >= W.p.cy0 && yy <= W.p.cy1) q += W.p.rpw;
+		if (yy >= W.p.cy0 && yy <= W.p.cy1) q++;
 	}
 	return ee;
 }
@@ -6621,7 +6102,7 @@ static void compose_paint(void) {
 				W.p.pm = cr ? covMask[cr - 1] : 0;
 				x0 = (lo >> 1) - c * 4; /* (the sprite's column 0 in the cell) */
 				W.p.cx0 = (u8)(x0 > 0 ? x0 : 0), W.p.cx1 = (u8)(x0 + nx - 1 < 3 ? x0 + nx - 1 : 3);
-				W.p.rp = col + (W.p.cy0 - g) * pw + c * 4, W.p.rpw = pw;
+				W.p.rp = col + (W.p.cy0 - g) + c * (4 * SPR_H);
 				if (!paint_px()) continue;
 				cell_encode_p(&rowbuf[c], area_bg(r * 8), W.p.px, W.p.keep);
 				if (nsplits) paint_refix(r, &rowbuf[c]);
@@ -6637,7 +6118,6 @@ done:
 #undef k
 #undef ny
 #undef nx
-#undef pw
 #undef r
 #undef r0
 #undef r1
@@ -6650,7 +6130,6 @@ done:
 #undef e
 #undef ax0
 #undef gy0
-#undef px0
 #undef g
 #undef x0
 #undef lo
@@ -6658,7 +6137,6 @@ done:
 #undef mx
 #undef y0
 #undef at
-#undef sat
 #undef col
 #undef a
 #undef v
@@ -7004,6 +6482,18 @@ static void ct_end(void) {
 #define CT_BEGIN
 #define ct_end()
 #endif
+/* the frame's sprites (resident, a driver: the passes, each in a bank of its own, return to it with no
+ * bank copied in) */
+void compose_actors(void) {
+	compose_sprites();
+	if (apMake & 2) pics_find();
+	if (apMake) pics_make();
+	CT(5)
+	sprites_end();
+	if (apGive) pc_back();
+	CT(6)
+	mux_compose();
+}
 u8 gfx_compose(void) {
 	u16 clashes, n;
 	if (!gfx_composes()) return 0;
@@ -7032,11 +6522,7 @@ u8 gfx_compose(void) {
 	CT(3)
 	compose_splits();
 	CT(4)
-	compose_sprites();
-	CT(5)
-	sprites_end();
-	CT(6)
-	mux_compose();
+	compose_actors();
 	CT(7)
 	if (gfx_st.dropped) compose_paint();
 	else {
@@ -7058,6 +6544,7 @@ u8 gfx_compose(void) {
  * $D01C as whole values, y, colour, sprite block pointer. The whole values as tools/mkspike makes them
  * from loomrt's dump (gfx_vic_dump): what each entry leaves them at, from the frame's last writes (the
  * first uses at its end: the next frame starts with those). */
+static const u8 bitOf[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
 const u8 *gfx_irq_table(void) {
 	static u8 msb[8], mc[8], n, h, d010, d01c, d015;
 	u8 *t = (u8 *)&W;

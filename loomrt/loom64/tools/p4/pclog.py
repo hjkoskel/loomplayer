@@ -6,14 +6,15 @@ cache), U (made, not kept), F (a cel could not be read); b 1: the picture does n
 on the screen, so its key (costume, cels, their offsets, direction, C64 colours) names it offline.
 Then the compose's shared colours (C) and each actor's sprites packed and covered (P).
 
-The C64 costs are the rates measured in LOOM64PORT.md (phase 4): making a picture about 0.25 ms a
-pixel byte (w x h), packing about 44 ms a slice of two sprites (22 ms a sprite). Estimates.
+The C64 costs are the rates measured in LOOM64PLAYABLE.md 8b (2026-12-23): making a picture about 15 ms
+and 0.1 ms a pixel (w x h), packing about 6 ms a sprite. Estimates.
 GPLv2+."""
 import sys
 from collections import Counter, defaultdict
 
-MAKE_MS = 0.25   # a pixel byte, actor_slices (actor_band, the colour counts)
-PACK_MS = 22.0   # a sprite, actor_sprites (colour choice, packing)
+PIC_MS = 15.0    # a picture made, pics_make (its bank, its place, the counts)
+MAKE_MS = 0.1    # each pixel of it (src/p4/apic.s)
+PACK_MS = 6.0    # a sprite, actor_sprites (colour choice, packing)
 SPR_W, SPR_H = 12, 21
 
 
@@ -68,7 +69,7 @@ def main(path, ticks, lo=0, hi=1 << 30):
                 catalog[key] = (w, h)
             if p in 'MUF':
                 made_n[(p, b)] += 1
-                make_ms[(p, b)] += w * h * MAKE_MS
+                make_ms[(p, b)] += PIC_MS + w * h * MAKE_MS
                 if b and key:
                     uses[key] += 1
         elif f[0] == 'C':
@@ -109,7 +110,7 @@ def main(path, ticks, lo=0, hi=1 << 30):
     px = sum(w * h for w, h in catalog.values())
     spr = sum(sprites(w, h) for w, h in catalog.values())
     print(f'catalog of placeless pictures seen: {len(catalog):,}')
-    print(f'  as pixels (one byte each, as actor_slices keeps them): {px:,} bytes')
+    print(f'  as pixels (one byte each, as pics_make keeps them): {px:,} bytes')
     print(f'  as packed sprites (64 bytes each, one colour pair): {spr * 64:,} bytes ({spr:,} sprites)')
     once = sum(1 for k in catalog if uses[k] <= 1)
     print(f'  made only once or never in the run (cached already): {once:,}')

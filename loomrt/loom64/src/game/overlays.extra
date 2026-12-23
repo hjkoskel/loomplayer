@@ -46,19 +46,23 @@ paintlist _pl_flush
 paintlist _pl_item
 paintlist _dirty_all
 actorkey _compose_sprites
-actorkey _as_hash
-actorkey _ap_key
-slices _actor_slices
-slices _covered
-slices _ab_setup
-apslices _pc_make
+actorkey _pic_size
 apslices _pc_key
-apslices _as_hash_p
-apslices _pc_copy
-actorkey _pc_back
-apslices _pc_free
-actorpic _actor_band
+apslices _pics_find
+apslices _pc_rel
+apslices _pc_look
+apslices _pc_back
+apslices _pic_failed
+actorpic _pics_make
+actorpic _pic_paint
+actorpic _pic_fill
+actorpic _pic_cel
+actorpic _pic_count
+actorpic _spc_add
+actorpic _spx_block
+actorpic _pic_copy
 resget _cel_read
+resget _cel_where
 roomobj _gfx_room_object
 drawactors _costume_draw
 drawactors _costume_load_draw
@@ -91,12 +95,6 @@ mux _mux_drop
 mux _key_gt
 mux _key_set
 muxprep _mux_reset
-actorpic _cel_col
-actorpic _cel_walk
-actorpic _cel_mask
-actorpic _cel_cols
-slices _cl_clamp
-actorpic _cst_put
 actors _animateCostume
 actors _costume_increaseAnims
 actors _costume_load
@@ -109,6 +107,7 @@ bigload _crc_table
 rescompact _cmerge
 driver _processActors
 driver _scummLoop
+driver _compose_actors
 actors _actors_animate
 mux _compose_mux
 mux _mx_busy
@@ -123,6 +122,7 @@ painttext _paint_glyph
 painttext _as_pgrow
 painttext _as_pglines
 paint _compose_paint
+paint _paint_block
 paint _cell_encode_p
 csplits _paint_refix
 csplits _paint_restore
@@ -321,14 +321,17 @@ boxgate _bg_prod
 # C64-only code (the PC call sequence the plan search reads lacks it) kept with its callers
 asprites _actor_sprites
 asprites _as_actor
-asprites _as_band
+asprites _covered
+asprites _spx_tables
+asprites _spx_pack
+asprites _spr_fetch
+asprites _as_get_cnt
+asprites _as_show
 asprites _as_count_cv
 asprites _as_get_srec
 asprites _as_load
 asprites _as_put1
 asprites _as_putrec
-asprites _as_spr_put
-asprites _as_spxp
 asprites _as_vsp
 asprites _mc_choose
 asprites _sprites_end
@@ -348,7 +351,9 @@ copy _derefActor
 copy _derefActorSafe
 copy _iabs
 copy _queue_drop
-copy _pc_copy
+copy _pic_copy
+copy _spx_block
+copy _spc_add
 copy _oldDirToNewDir
 # remapDirection's (walking, bank 51) getClass and getBoxFlags, with what they call: each call copied
 # bank 21 or 15 in and the return bank 51 back (the PC model: ~12,700 of each in ticks 1-7100)

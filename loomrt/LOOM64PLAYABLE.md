@@ -2200,6 +2200,41 @@ assembly between them.
     traces equal through 28,608, 49,314 and 63,946 and their pictures equal (30 each), in the usual build to loomrt's, at
     the game's pace to the PC's.
 
+- **The actors' pictures painted straight into big memory (2026-12-23, `src/gfx/compose.c` `pics_make`, `src/p4/apic.s`,
+  `src/p4/spx.s`).**
+  - **Why:** in ticks 1–1500 (416.7 s) the actors' pictures and sprites took 42 s: about 53 ms for each picture not known
+    from before (eight bank copies in it) and 0.45 ms a pixel, 20 ms a packed sprite.
+  - **The picture is stored by columns now,** as the cels are: `w` columns of `h` pixels (16: transparent), then for each
+    sprite its 16 colour counts and its record. A cel's column is unpacked in memory and goes to its place in one transfer;
+    under the z-plane, or over another cel, what is there is read first. No slices, no walk states kept between
+    them (`cwalk.s`, `BIG_CST`: gone).
+  - **Three passes, each in one bank, called by a small resident function (`compose_actors`):** `compose_sprites` finds the
+    actors that are as in the last compose, `pics_find` looks in the picture cache, `pics_make` copies or paints. The keys
+    are compared where they are, by the REU's verify command.
+  - **The sprites:** packed from columns with a table a pixel's place; a kept one goes from big memory straight to its block
+    under the I/O area. `spx.s` is in a bank now, not resident.
+  - **The picture cache:** its key and search in assembly (21 → about 9 ms a look), and pictures from 100 pixels on (200 before):
+    hits in Practice 3,522 → 5,061. The places of the last 16 costumes in the REU are kept: 4 were too few (57 looks at 24 ms
+    each in ticks 1–1500, now about 13).
+  - **C64, ticks 1–1500: 416.7 → 386.2 s;** the actors' passes 42 → 15.6 s. A picture made: about 15 ms and 0.1 ms a pixel
+    (490 pixels: 67 ms).
+  - **Late in the game**, 300 ticks each: at the game's pace and skips 81.2 / 120.6 / 181.6 → 77.8 / 115.0 / 161.0 s;
+    the usual test build 136.5 / 221.1 / 290.0 → 117.9 / 179.2 / 234.3 s.
+  - **The heap grew:** game 11,049 → 11,439, gametest 10,596 → 10,986, p4 13,223 → 13,621.
+  - **The engine in the test build is 1 ms a tick slower** (3,000 ticks without composes: 763.0 → 766.1 s) with the same
+    banks and loads. Probably because `G` moved within its page, so more indexed reads cross one (not proven). The game's ticks without a picture did not
+    get slower (94.5 → 93.6 s over 412 of them). An idea for later: choose `G`'s place.
+  - **Checks:** every picture of both playthroughs equal to the code before it on the PC, at the game's pace (5,537 and 5,279)
+    and composing each tick (70,160 and 70,071); the traces too; `p4-host-check` and `full-host-check` equal. 40 random
+    games of 70,000 ticks (12 with the palette and the layout changed alone, 12 with a cache of 8 pictures): all equal; of 9 deliberate errors
+    in the cache 8 found, the other leaves out a case that cannot come (entries are taken in turn). The
+    assembly in a 6502 and REU simulator against the C: 32,000 random cases (94,000 cels: mirrored, over others, under the
+    z-plane, cut at each edge), 0 wrong, 16 of 16 deliberate errors found. On the C64 0 pixels differ at 151, 355 and 1495, and
+    the VIC-II states equal the PC's there and at 325, 1450 and 1480; 5 of 5 live presses drawn in the next tick;
+    `game-disk-check` equal; the 6502 stack 60 bytes free to tick 4,900 (62 before), the C stack 319 of 512 used at most. The late
+    stretches' traces equal through 28,608, 49,314 and 63,946 and their pictures equal (30 each), in the usual build to
+    loomrt's, at the game's pace to the PC's.
+
 ### 9. Real hardware
 
 1. **The machine:** a PAL C64 (or C64C) with:
