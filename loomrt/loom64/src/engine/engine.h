@@ -499,7 +499,8 @@ void render_clear_rect(int x1, int y1, int x2, int y2);
 void render_fill_rows(int y0, int y1, u8 color);
 void render_room_changed(void);
 void render_handle_drawing(void);
-extern u8 render_deferN;
+extern u8 render_deferN, render_pend;
+void render_settle(u8 now);
 void render_draw_box(int x, int y, int x2, int y2, u8 color);
 void render_draw_actors(Actor **sorted, u8 n);
 

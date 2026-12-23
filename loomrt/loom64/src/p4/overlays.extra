@@ -319,6 +319,7 @@ copy _isValidActor
 copy _derefActor
 copy _derefActorSafe
 copy _iabs
+copy _queue_drop
 copy _pc_copy
 copy _oldDirToNewDir
 # remapDirection's (walking, bank 51) getClass and getBoxFlags, with what they call: each call copied

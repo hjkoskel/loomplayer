@@ -126,6 +126,8 @@ muxprep _dp_make
 11 _drawVerbBitmap
 roomobj _draw_object
 30 _draw_room_objects
+30 _render_settle
+30 _queue_drop
 28 _effectRandom
 31 _endCutscene
 4 _endOverride

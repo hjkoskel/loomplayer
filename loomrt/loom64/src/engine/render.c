@@ -7,7 +7,9 @@
 
 static int lastCamX = -1;
 static int canvasRoom = -1; /* the room the canvas (the platform's room picture) holds */
-u8 render_deferN; /* (the draw queue's entries from ticks that did not compose: render_handle_drawing) */
+u8 render_deferN; /* (the draw queue's entries from earlier ticks: render_handle_drawing) */
+u8 render_pend; /* (a redraw of the room's picture still to be made: render_handle_drawing) */
+static int pendStrip; /* (its camera: G.screenStartStrip then) */
 
 void render_begin_actors(void) { gfx_actors_begin(); }
 
@@ -78,42 +80,76 @@ static void draw_room_objects(void) {
 	}
 }
 
-/* In a tick that will not compose (gfx.h gfx_capSkip) and draws only the queue, nothing is drawn: only the
- * compose reads the room's picture, so the queue waits for the next tick. There its entries are drawn
- * before that tick's, as they would have been, unless that tick redraws the background, which would have
- * covered them (the whole window, and the room's objects again by their states): then they are not. A tick
- * that redraws (a pan, a full redraw) draws as before: its queue goes on top of its own redraw, which the
- * next tick may not repeat (room 34's animation during a pan, expert tick 50,686). Nor with the queue over
- * half full (LOOM64PLAYABLE.md step 8). */
+/* The room's picture (the platform's: its cells and z-plane under the camera, the objects over them) is read
+ * by the compose only, and a redraw makes all of it again. So a redraw is only noted (render_pend) and made
+ * when a compose is to show it (gfx_compose), or in the next tick if that tick does not redraw (scummLoop,
+ * before updateObjectStates: with the objects' states it had). When it does, as a pan does tick after tick,
+ * the earlier one is under it and is never made (LOOM64PLAYABLE.md 8b).
+ * The draw queue goes on top of the redraw, so it waits with it. It also waits alone, in a tick that will not
+ * compose (gfx.h gfx_capSkip) and does not redraw: the next tick draws its entries before its own, or drops
+ * them if it redraws (the whole window, and the room's objects again by their states: they would be under it).
+ * The entries drawn or dropped are the queue's first render_deferN.
+ * Not a full redraw (another room, the layers cleared). An object about to move is drawn first where it was
+ * (o_drawObject), and a full queue first drawn as far as it waits (addObjectToDrawQue). */
+
+/* the earlier ticks' entries out of the queue */
+static void queue_drop(void) {
+	u8 i = 0;
+	while (render_deferN < G.drawObjectQueNr) G.drawObjectQue[i++] = G.drawObjectQue[render_deferN++];
+	G.drawObjectQueNr = i;
+	render_deferN = 0;
+}
+
+/* the redraw that waits, made; now 0: only if this tick does not redraw, and the queue waits on; 1: the
+ * queue's entries that wait with it too */
+void render_settle(u8 now) {
+	u8 i;
+	int strip;
+	if (!now && (G.camera.curX != lastCamX || G.bgNeedsRedraw || G.fullRedraw)) return;
+	if (render_pend) {
+		render_pend = 0;
+		strip = G.screenStartStrip;
+		G.screenStartStrip = pendStrip;
+		CE(0xFF)
+		gfx_room_background();
+		G.screenStartStrip = strip;
+		CE(19)
+		draw_room_objects();
+		CE(20)
+		CTN(0)
+	}
+	if (now && render_deferN) {
+		for (i = 0; i < render_deferN; i++)
+			if (G.drawObjectQue[i]) { draw_object(G.drawObjectQue[i]); CTN(2) }
+		queue_drop();
+	}
+}
+
 void render_handle_drawing(void) {
 	u8 i;
 	if (G.currentRoom == 0 || !G.ri.p) return;
-	if (gfx_capSkip && canvasRoom == G.roomResource && !G.fullRedraw && G.camera.curX == lastCamX && !G.bgNeedsRedraw &&
-	    G.drawObjectQueNr <= DRAW_QUEUE / 2) {
-		render_deferN = G.drawObjectQueNr;
-		return;
-	}
-	i = 0;
 	if (canvasRoom != G.roomResource) {
 		canvasRoom = G.roomResource;
 		G.fullRedraw = 1;
 	}
 	if (G.camera.curX != lastCamX || G.bgNeedsRedraw || G.fullRedraw) {
-		if (G.fullRedraw) render_clear_main_screen_layer();
-		CE(0xFF)
-		gfx_room_background();
-		CE(19)
-		draw_room_objects();
-		CE(20)
-		CTN(0)
+		if (render_deferN) queue_drop();
 		G.bgNeedsRedraw = 0;
-		i = render_deferN; /* (the earlier ticks' entries: under this redraw) */
+		lastCamX = G.camera.curX;
+		pendStrip = G.screenStartStrip;
+		render_pend = 1;
+		if (!G.fullRedraw) goto wait;
+		render_clear_main_screen_layer();
+		render_settle(1);
+	} else if (gfx_capSkip) {
+	wait:
+		render_deferN = G.drawObjectQueNr;
+		return;
 	}
 	render_deferN = 0;
-	lastCamX = G.camera.curX;
 	/* processDrawQue */
 	CE(0xFF)
-	for (; i < G.drawObjectQueNr; i++)
+	for (i = 0; i < G.drawObjectQueNr; i++)
 		if (G.drawObjectQue[i]) { draw_object(G.drawObjectQue[i]); CTN(2) }
 	CE(21)
 	G.drawObjectQueNr = 0;

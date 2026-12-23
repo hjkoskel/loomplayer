@@ -6722,7 +6722,7 @@ static u8 compose_same(u16 n) {
 				marks_resolve();
 				break;
 			}
-	if (textChg) return 0;
+	if (textChg || render_pend) return 0; /* (a redraw that waits: all of winDirty) */
 	for (r = 0; r < ROWS; r++)
 		if (scrDirty[r] || winDirty[r]) return 0;
 	for (at = 0; at < n; at += m) {
@@ -6951,6 +6951,11 @@ u8 gfx_compose(void) {
 	}
 	CT(1)
 	if (motion_skip()) return 0;
+	if (render_pend || render_deferN) { /* (the room's redraw, now that it is shown (or, at a banner, the queue alone);
+	                                     * the key again: its scratch, maskGen) */
+		render_settle(1);
+		n = key_make();
+	}
 	big_put(BIG_LAST, KEY, n);
 	lastOk = 1;
 	gfx_st.frames++;

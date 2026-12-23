@@ -485,11 +485,13 @@ const u8 *getObjOrActorName(u16 obj) {
 }
 
 void addObjectToDrawQue(u8 idx) {
+	if (G.drawObjectQueNr >= DRAW_QUEUE && render_deferN) render_settle(1); /* (full: the earlier ticks' entries drawn) */
 	if (G.drawObjectQueNr >= DRAW_QUEUE) { vm_fatal(F_OBJECT); return; }
 	G.drawObjectQue[G.drawObjectQueNr++] = idx;
 }
 
-void clearDrawObjectQueue(void) { G.drawObjectQueNr = 0, render_deferN = 0; }
+/* (each caller redraws the room after it, all of it: a redraw that waits is under that one) */
+void clearDrawObjectQueue(void) { G.drawObjectQueNr = 0, render_deferN = 0, render_pend = 0; }
 
 void markObjectRectAsDirty(u16 obj) {
 	(void)obj;

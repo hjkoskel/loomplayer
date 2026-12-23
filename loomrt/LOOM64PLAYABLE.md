@@ -360,7 +360,7 @@ names, so Loom's save screen works and saves nothing. The plan as it was:
   `render_begin_actors` now comes before it in `scummLoop`, as it decides `gfx_capSkip`. A first version
   also put off a pan's redraw; every tick's picture compared (`fullhost.sh ... 1`) found one expert
   picture different (tick 50,687, room 34: objects drawn in turn while the camera pans, the queue
-  drawn over a redraw that the next tick did not repeat). Now: both playthroughs equal on every tick
+  drawn over a redraw that the next tick did not repeat; put off again, exactly, on 2026-12-22: 8b). Now: both playthroughs equal on every tick
   (70,160 and 70,071 pictures) and in their traces. Heap −1 more (game 9,676, test build 11,836).
 - **Measured, the whole Practice playthrough on the C64 (C64 s), with the cache clearing before:**
   engine alone to tick 68,190 30,719 → **28,605 (−6.9%)**; engine and compose, all pieces 60,762 →
@@ -2139,6 +2139,31 @@ assembly between them.
     something on the PC. Both playthroughs' traces equal on the PC; `p4-host-check` equal (7,100); on the C64 0 pixels
     differ at 151, 355 and 1495, the VIC-II states equal; 5 of 5 live presses drawn in the next tick; the late stretches'
     traces equal through 28,608, 49,314 and 63,946, their pictures equal (30 each).
+
+- **A room's redraw only when a picture shows it (2026-12-22, `src/engine/render.c` `render_settle`).**
+  - **Why:** measured first (ticks 1–1500, each sample's whole call chain): drawing took 213 of 464 s, its bank copies only
+    21 s of it, and 52 s went into pictures never shown. 14.5 s of those were the room's background: a pan redraws it each
+    tick, and shows one to three pictures in its 14 to 39 ticks.
+  - **How:** a redraw is noted (`render_pend`) and made by the compose that shows it, or in the next tick if that one does not
+    redraw, before `updateObjectStates` (so with the objects' states it had). If it does, the earlier redraw would be under
+    it and is never made. The draw queue waits with it, on top. A full redraw (another room) is made at once.
+  - **The first try (step 8) failed on expert tick 50,687:** the tick after a pan's redraw did not repeat it. Such a redraw is
+    now made then (equal there too). What else could change is drawn first: an object about to move (`o_drawObject`), a
+    full queue (`addObjectToDrawQue`: it was a fatal error, so the queue waited only half full; that limit is gone).
+  - **C64, ticks 1–1500: 464.2 → 450.0 s**, the six pans 28–35% shorter (0.35 → 0.23 s a tick), the rest as before. The
+    late stretches 138.8 / 221.0 / 291.1 → 136.6 / 221.0 / 290.0 s, the engine before 63647 17,963 → 17,716 s (the test
+    build composes every 2nd tick and skips none, so it saves less than the game).
+    Backgrounds made in a playthrough (PC count): 1,623 → 403. The heap: game 11,064 → 11,049, gametest 10,611 → 10,596,
+    p4 13,238 → 13,223.
+  - **Checks:** every picture of both playthroughs equal to the code before it on the PC, at the game's pace with its skips and at
+    the test builds' pace (all composes); `p4-host-check` and `full-host-check` equal. Old and new `render.c` with random
+    ticks (400 runs of 40,000: pans, rooms, banners, objects moved, the queue full): each compose reads the same as
+    with nothing put off; of 13 deliberate errors 9 found, the other 4 only draw more. On the C64 0 pixels differ at 151, 355
+    and 1495, and the VIC-II states are equal in each of the nine pan pictures; 5 of 5 live presses drawn in the next
+    tick; the 6502 stack 58 bytes free, as before. No playthrough moves an object while something waits: a build that always
+    draws first there was equal too (PC: both playthroughs, 10,900 times each; C64: ticks 667, 2621, 2654). The late
+    stretches' traces equal through 28,608, 49,314 and 63,946, their pictures equal (30 each).
+  - **Still unseen:** the actors' capture and the key, 37 s: made every 3rd tick, before `motion_skip` decides.
 
 ### 9. Real hardware
 

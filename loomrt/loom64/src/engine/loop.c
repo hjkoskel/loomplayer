@@ -404,6 +404,7 @@ void scummLoop(int delta) {
 		CE(3)
 		moveCamera();
 		CE(4)
+		if (render_pend) render_settle(0); /* (the last tick's redraw, unless this one redraws: with its objects' states) */
 		updateObjectStates();
 		CE(5)
 		render_begin_actors(); /* (first: it decides whether the tick composes, gfx.h gfx_capSkip, which the drawing reads) */

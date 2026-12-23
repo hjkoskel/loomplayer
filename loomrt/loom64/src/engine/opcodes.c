@@ -150,6 +150,8 @@ static void o_drawObject(void) {
 	if (idx == -1) return;
 	od = &G.objs[idx];
 	if (xpos != 0xFF) {
+		/* (what waits to be drawn, drawn with the object where it is: render.c) */
+		if ((render_pend || render_deferN) && (od->x != xpos * 8 || od->y != ypos * 8)) render_settle(1);
 		od->walkX += (xpos * 8) - od->x;
 		od->x = xpos * 8;
 		od->walkY += (ypos * 8) - od->y;
